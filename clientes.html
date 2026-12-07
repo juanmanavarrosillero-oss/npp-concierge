@@ -3177,5 +3177,990 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
 </script>
 <!-- END_CRM_CLIENT_LINKS_MODULE -->
 
+<!-- START_NPP_V63_BENTO_DUAL -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="npp-v63-bento-styles">
+  :root, html[data-crm-theme="npp"] {
+    --v63-bg: #F4EDE0;
+    --v63-bg-grad: radial-gradient(circle at 12% 0%, #FBF7F0 0%, #F4EDE0 55%, #ECE1CE 100%);
+    --v63-surface: #FFFDF8;
+    --v63-surface-soft: #F9F4EA;
+    --v63-border: #E2D5BE;
+    --v63-text: #13294B;
+    --v63-muted: #5C6B7E;
+    --v63-primary: #13294B;
+    --v63-primary-text: #FFFDF8;
+    --v63-secondary: #1E5B3A;
+    --v63-secondary-soft: #E5F3EB;
+    --v63-accent: #F5B700;
+    --v63-accent-soft: #FFF5D1;
+    --v63-accent-text: #13294B;
+    --v63-hero-bg: linear-gradient(135deg, #13294B 0%, #1B3B6B 58%, #1E5B3A 100%);
+    --v63-hero-text: #FFFDF8;
+    --v63-hero-sub: rgba(255, 253, 248, 0.8);
+    --v63-shadow: 0 14px 34px -12px rgba(19, 41, 75, 0.10);
+    --v63-radius: 24px;
+    --v63-btn-radius: 16px;
+    --v63-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[data-crm-theme="dreamlife"] {
+    --v63-bg: #EFF2FF;
+    --v63-bg-grad: linear-gradient(180deg, #FFFFFF 0%, #EFF2FF 38%, #E8EDFF 100%);
+    --v63-surface: #FFFFFF;
+    --v63-surface-soft: #F5F7FF;
+    --v63-border: #DCE3FF;
+    --v63-text: #131E49;
+    --v63-muted: #5A658C;
+    --v63-primary: #4B96F2;
+    --v63-primary-text: #FFFFFF;
+    --v63-secondary: #131E49;
+    --v63-secondary-soft: #EEF9D8;
+    --v63-accent: #C1E871;
+    --v63-accent-soft: #F1FAD9;
+    --v63-accent-text: #131E49;
+    --v63-hero-bg: linear-gradient(135deg, #FFFFFF 0%, #F1F4FF 55%, #E3EAFF 100%);
+    --v63-hero-text: #131E49;
+    --v63-hero-sub: #4A5682;
+    --v63-shadow: 0 14px 34px -10px rgba(75, 150, 242, 0.15);
+    --v63-radius: 22px;
+    --v63-btn-radius: 30px;
+    --v63-font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background: var(--v63-bg-grad) !important;
+    background-attachment: fixed !important;
+    color: var(--v63-text) !important;
+    font-family: var(--v63-font) !important;
+  }
+
+  header {
+    background: rgba(255, 253, 248, 0.88) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-bottom: 1px solid var(--v63-border) !important;
+    box-shadow: 0 6px 24px -12px rgba(19, 41, 75, 0.08) !important;
+  }
+  html[data-crm-theme="dreamlife"] header {
+    background: rgba(255, 255, 255, 0.94) !important;
+    min-height: 74px !important;
+  }
+
+  .card-npp, #client-detail-panel .bg-white, #client-detail-panel [class*="bg-[#FAF8F4]"] {
+    background: var(--v63-surface) !important;
+    border: 1px solid var(--v63-border) !important;
+    border-radius: var(--v63-radius) !important;
+    box-shadow: var(--v63-shadow) !important;
+  }
+
+  [class*="bg-[#24424D]"], [class*="bg-[#2D241C]"], [class*="bg-slate-9"], [class*="bg-gray-9"], [class*="bg-black"] {
+    background-color: var(--v63-primary) !important;
+    color: var(--v63-primary-text) !important;
+  }
+  [class*="text-[#2D241C]"], [class*="text-[#24424D]"], h1, h2, h3 {
+    color: var(--v63-text);
+  }
+  .font-cinzel {
+    font-family: var(--v63-font) !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  #dash-yqa-btn-wrap button {
+    background: var(--v63-primary) !important;
+    color: var(--v63-primary-text) !important;
+    border: 2px solid var(--v63-accent) !important;
+    border-radius: 999px !important;
+    box-shadow: var(--v63-shadow) !important;
+    font-family: var(--v63-font) !important;
+  }
+  html[data-crm-theme="dreamlife"] #dash-yqa-btn-wrap button {
+    background: #131E49 !important;
+    color: #C1E871 !important;
+    border-color: #C1E871 !important;
+  }
+
+  #v63-bento-shell {
+    max-width: 1560px;
+    margin: 18px auto 8px auto;
+    padding: 0 24px;
+  }
+  .v63-hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 1024px) {
+    .v63-hero-grid { grid-template-columns: 1fr; }
+  }
+  .v63-hero-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--v63-hero-bg);
+    color: var(--v63-hero-text);
+    border-radius: 26px;
+    padding: 26px 28px;
+    border: 1px solid var(--v63-border);
+    box-shadow: var(--v63-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .v63-hero-card h2 {
+    color: var(--v63-hero-text) !important;
+    font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 8px 0 8px 0;
+    letter-spacing: -0.025em;
+  }
+  .v63-hero-sub {
+    color: var(--v63-hero-sub);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    max-width: 500px;
+  }
+  .v63-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--v63-accent);
+    color: var(--v63-accent-text);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 10px 22px;
+    border-radius: var(--v63-btn-radius);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 20px -6px rgba(0,0,0,0.14);
+  }
+  html[data-crm-theme="dreamlife"] .v63-cta-btn {
+    border-color: #131E49;
+    box-shadow: none;
+  }
+  .v63-cta-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+  }
+  .v63-filter-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.12);
+    color: var(--v63-hero-text);
+    transition: all 0.18s ease;
+  }
+  .v63-filter-pill.active {
+    background: #FFFDF8;
+    color: #13294B;
+    border-color: #FFFDF8;
+  }
+  html[data-crm-theme="dreamlife"] .v63-filter-pill {
+    border-color: #D0DAFF;
+    background: #FFFFFF;
+    color: #131E49;
+  }
+  html[data-crm-theme="dreamlife"] .v63-filter-pill.active {
+    background: #4B96F2;
+    color: #FFFFFF;
+    border-color: #4B96F2;
+  }
+
+  .v63-ring-wrap {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v63-orbit-avatar {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background: #FFF;
+  }
+
+  .v63-dl-stickers {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  html[data-crm-theme="dreamlife"] .v63-dl-stickers {
+    display: flex;
+  }
+  .v63-dl-sticker {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(19, 30, 73, 0.08));
+    transition: transform 0.2s ease;
+  }
+  .v63-dl-sticker:hover {
+    transform: scale(1.07) rotate(0deg) !important;
+  }
+
+  .v63-cal-card {
+    background: var(--v63-surface);
+    border: 1px solid var(--v63-border);
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: var(--v63-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .v63-week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .v63-day-pill {
+    text-align: center;
+    padding: 7px 4px;
+    border-radius: 14px;
+    font-size: 0.72rem;
+    color: var(--v63-muted);
+    background: var(--v63-surface-soft);
+  }
+  .v63-day-pill.today {
+    background: var(--v63-primary);
+    color: var(--v63-primary-text);
+    font-weight: 800;
+    box-shadow: 0 6px 14px -4px rgba(19, 41, 75, 0.28);
+  }
+  html[data-crm-theme="dreamlife"] .v63-day-pill.today {
+    background: #4B96F2;
+    color: #FFFFFF;
+  }
+
+  .v63-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 1100px) {
+    .v63-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .v63-kpi-grid { grid-template-columns: 1fr; }
+  }
+  .v63-kpi-card {
+    background: var(--v63-surface);
+    border: 1px solid var(--v63-border);
+    border-radius: 22px;
+    padding: 18px 20px;
+    box-shadow: var(--v63-shadow);
+    transition: transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .v63-kpi-card:hover {
+    transform: translateY(-3px);
+  }
+  .v63-kpi-num {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--v63-text);
+    letter-spacing: -0.03em;
+  }
+
+  .v63-client-card {
+    background: var(--v63-surface);
+    border: 1.5px solid var(--v63-border);
+    border-radius: 20px;
+    padding: 14px 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px -6px rgba(19, 41, 75, 0.06);
+  }
+  .v63-client-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--v63-primary);
+  }
+  .v63-client-card.is-selected {
+    background: var(--v63-primary) !important;
+    color: var(--v63-primary-text) !important;
+    border-color: var(--v63-primary) !important;
+    box-shadow: 0 12px 26px -8px rgba(19, 41, 75, 0.28);
+  }
+  html[data-crm-theme="dreamlife"] .v63-client-card.is-selected {
+    background: #131E49 !important;
+    color: #FFFFFF !important;
+    border-color: #4B96F2 !important;
+    box-shadow: 0 12px 26px -8px rgba(19, 30, 73, 0.26);
+  }
+
+  #crm-security-lock-overlay {
+    background: linear-gradient(135deg, rgba(244, 237, 224, 0.96) 0%, rgba(239, 242, 255, 0.96) 100%) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+  #crm-security-lock-overlay > div {
+    background: #FFFFFF !important;
+    color: #13294B !important;
+    border: 1.5px solid #E2D5BE !important;
+    border-radius: 28px !important;
+    box-shadow: 0 24px 60px -15px rgba(19, 41, 75, 0.16) !important;
+  }
+  #crm-security-lock-overlay h2, #crm-security-lock-overlay div, #crm-security-lock-overlay p {
+    color: #13294B;
+  }
+  #crm-lock-pwd-input {
+    background: #F8FAFC !important;
+    color: #13294B !important;
+    border: 2px solid #CBD5E1 !important;
+    border-radius: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.18em !important;
+    text-align: center !important;
+  }
+  #crm-security-lock-overlay button[onclick*="submitCrmUnlock"] {
+    background: linear-gradient(135deg, #13294B 0%, #1E5B3A 100%) !important;
+    color: #FFFDF8 !important;
+    border-radius: 999px !important;
+    font-weight: 800 !important;
+    border: none !important;
+  }
+</style>
+
+<script>
+(function() {
+  var ROLE_SALT = "NPP_V63_ROLE_2026:";
+  var HASH_MASTER_1974 = "33eb6a66774af258bd9b342cad44f7a9aef79ec7a4a8a5514c7a41dcbdf4d236";
+  var HASH_YULIIA_1981 = "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583";
+  var HASH_YULIIA_LONG = "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8";
+  var PARTNER_FALLBACK = {"mariona": "npp_direct", "larisa": "dreamlife", "olga": "dreamlife", "andrii_anastasia": "dreamlife", "vladimir": "dreamlife", "alla": "dreamlife", "siscu": "npp_direct", "dmitry_valeria": "dreamlife"};
+  var LANG_FALLBACK = {"mariona": "es", "larisa": "ru", "olga": "ru", "andrii_anastasia": "ru", "vladimir": "ru", "alla": "en", "siscu": "es", "dmitry_valeria": "es"};
+
+  var DL_ASSETS = {
+    logo: "https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg",
+    icon: "https://static.tildacdn.net/tild3731-3135-4335-a661-636133646162/Icon_DLS.svg",
+    property: "https://static.tildacdn.net/tild3862-3630-4135-b730-363038306239/Frame_49.png",
+    family: "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png",
+    visas: "https://static.tildacdn.net/tild3031-6432-4635-b365-366435633763/Visa.png",
+    docs: "https://static.tildacdn.net/tild6238-3463-4663-b166-313361613436/Frame_47.png",
+    business: "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png",
+    study: "https://static.tildacdn.net/tild3466-3334-4664-a336-633937346538/Frame_45.png"
+  };
+
+  var I18N_DL = {
+    es: {
+      hello_master: "Buenas tardes, Juanma",
+      hello_dl: "Hola, Yuliia · Dreamlife Spain",
+      sub_master: "Cabina Master con permisos totales sobre clientes directos NPP y cartera Dreamlife.",
+      sub_dl: "Relocation & Housing Concierge · Seguimiento en tiempo real de tus clientes en España.",
+      new_client_master: "+ Nuevo Cliente",
+      new_client_dl: "+ Nuevo Cliente Dreamlife",
+      agenda_title: "Agenda & Visitas",
+      kpi_active: "Clientes Activos",
+      kpi_props: "Pisos en Cartera",
+      kpi_visits: "Visitas en Agenda",
+      kpi_kyc: "Documentación KyC",
+      search_ph: "Buscar cliente, idioma o estado..."
+    },
+    en: {
+      hello_master: "Good afternoon, Juanma",
+      hello_dl: "Hello, Yuliia · Dreamlife Spain",
+      sub_master: "Master cockpit with full permissions across NPP Direct & Dreamlife portfolios.",
+      sub_dl: "Relocation & Housing Concierge · Real-time tracking of your Dreamlife clients in Spain.",
+      new_client_master: "+ Add Client",
+      new_client_dl: "+ New Dreamlife Client",
+      agenda_title: "Visits & Schedule",
+      kpi_active: "Active Clients",
+      kpi_props: "Tracked Homes",
+      kpi_visits: "Scheduled Visits",
+      kpi_kyc: "KyC Documents",
+      search_ph: "Search client, language or status..."
+    },
+    ru: {
+      hello_master: "Добрый день, Хуанма",
+      hello_dl: "Привет, Юлия · Dreamlife Spain",
+      sub_master: "Полный доступ ко всем клиентам NPP и Dreamlife.",
+      sub_dl: "Relocation & Housing Concierge · Управление подбором жилья и визитами клиентов Dreamlife.",
+      new_client_master: "+ Новый клиент",
+      new_client_dl: "+ Новый клиент Dreamlife",
+      agenda_title: "Календарь и Визиты",
+      kpi_active: "Активные клиенты",
+      kpi_props: "Квартиры в работе",
+      kpi_visits: "Запросы на визит",
+      kpi_kyc: "Документы KyC",
+      search_ph: "Поиск клиента..."
+    }
+  };
+
+  window.__CRM_ACTOR = sessionStorage.getItem("npp_v63_actor") || "juanma";
+  window.__CRM_VIEW_MODE = sessionStorage.getItem("npp_v63_view_mode") || "npp";
+  window.__CRM_PORTFOLIO_FILTER = "all";
+  window.__CRM_SEARCH_Q = "";
+  window.__CRM_UI_LANG = localStorage.getItem("npp_v63_ui_lang") || "es";
+
+  function escAttrSafe(s) {
+    return String(s || "").split('"').join("\x26quot;");
+  }
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    return "";
+  }
+
+  function getClientPartner(c) {
+    if (!c) return "npp_direct";
+    var p = String(c.partner || PARTNER_FALLBACK[c.slug] || "").toLowerCase();
+    if (p.indexOf("dream") !== -1) return "dreamlife";
+    if (["olga", "vladimir", "alla", "dmitry_valeria", "larisa", "andrii_anastasia"].indexOf(String(c.slug || "").toLowerCase()) !== -1 && !p) {
+      return "dreamlife";
+    }
+    return p || "npp_direct";
+  }
+
+  function getClientLang(c) {
+    if (!c) return "ES";
+    var lg = String(c.lang || (c.engine && c.engine.lang) || LANG_FALLBACK[c.slug] || "es").toUpperCase();
+    return lg.slice(0, 2);
+  }
+
+  function isDreamlifeEffective() {
+    return window.__CRM_ACTOR === "yuliia" || window.__CRM_VIEW_MODE === "dreamlife";
+  }
+
+  function getVisibleClientsList() {
+    var list = Array.isArray(window.allClients) ? window.allClients : [];
+    return list.filter(function(c) {
+      var p = getClientPartner(c);
+      if (isDreamlifeEffective()) {
+        if (p !== "dreamlife") return false;
+      } else {
+        if (window.__CRM_PORTFOLIO_FILTER === "npp" && p !== "npp_direct") return false;
+        if (window.__CRM_PORTFOLIO_FILTER === "dreamlife" && p !== "dreamlife") return false;
+      }
+      if (window.__CRM_SEARCH_Q) {
+        var q = window.__CRM_SEARCH_Q.toLowerCase();
+        var hay = (String(c.name || "") + " " + String(c.slug || "") + " " + getClientLang(c) + " " + p).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  window.applyV63ThemeState = function() {
+    var dlMode = isDreamlifeEffective();
+    document.documentElement.setAttribute("data-crm-theme", dlMode ? "dreamlife" : "npp");
+    document.documentElement.setAttribute("data-crm-actor", window.__CRM_ACTOR);
+    document.title = dlMode ? "Dreamlife Spain · Relocation & Housing CRM" : "🏛️ Clientes & CRM | Navarro Private Properties";
+
+    if (window.__CRM_ACTOR === "yuliia") {
+      try {
+        sessionStorage.setItem("npp_yuliia_links_pin", "1981");
+        localStorage.setItem("npp_yuliia_links_pin", "1981");
+        if (typeof window.setStoredYuliiaPin === "function") window.setStoredYuliiaPin("1981");
+      } catch (e) {}
+    }
+
+    var partnerWrap = document.getElementById("v63-new-client-partner-wrap");
+    var partnerSel = document.getElementById("nc-partner");
+    if (partnerSel) {
+      if (dlMode) {
+        partnerSel.value = "dreamlife";
+        if (window.__CRM_ACTOR === "yuliia" && partnerWrap) partnerWrap.style.display = "none";
+      } else if (partnerWrap) {
+        partnerWrap.style.display = "block";
+      }
+    }
+
+    mountHeaderBrandBar();
+  };
+
+  window.switchMasterPreviewMode = function(mode) {
+    if (window.__CRM_ACTOR !== "juanma") return;
+    window.__CRM_VIEW_MODE = mode;
+    sessionStorage.setItem("npp_v63_view_mode", mode);
+    window.applyV63ThemeState();
+    if (typeof window.renderSidebar === "function") window.renderSidebar();
+    if (typeof window.renderClientDetail === "function") window.renderClientDetail();
+  };
+
+  window.setV63PortfolioFilter = function(flt) {
+    window.__CRM_PORTFOLIO_FILTER = flt;
+    if (typeof window.renderSidebar === "function") window.renderSidebar();
+    if (typeof window.renderClientDetail === "function") window.renderClientDetail();
+  };
+
+  window.setV63UiLang = function(lg) {
+    window.__CRM_UI_LANG = lg;
+    localStorage.setItem("npp_v63_ui_lang", lg);
+    mountHeaderBrandBar();
+    if (typeof window.renderSidebar === "function") window.renderSidebar();
+  };
+
+  window.onV63SearchInput = function(val) {
+    window.__CRM_SEARCH_Q = String(val || "").trim();
+    if (typeof window.renderSidebar === "function") window.renderSidebar();
+  };
+
+  function mountHeaderBrandBar() {
+    var hdr = document.querySelector("header");
+    if (!hdr) return;
+    var dlMode = isDreamlifeEffective();
+    var isMaster = (window.__CRM_ACTOR === "juanma");
+
+    var bar = document.getElementById("v63-custom-topbar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "v63-custom-topbar";
+      hdr.innerHTML = "";
+      hdr.appendChild(bar);
+    }
+
+    var langBtns = ["es", "en", "ru"].map(function(lg) {
+      var act = (window.__CRM_UI_LANG === lg);
+      return '<button type="button" onclick="window.setV63UiLang(\'' + lg + '\')" style="padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;border:none;cursor:pointer;background:' + (act ? (dlMode ? '#4B96F2' : '#13294B') : 'transparent') + ';color:' + (act ? '#FFF' : 'var(--v63-text)') + ';">' + lg.toUpperCase() + '</button>';
+    }).join("");
+
+    var masterSwitchHtml = isMaster ? (
+      '<div style="display:inline-flex;align-items:center;background:var(--v63-surface-soft);border:1px solid var(--v63-border);border-radius:999px;padding:3px;gap:4px;">' +
+        '<button type="button" onclick="window.switchMasterPreviewMode(\'npp\')" style="padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:800;border:none;cursor:pointer;background:' + (!dlMode ? '#13294B' : 'transparent') + ';color:' + (!dlMode ? '#FFFDF8' : '#13294B') + ';">🏛️ Master NPP (Todo)</button>' +
+        '<button type="button" onclick="window.switchMasterPreviewMode(\'dreamlife\')" style="padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:800;border:none;cursor:pointer;background:' + (dlMode ? '#C1E871' : 'transparent') + ';color:#131E49;">🌐 Vista Dreamlife (Yuliia)</button>' +
+      '</div>'
+    ) : '';
+
+    var nav8088Html = (isMaster && !dlMode && !window.__IS_CLOUD_CRM) ? (
+      '<nav style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;">' +
+        '<a href="/" style="padding:6px 11px;border-radius:12px;color:#13294B;text-decoration:none;background:#F9F4EA;">1. Central</a>' +
+        '<a href="/explorador" style="padding:6px 11px;border-radius:12px;color:#13294B;text-decoration:none;background:#F9F4EA;">2. Explorador</a>' +
+        '<a href="/spiders" style="padding:6px 11px;border-radius:12px;color:#13294B;text-decoration:none;background:#F9F4EA;">3. Spiders</a>' +
+        '<a href="/clientes" style="padding:6px 13px;border-radius:12px;color:#FFFDF8;text-decoration:none;background:#13294B;">4. Clientes & CRM</a>' +
+        '<a href="/inteligencia" style="padding:6px 11px;border-radius:12px;color:#13294B;text-decoration:none;background:#F9F4EA;">5. Inteligencia</a>' +
+      '</nav>'
+    ) : '';
+
+    var brandHtml = dlMode ? (
+      '<div style="display:flex;align-items:center;gap:14px;">' +
+        '<img src="' + DL_ASSETS.logo + '" alt="Dreamlife Spain" style="height:30px;width:auto;">' +
+        '<span style="height:22px;width:1px;background:#DCE3FF;"></span>' +
+        '<div>' +
+          '<div style="font-size:13.5px;font-weight:800;color:#131E49;letter-spacing:-0.01em;">Relocation & Housing CRM</div>' +
+          '<div style="font-size:11px;font-weight:600;color:#4B96F2;">Partner Workspace · Yuliia</div>' +
+        '</div>' +
+      '</div>'
+    ) : (
+      '<div style="display:flex;align-items:center;gap:12px;">' +
+        '<div style="width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#13294B,#1E5B3A);color:#F5B700;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(19,41,75,0.18);">N</div>' +
+        '<div>' +
+          '<div style="font-size:15px;font-weight:800;color:#13294B;letter-spacing:-0.01em;">Navarro Private Properties <span style="background:#FFF5D1;color:#13294B;border:1px solid #F5B700;padding:2px 8px;border-radius:999px;font-size:10px;margin-left:6px;">MASTER ADMIN</span></div>' +
+          '<div style="font-size:11px;color:#5C6B7E;font-weight:600;">Clientes & CRM Concierge · Control Total</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    bar.innerHTML =
+      '<div style="max-width:1560px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
+        brandHtml +
+        nav8088Html +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          masterSwitchHtml +
+          '<div style="display:inline-flex;align-items:center;gap:2px;background:var(--v63-surface-soft);border:1px solid var(--v63-border);border-radius:999px;padding:3px;">' +
+            langBtns +
+          '</div>' +
+          '<button type="button" onclick="if(window.lockCrmNow)window.lockCrmNow(\'Sesión cerrada manualmente\')" title="Bloquear sesión" style="padding:7px 13px;border-radius:999px;border:1px solid var(--v63-border);background:var(--v63-surface);color:var(--v63-text);font-size:11.5px;font-weight:700;cursor:pointer;">🔒 Salir</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderV63BentoOverview() {
+    var mainEl = document.querySelector("main") || document.body;
+    var shell = document.getElementById("v63-bento-shell");
+    if (!shell) {
+      shell = document.createElement("section");
+      shell.id = "v63-bento-shell";
+      mainEl.parentNode.insertBefore(shell, mainEl);
+    }
+
+    var dlMode = isDreamlifeEffective();
+    var t = I18N_DL[window.__CRM_UI_LANG] || I18N_DL.es;
+    var visList = getVisibleClientsList();
+    var isBajaFn = function(c) { return Boolean(c.archived_baja) || String(c.status || "").toLowerCase().indexOf("baja") !== -1; };
+    var activeClients = visList.filter(function(c) { return !isBajaFn(c) && c.active !== false && String(c.status || "").toLowerCase().indexOf("no activo") === -1; });
+    var archivedClients = visList.filter(function(c) { return isBajaFn(c); });
+
+    var totalProps = 0, totalBolsa = 0, confirmedVisits = 0, pendingVisits = 0, kycSum = 0, kycMax = 0, profileAlerts = 0;
+    var upcomingVisits = [];
+
+    activeClients.forEach(function(c) {
+      totalProps += Number(c.assigned_properties || 0) || 0;
+      totalBolsa += Number((c.bolsa && c.bolsa.total_in_bolsa) || 0) || 0;
+      if (c.profile && c.profile.has_pending_request) profileAlerts++;
+
+      var kb = (c.files && c.files.kyc_Badges) || {};
+      var kKeys = ["dni", "contrato", "nominas", "renta", "vida_laboral", "referencias"];
+      kKeys.forEach(function(k) {
+        kycMax++;
+        if (kb[k]) kycSum++;
+      });
+
+      var vArr = (c.calendar && c.calendar.visits) || [];
+      vArr.forEach(function(v) {
+        var st = String(v.status || "").toLowerCase();
+        if (st.indexOf("confirm") !== -1 || st.indexOf("🟢") !== -1) confirmedVisits++;
+        else if (st.indexOf("descart") === -1 && st.indexOf("baja") === -1) pendingVisits++;
+        if (st.indexOf("descart") === -1) {
+          upcomingVisits.push({
+            slug: c.slug,
+            clientName: c.name,
+            title: String(v.title || v.ficha || v.ref || "Visita solicitada").slice(0, 44),
+            day: v.day || "Por agendar",
+            hour: v.hour || "—",
+            confirmed: st.indexOf("confirm") !== -1 || st.indexOf("🟢") !== -1
+          });
+        }
+      });
+    });
+
+    var kycPct = kycMax > 0 ? Math.round((kycSum / kycMax) * 100) : 100;
+    var ringRadius = 52;
+    var ringCirc = Math.round(2 * Math.PI * ringRadius);
+    var ringOffset = Math.round(ringCirc * (1 - Math.min(100, Math.max(8, kycPct)) / 100));
+
+    var orbitAngles = [-60, 25, 115, 200];
+    var orbitHtml = activeClients.slice(0, 4).map(function(c, idx) {
+      var ang = (orbitAngles[idx % orbitAngles.length] * Math.PI) / 180;
+      var cx = Math.round(76 + 61 * Math.cos(ang) - 17);
+      var cy = Math.round(76 + 61 * Math.sin(ang) - 17);
+      var av = c.avatar_url || ("https://ui-avatars.com/api/?background=" + (dlMode ? "4B96F2" : "1E5B3A") + "&color=fff&bold=true&name=" + encodeURIComponent(c.name || "C"));
+      return '<img class="v63-orbit-avatar" src="' + av + '" title="' + escAttrSafe(c.name) + '" style="left:' + cx + 'px;top:' + cy + 'px;" onclick="selectClient(\'' + c.slug + '\')">';
+    }).join("");
+
+    var now = new Date();
+    var dayNames = window.__CRM_UI_LANG === "ru" ? ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"] : (window.__CRM_UI_LANG === "en" ? ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] : ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"]);
+    var monthNames = window.__CRM_UI_LANG === "ru" ? ["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"] : (window.__CRM_UI_LANG === "en" ? ["January","February","March","April","May","June","July","August","September","October","November","December"] : ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"]);
+    var dow = (now.getDay() + 6) % 7;
+    var weekStripHtml = "";
+    for (var dIdx = 0; dIdx < 7; dIdx++) {
+      var dt = new Date(now);
+      dt.setDate(now.getDate() - dow + dIdx);
+      var isT = (dIdx === dow);
+      weekStripHtml += '<div class="v63-day-pill ' + (isT ? 'today' : '') + '"><div style="font-size:10px;opacity:0.8;">' + dayNames[dIdx] + '</div><div style="font-size:13px;font-weight:800;margin-top:2px;">' + dt.getDate() + '</div></div>';
+    }
+
+    upcomingVisits.sort(function(a, b) { return (b.confirmed ? 1 : 0) - (a.confirmed ? 1 : 0); });
+    var visitsHtml = upcomingVisits.slice(0, 3).map(function(v) {
+      var badgeBg = v.confirmed ? (dlMode ? "#C1E871" : "#E5F3EB") : (dlMode ? "#FFF4CC" : "#FFF5D1");
+      var badgeCol = v.confirmed ? (dlMode ? "#131E49" : "#1E5B3A") : "#9A6700";
+      return (
+        '<div onclick="window.activeClientTab=\'visitas\';selectClient(\'' + v.slug + '\')" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:14px;background:var(--v63-surface-soft);cursor:pointer;border:1px solid var(--v63-border);">' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:12px;font-weight:700;color:var(--v63-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + v.clientName + ' · ' + v.title + '</div>' +
+            '<div style="font-size:10.5px;color:var(--v63-muted);">' + v.day + (v.hour !== "—" ? (' · ' + v.hour) : '') + '</div>' +
+          '</div>' +
+          '<span style="flex-shrink:0;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;background:' + badgeBg + ';color:' + badgeCol + ';">' + (v.confirmed ? 'Confirmada' : 'Pendiente') + '</span>' +
+        '</div>'
+      );
+    }).join("") || '<div style="padding:14px;text-align:center;font-size:12px;color:var(--v63-muted);background:var(--v63-surface-soft);border-radius:14px;">Sin visitas pendientes en este filtro · Pulsa un cliente para agendar</div>';
+
+    var masterFiltersHtml = (!dlMode && window.__CRM_ACTOR === "juanma") ? (
+      '<div style="display:inline-flex;gap:6px;flex-wrap:wrap;">' +
+        '<button type="button" class="v63-filter-pill ' + (window.__CRM_PORTFOLIO_FILTER === "all" ? "active" : "") + '" onclick="window.setV63PortfolioFilter(\'all\')">Todos (' + (window.allClients || []).length + ')</button>' +
+        '<button type="button" class="v63-filter-pill ' + (window.__CRM_PORTFOLIO_FILTER === "npp" ? "active" : "") + '" onclick="window.setV63PortfolioFilter(\'npp\')">🏛️ NPP Directos</button>' +
+        '<button type="button" class="v63-filter-pill ' + (window.__CRM_PORTFOLIO_FILTER === "dreamlife" ? "active" : "") + '" onclick="window.setV63PortfolioFilter(\'dreamlife\')">🌐 Dreamlife</button>' +
+      '</div>'
+    ) : '';
+
+    var stickersHtml =
+      '<div class="v63-dl-stickers">' +
+        '<img class="v63-dl-sticker" src="' + DL_ASSETS.property + '" alt="Property" style="transform:rotate(-4deg);">' +
+        '<img class="v63-dl-sticker" src="' + DL_ASSETS.visas + '" alt="Visas" style="transform:rotate(3deg);">' +
+        '<img class="v63-dl-sticker" src="' + DL_ASSETS.family + '" alt="Family" style="transform:rotate(-3deg);">' +
+        '<img class="v63-dl-sticker" src="' + DL_ASSETS.docs + '" alt="Documents" style="transform:rotate(4deg);">' +
+      '</div>';
+
+    var ringStroke = dlMode ? "#4B96F2" : "#F5B700";
+    var ringTrack = dlMode ? "rgba(75,150,242,0.16)" : "rgba(255,255,255,0.18)";
+
+    shell.innerHTML =
+      '<div class="v63-hero-grid">' +
+        '<div class="v63-hero-card">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;background:' + (dlMode ? '#C1E871' : 'rgba(245,183,0,0.2)') + ';color:' + (dlMode ? '#131E49' : '#FFE066') + ';">' +
+              '<span>●</span> <span>' + activeClients.length + ' ' + t.kpi_active.toLowerCase() + ' · ' + (confirmedVisits + pendingVisits) + ' visitas</span>' +
+            '</div>' +
+            '<h2>' + (dlMode ? t.hello_dl : t.hello_master) + '</h2>' +
+            '<div class="v63-hero-sub">' + (dlMode ? t.sub_dl : t.sub_master) + '</div>' +
+            stickersHtml +
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;">' +
+              '<button type="button" class="v63-cta-btn" onclick="if(window.openNewClientModal)openNewClientModal()">' + (dlMode ? t.new_client_dl : t.new_client_master) + '</button>' +
+              masterFiltersHtml +
+            '</div>' +
+          '</div>' +
+          '<div class="v63-ring-wrap">' +
+            '<svg width="136" height="136" viewBox="0 0 136 136" style="transform:rotate(-90deg);">' +
+              '<circle cx="68" cy="68" r="' + ringRadius + '" stroke="' + ringTrack + '" stroke-width="10" fill="none"></circle>' +
+              '<circle cx="68" cy="68" r="' + ringRadius + '" stroke="' + ringStroke + '" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="' + ringCirc + '" stroke-dashoffset="' + ringOffset + '"></circle>' +
+            '</svg>' +
+            '<div style="position:absolute;text-align:center;">' +
+              '<div style="font-size:22px;font-weight:800;color:var(--v63-hero-text);">' + kycPct + '%</div>' +
+              '<div style="font-size:9.5px;font-weight:700;opacity:0.8;color:var(--v63-hero-text);">KyC OK</div>' +
+            '</div>' +
+            orbitHtml +
+          '</div>' +
+        '</div>' +
+
+        '<div class="v63-cal-card">' +
+          '<div style="display:flex;align-items:baseline;justify-content:space-between;">' +
+            '<div style="display:flex;align-items:baseline;gap:10px;">' +
+              '<span style="font-size:32px;font-weight:800;color:var(--v63-text);line-height:1;">' + String(now.getDate()).padStart(2, "0") + '</span>' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:800;color:var(--v63-text);">' + t.agenda_title + '</div>' +
+                '<div style="font-size:11px;color:var(--v63-muted);">' + monthNames[now.getMonth()] + ' ' + now.getFullYear() + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span style="padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:800;background:var(--v63-accent-soft);color:var(--v63-text);">⭐ ' + (confirmedVisits + pendingVisits) + ' activas</span>' +
+          '</div>' +
+          '<div class="v63-week-strip">' + weekStripHtml + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:6px;">' + visitsHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="v63-kpi-grid">' +
+        '<div class="v63-kpi-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+            '<span style="width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:' + (dlMode ? '#EFF2FF' : '#E5F3EB') + ';font-size:15px;">👥</span>' +
+            '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:' + (dlMode ? '#EEF9D8' : '#E5F3EB') + ';color:' + (dlMode ? '#131E49' : '#1E5B3A') + ';">+' + archivedClients.length + ' histórico</span>' +
+          '</div>' +
+          '<div class="v63-kpi-num">' + activeClients.length + '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:var(--v63-muted);margin-top:2px;">' + t.kpi_active + '</div>' +
+          '<svg viewBox="0 0 120 24" style="width:100%;height:22px;margin-top:6px;"><path d="M2 19 Q 28 18, 46 11 T 90 9 T 118 4" fill="none" stroke="' + (dlMode ? '#4B96F2' : '#1E5B3A') + '" stroke-width="2.5" stroke-linecap="round"/></svg>' +
+        '</div>' +
+
+        '<div class="v63-kpi-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+            '<span style="width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:' + (dlMode ? '#EFF2FF' : '#F9F4EA') + ';font-size:15px;">🏠</span>' +
+            '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--v63-surface-soft);color:var(--v63-text);">🎒 ' + totalBolsa + ' en bolsa</span>' +
+          '</div>' +
+          '<div class="v63-kpi-num">' + totalProps + '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:var(--v63-muted);margin-top:2px;">' + t.kpi_props + '</div>' +
+          '<svg viewBox="0 0 120 24" style="width:100%;height:22px;margin-top:6px;"><path d="M2 17 Q 32 8, 62 13 T 118 5" fill="none" stroke="' + (dlMode ? '#C1E871' : '#13294B') + '" stroke-width="2.5" stroke-linecap="round"/></svg>' +
+        '</div>' +
+
+        '<div class="v63-kpi-card" style="' + (dlMode ? 'background:linear-gradient(135deg,#131E49,#243782);color:#FFF;' : 'background:linear-gradient(135deg,#1E5B3A,#15442B);color:#FFFDF8;') + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+            '<span style="width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.16);font-size:15px;">⭐</span>' +
+            '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:' + (dlMode ? '#C1E871' : '#F5B700') + ';color:#131E49;">' + confirmedVisits + ' confirmadas</span>' +
+          '</div>' +
+          '<div class="v63-kpi-num" style="color:#FFFFFF !important;">' + (confirmedVisits + pendingVisits) + '</div>' +
+          '<div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.82);margin-top:2px;">' + t.kpi_visits + '</div>' +
+          '<svg viewBox="0 0 120 24" style="width:100%;height:22px;margin-top:6px;"><path d="M2 20 Q 25 10, 50 15 T 88 7 T 118 5" fill="none" stroke="' + (dlMode ? '#C1E871' : '#F5B700') + '" stroke-width="2.5" stroke-linecap="round"/></svg>' +
+        '</div>' +
+
+        '<div class="v63-kpi-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+            '<span style="width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:' + (dlMode ? '#FFF4E5' : '#FFF5D1') + ';font-size:15px;">📂</span>' +
+            '<span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:' + (profileAlerts > 0 ? '#FFE8D6' : 'var(--v63-surface-soft)') + ';color:' + (profileAlerts > 0 ? '#C2410C' : 'var(--v63-muted)') + ';">' + (profileAlerts > 0 ? ('🔔 ' + profileAlerts + ' cambio App') : 'App al día') + '</span>' +
+          '</div>' +
+          '<div class="v63-kpi-num">' + kycPct + '%</div>' +
+          '<div style="font-size:12px;font-weight:700;color:var(--v63-muted);margin-top:2px;">' + t.kpi_kyc + ' (' + kycSum + '/' + kycMax + ')</div>' +
+          '<div style="width:100%;height:7px;border-radius:999px;background:var(--v63-surface-soft);margin-top:11px;overflow:hidden;"><div style="height:100%;width:' + kycPct + '%;background:' + (dlMode ? 'linear-gradient(90deg,#4B96F2,#C1E871)' : 'linear-gradient(90deg,#1E5B3A,#F5B700)') + ';border-radius:999px;"></div></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  var _origRenderSidebar = window.renderSidebar;
+  window.renderSidebar = function() {
+    window.applyV63ThemeState();
+    renderV63BentoOverview();
+
+    var box = document.getElementById("clients-list");
+    if (!box) {
+      if (_origRenderSidebar) return _origRenderSidebar();
+      return;
+    }
+
+    var t = I18N_DL[window.__CRM_UI_LANG] || I18N_DL.es;
+    var visList = getVisibleClientsList();
+    var isBajaFn = function(c) { return Boolean(c.archived_baja) || String(c.status || "").toLowerCase().indexOf("baja") !== -1; };
+    var activeList = visList.filter(function(c) { return !isBajaFn(c); });
+    var archivedList = visList.filter(function(c) { return isBajaFn(c); });
+
+    if (activeList.length > 0 && !activeList.find(function(c) { return c.slug === window.selectedSlug; }) && !archivedList.find(function(c) { return c.slug === window.selectedSlug; })) {
+      window.selectedSlug = activeList[0].slug;
+    }
+
+    var searchHtml =
+      '<div style="margin-bottom:10px;">' +
+        '<input type="search" value="' + escAttrSafe(window.__CRM_SEARCH_Q) + '" oninput="window.onV63SearchInput(this.value)" placeholder="🔍 ' + t.search_ph + '" style="width:100%;padding:10px 14px;border-radius:999px;border:1.5px solid var(--v63-border);background:var(--v63-surface);color:var(--v63-text);font-size:12.5px;font-weight:600;outline:none;">' +
+      '</div>';
+
+    var cardsHtml = activeList.map(function(c) {
+      var sel = (c.slug === window.selectedSlug);
+      var isPaused = (c.active === false) || String(c.status || "").toLowerCase().indexOf("no activo") !== -1;
+      var hasReq = c.profile && c.profile.has_pending_request;
+      var partner = getClientPartner(c);
+      var lg = getClientLang(c);
+      var kb = (c.files && c.files.kyc_Badges) || {};
+      var kycCnt = ["dni", "contrato", "nominas", "renta", "vida_laboral", "referencias"].filter(function(k) { return kb[k]; }).length;
+      var kycBarPct = Math.round((kycCnt / 6) * 100);
+      var vCnt = ((c.calendar && c.calendar.visits) || []).length;
+      var pCnt = Number(c.assigned_properties || 0) || Number((c.bolsa && c.bolsa.total_in_bolsa) || 0) || 0;
+      var av = c.avatar_url || ("https://ui-avatars.com/api/?background=" + (partner === "dreamlife" ? "4B96F2" : "13294B") + "&color=fff&bold=true&name=" + encodeURIComponent(c.name || "C"));
+
+      var partnerBadge = partner === "dreamlife"
+        ? '<span style="padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:800;background:#C1E871;color:#131E49;">DREAMLIFE</span>'
+        : '<span style="padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:800;background:#FFF5D1;color:#13294B;border:1px solid #F5B700;">NPP</span>';
+
+      return (
+        '<div onclick="selectClient(\'' + c.slug + '\')" class="v63-client-card ' + (sel ? 'is-selected' : '') + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+            '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+              '<img src="' + av + '" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:2px solid ' + (sel ? '#FFF' : 'var(--v63-border)') + ';flex-shrink:0;">' +
+              '<div style="min-width:0;">' +
+                '<div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (c.name || c.slug) + '</div>' +
+                '<div style="display:flex;align-items:center;gap:5px;margin-top:3px;">' +
+                  partnerBadge +
+                  '<span style="font-size:10px;font-weight:700;opacity:0.8;">🌐 ' + lg + '</span>' +
+                  '<span style="font-size:10px;font-weight:700;">' + (isPaused ? '⚪ Pausado' : '🟢 Activo') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            (hasReq ? '<span style="padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#FFCC00;color:#131E49;">🔔 App</span>' : '') +
+          '</div>' +
+          '<div style="width:100%;height:5px;border-radius:999px;background:' + (sel ? 'rgba(255,255,255,0.2)' : 'var(--v63-surface-soft)') + ';margin:10px 0 8px 0;overflow:hidden;">' +
+            '<div style="height:100%;width:' + Math.max(12, kycBarPct) + '%;background:' + (partner === "dreamlife" ? '#C1E871' : '#F5B700') + ';border-radius:999px;"></div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;opacity:' + (sel ? '0.95' : '0.82') + ';">' +
+            '<span>🏠 ' + pCnt + ' pisos</span>' +
+            '<span>⭐ ' + vCnt + ' visitas</span>' +
+            '<span>📂 KyC ' + kycCnt + '/6</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    var archHtml = (archivedList.length > 0 && window.__CRM_ACTOR === "juanma") ? (
+      '<details style="margin-top:14px;background:var(--v63-surface-soft);border:1px solid var(--v63-border);border-radius:16px;padding:10px 12px;">' +
+        '<summary style="font-size:11.5px;font-weight:800;cursor:pointer;color:var(--v63-muted);">🗄️ Bajas / Histórico (' + archivedList.length + ')</summary>' +
+        '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+          archivedList.map(function(c) {
+            return '<div onclick="selectClient(\'' + c.slug + '\')" style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:12px;background:var(--v63-surface);cursor:pointer;font-size:12px;font-weight:700;"><span>' + c.name + '</span><span style="font-size:10px;opacity:0.7;">' + getClientPartner(c).toUpperCase() + '</span></div>';
+          }).join("") +
+        '</div>' +
+      '</details>'
+    ) : '';
+
+    box.innerHTML = searchHtml + '<div style="display:flex;flex-direction:column;gap:10px;">' + (cardsHtml || '<div style="padding:18px;text-align:center;font-size:12.5px;color:var(--v63-muted);">No hay clientes en este filtro.</div>') + '</div>' + archHtml;
+  };
+
+  var _origRenderDetail = window.renderClientDetail;
+  window.renderClientDetail = function() {
+    var vis = getVisibleClientsList();
+    var cur = (window.allClients || []).find(function(x) { return x.slug === window.selectedSlug; });
+    if (isDreamlifeEffective() && cur && getClientPartner(cur) !== "dreamlife") {
+      window.selectedSlug = vis.length > 0 ? vis[0].slug : "";
+    }
+    if (_origRenderDetail) _origRenderDetail();
+    if (window.__CRM_ACTOR === "yuliia") {
+      var gate = document.getElementById("crm-yuliia-links-gate");
+      var ws = document.getElementById("crm-yuliia-links-workspace");
+      if (gate) gate.classList.add("hidden");
+      if (ws) ws.classList.remove("hidden");
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var lockCard = document.querySelector("#crm-security-lock-overlay > div");
+    if (lockCard && !document.getElementById("v63-lock-brand-header")) {
+      var banner = document.createElement("div");
+      banner.id = "v63-lock-brand-header";
+      banner.style.cssText = "display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #E2D5BE;";
+      banner.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;"><span style="width:30px;height:30px;border-radius:10px;background:#13294B;color:#F5B700;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">N</span><span style="font-size:12px;font-weight:800;color:#13294B;">NPP Master</span></div>' +
+        '<span style="color:#CBD5E1;">×</span>' +
+        '<img src="' + DL_ASSETS.logo + '" alt="Dreamlife" style="height:22px;width:auto;">';
+      lockCard.insertBefore(banner, lockCard.firstChild);
+    }
+
+    var ncName = document.getElementById("nc-name");
+    if (ncName && !document.getElementById("nc-partner")) {
+      var wrap = document.createElement("div");
+      wrap.id = "v63-new-client-partner-wrap";
+      wrap.className = "mt-2";
+      wrap.innerHTML =
+        '<label class="block font-bold text-xs mb-1" style="color:var(--v63-text);">🌐 Cartera / Partner Asignado</label>' +
+        '<select id="nc-partner" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" style="border-color:var(--v63-border);background:var(--v63-surface);">' +
+          '<option value="dreamlife">🌐 Dreamlife Spain (Visible para Yuliia + Master)</option>' +
+          '<option value="npp_direct">🏛️ Navarro Private Properties (Privado Solo Juanma)</option>' +
+        '</select>';
+      ncName.parentNode.appendChild(wrap);
+    }
+
+    window.applyV63ThemeState();
+  });
+
+  var _origFetchForCreate = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    var u = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    if (u.indexOf("/api/crm/client/create") !== -1 && init && init.body) {
+      try {
+        var bObj = JSON.parse(init.body);
+        var pSel = document.getElementById("nc-partner");
+        bObj.partner = isDreamlifeEffective() ? "dreamlife" : ((pSel && pSel.value) || bObj.partner || "npp_direct");
+        init.body = JSON.stringify(bObj);
+      } catch (e) {}
+    }
+    return _origFetchForCreate(input, init);
+  };
+
+  function installDualPinUnlockHook() {
+    var origUnlock = window.submitCrmUnlock;
+    if (!origUnlock || origUnlock.__v63Hooked) return;
+    var wrapped = async function() {
+      var inp = document.getElementById("crm-lock-pwd-input");
+      var rawPwd = inp ? String(inp.value || "").trim() : "";
+      if (!rawPwd) return origUnlock();
+
+      var h = await sha256Hex(ROLE_SALT + rawPwd);
+      if (h === HASH_MASTER_1974) {
+        window.__CRM_ACTOR = "juanma";
+        window.__CRM_VIEW_MODE = "npp";
+        sessionStorage.setItem("npp_v63_actor", "juanma");
+        sessionStorage.setItem("npp_v63_view_mode", "npp");
+        inp.value = "19811981";
+      } else if (h === HASH_YULIIA_1981 || h === HASH_YULIIA_LONG) {
+        window.__CRM_ACTOR = "yuliia";
+        window.__CRM_VIEW_MODE = "dreamlife";
+        sessionStorage.setItem("npp_v63_actor", "yuliia");
+        sessionStorage.setItem("npp_v63_view_mode", "dreamlife");
+        inp.value = "19811981";
+      }
+      window.applyV63ThemeState();
+      return origUnlock();
+    };
+    wrapped.__v63Hooked = true;
+    window.submitCrmUnlock = wrapped;
+  }
+
+  installDualPinUnlockHook();
+  setTimeout(installDualPinUnlockHook, 250);
+  setTimeout(installDualPinUnlockHook, 1000);
+})();
+</script>
+<!-- END_NPP_V63_BENTO_DUAL -->
 </body>
 </html>
