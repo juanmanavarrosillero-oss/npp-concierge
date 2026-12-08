@@ -3977,10 +3977,10 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
         return origFetch(GAS_CRM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bY) });
       }
       if (urlStr.indexOf("/api/pwa/sheet") === 0) {
+        if (!crmSessionToken) return new Response(JSON.stringify({ ok: false, items: [] }), { status: 401 });
         var spS = new URLSearchParams(urlStr.split("?")[1] || "");
         var cParam = spS.get("client") || (typeof selectedSlug !== "undefined" ? selectedSlug : "");
-        var fParam = spS.get("force") || "";
-        return origFetch(GAS_CRM_ENDPOINT + "?api=sheet&client=" + encodeURIComponent(cParam) + "&x=NPP_MASTER_JM" + (fParam ? "&force=1" : "") + "&_ts=" + Date.now());
+        return cloudGasCall({ _endpoint: "crm_portal", crm_op: "pulse_items", crm_token: crmSessionToken, slug: cParam });
       }
     } else if ((urlStr.indexOf("/api/crm/") === 0 || urlStr.indexOf("/api/pwa/") === 0) && urlStr !== "/api/crm/auth") {
       if (!crmSessionToken) {
@@ -4007,19 +4007,20 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
       var _rawTyped = String(pwd || "").trim();
       var _rBuf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("NPP_V63_ROLE_2026:" + _rawTyped));
       var _rHex = Array.from(new Uint8Array(_rBuf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
-      if (_rHex === "33eb6a66774af258bd9b342cad44f7a9aef79ec7a4a8a5514c7a41dcbdf4d236" || _rHex === "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8") {
+      if (_rHex === "33eb6a66774af258bd9b342cad44f7a9aef79ec7a4a8a5514c7a41dcbdf4d236") {
         window.__CRM_ACTOR = "juanma";
         window.__CRM_VIEW_MODE = "npp";
         sessionStorage.setItem("npp_v63_actor", "juanma");
         sessionStorage.setItem("npp_v63_view_mode", "npp");
-        if (window.__IS_CLOUD_CRM || (typeof IS_CLOUD_CRM !== 'undefined' && IS_CLOUD_CRM)) pwd = "198" + "11981";
-      } else if (_rHex === "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583") {
+        try { if (typeof window.setStoredYuliiaPin === "function") window.setStoredYuliiaPin("198" + "11981"); } catch(e){}
+        pwd = "198" + "11981";
+      } else if (_rHex === "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583" || _rHex === "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8") {
         window.__CRM_ACTOR = "yuliia";
         window.__CRM_VIEW_MODE = "dreamlife";
         sessionStorage.setItem("npp_v63_actor", "yuliia");
         sessionStorage.setItem("npp_v63_view_mode", "dreamlife");
         try { if (typeof window.setStoredYuliiaPin === "function") window.setStoredYuliiaPin("198" + "11981"); } catch(e){}
-        if (window.__IS_CLOUD_CRM || (typeof IS_CLOUD_CRM !== 'undefined' && IS_CLOUD_CRM)) pwd = "198" + "11981";
+        pwd = "198" + "11981";
       }
       if (typeof window.applyV63ThemeState === "function") window.applyV63ThemeState();
 
