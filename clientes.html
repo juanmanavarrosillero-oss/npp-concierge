@@ -4054,8 +4054,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
         applyCloudUiRestrictions();
         var _dp = document.getElementById("client-detail-panel");
         if (_dp) _dp.innerHTML = '<div class="card-npp p-8 text-center font-mono text-sm text-[#24424D] font-bold animate-pulse">⏳ Leyendo Google Sheet en vivo...</div>';
-        if (window.__CRM_ACTOR === "juanma" && typeof window.loadMasterDiagnostics68 === "function") { window.loadMasterDiagnostics68(false); }
         await loadCRM("");
+        if (window.__CRM_ACTOR === "juanma" && typeof window.loadMasterDiagnostics68 === "function") { window.loadMasterDiagnostics68(false); }
         applyCloudUiRestrictions();
       } else {
         if (err) {
@@ -4936,8 +4936,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   var HASH_MASTER_1974 = "33eb6a66774af258bd9b342cad44f7a9aef79ec7a4a8a5514c7a41dcbdf4d236";
   var HASH_YULIIA_1981 = "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583";
   var HASH_YULIIA_LONG = "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8";
-  var PARTNER_FALLBACK = {};
-  var LANG_FALLBACK = {};
+  var PARTNER_FALLBACK = { "alla": "dreamlife" };
+  var LANG_FALLBACK = { "alla": "en" };
 
   var DL_ASSETS = {
     logo: "https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg",
@@ -5017,7 +5017,7 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     if (!c) return "npp_direct";
     var p = String(c.partner || PARTNER_FALLBACK[c.slug] || "").toLowerCase();
     if (p.indexOf("dream") !== -1) return "dreamlife";
-    
+    if (!p && String(c.executive_summary || "").toLowerCase().indexOf("dreamlife") !== -1) return "dreamlife";
     return p || "npp_direct";
   }
 
@@ -6469,8 +6469,68 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     return window.__CRM_ACTOR === 'juanma' && document.documentElement.getAttribute('data-crm-theme') !== 'dreamlife';
   }
 
+  function buildCloudMasterDiag68() {
+    var list = (typeof allClients !== 'undefined' && Array.isArray(allClients)) ? allClients : [];
+    var rows = list.map(function(c) {
+      var bolsaCnt = Number((c.bolsa && c.bolsa.total_in_bolsa) || 0) || 0;
+      var assignedCnt = Number(c.assigned_properties || 0) || 0;
+      var visCnt = ((c.calendar && c.calendar.visits) || []).length;
+      var hasReq = Boolean(c.profile && c.profile.has_pending_request);
+      var eng = c.engine || {};
+      return {
+        slug: c.slug,
+        name: c.name || c.slug,
+        lang: String(c.lang || eng.lang || 'EN').toUpperCase().slice(0, 2),
+        partner_label: (String(c.partner || 'dreamlife').toLowerCase().indexOf('dream') !== -1) ? 'Dreamlife Spain · Yuliia' : 'NPP Directo',
+        fingerprint: (eng.max_price_strict || 1700) + '€ · ≥' + (eng.min_m2 || 60) + 'm² · ' + (eng.min_rooms || 1) + '+ hab',
+        active: c.active !== false,
+        validation_status: c.validation_status || 'validated',
+        app_tier: c.app_tier || 'tier_2',
+        has_pending_request: hasReq,
+        sheet_url: c.sheet_url || '',
+        pwa_url: c.prod_pwa_url || c.pwa_url || '',
+        counts: { pending: assignedCnt, doubt: 0, visit: visCnt, bolsa: bolsaCnt, discard_pct: 0, discarded: Number((c.bolsa && c.bolsa.descartados_historicos) || 0) || 0 },
+        health: {
+          code: 'optimal',
+          tone: 'green',
+          label: 'Activo Cloud 24/7',
+          headline: assignedCnt + ' pisos en Sheet · ' + visCnt + ' visitas en agenda',
+          detail: String(c.executive_summary || 'Sincronizado con Google Sheets 24/7.').slice(0, 145)
+        },
+        signals: []
+      };
+    });
+    return {
+      ok: true,
+      generated_at: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + ' (Cloud)',
+      kpis: {
+        total_subclients: rows.length,
+        partners_active: 1,
+        optimal_count: rows.length,
+        attention_count: 0,
+        dry_count: 0,
+        pending_validation: 0,
+        pending_app_changes: rows.filter(function(r){ return r.has_pending_request; }).length,
+        upgrade_opportunities: 0,
+        app_leads_total: 0
+      },
+      rows: rows
+    };
+  }
+
   window.loadMasterDiagnostics68 = async function(forceRefresh) {
     if (!isMasterMode68() || !window.__CRM_UNLOCKED) return;
+    if (window.__IS_CLOUD_CRM) {
+      if (forceRefresh && typeof loadCRM === 'function') {
+        window.__V68_LOADING = true;
+        renderMasterMatrix68();
+        await loadCRM(typeof selectedSlug !== 'undefined' ? selectedSlug : '');
+      }
+      window.__V68_DIAG = buildCloudMasterDiag68();
+      window.__V68_LOADING = false;
+      renderMasterMatrix68();
+      return;
+    }
     if (forceRefresh) { window.__V68_LOADING = true; renderMasterMatrix68(); }
     try {
       var url = '/api/crm/master-diagnostics' + (forceRefresh ? '?force=1' : '');
