@@ -1433,6 +1433,13 @@
         if (!allClients.find(c => c.slug === selectedSlug) && allClients.length > 0) {
           selectedSlug = activeOnly.length > 0 ? activeOnly[0].slug : allClients[0].slug;
         }
+        /* AUTO_HYDRATE_CLOUD_SLUG_V74 */
+        if (window.__IS_CLOUD_CRM && !forceSheetSlug && selectedSlug) {
+          const _selObj = allClients.find(x => x.slug === selectedSlug);
+          if (_selObj && _selObj._summary_only) {
+            return await loadCRM(selectedSlug);
+          }
+        }
         renderSidebar();
         renderClientDetail();
       } catch (e) {
@@ -3569,6 +3576,7 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   }
 
   function renderPulseTrayOnly() {
+    if (typeof window.renderInteractiveTray72 === "function") { return window.renderInteractiveTray72(); }
     var trayBox = document.getElementById("crm-pulse-tray-cards");
     var c = (allClients || []).find(function(x) { return x.slug === selectedSlug; });
     if (!trayBox || !c) return;
@@ -3609,6 +3617,12 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     var c = (allClients || []).find(function(x) { return x.slug === selectedSlug; });
     var tabVis = document.getElementById("crm-tab-panel-visitas");
     if (!c || !tabVis) return;
+    var _isDl73 = (window.__CRM_ACTOR === "yuliia") || (document.documentElement.getAttribute("data-crm-theme") === "dreamlife") || (document.documentElement.getAttribute("data-master-peek") === "1");
+    if (_isDl73 && window.__autoTraySlug73 !== c.slug) {
+      window._crmPulseState.bucket = window._crmPulseState.bucket || "pending";
+      window._crmPulseState.openTray = true;
+      window.__autoTraySlug73 = c.slug;
+    } // END_AUTO_OPEN_TRAY_V73
 
     var host = document.getElementById("crm-integrated-pulse-host");
     if (!host) {
@@ -3939,6 +3953,10 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
         var bEx = JSON.parse(init.body || "{}");
         return cloudGasCall(Object.assign({ _endpoint: "crm_portal", crm_op: "create_expose", crm_token: crmSessionToken }, bEx));
       }
+      if (urlStr === "/api/crm/property/action") {
+        var bPA = JSON.parse(init.body || "{}");
+        return cloudGasCall(Object.assign({ _endpoint: "crm_portal", crm_op: "prop_action", crm_token: crmSessionToken }, bPA));
+      }
       if (urlStr === "/api/crm/kyc/toggle") {
         var bK = JSON.parse(init.body || "{}");
         return cloudGasCall({ _endpoint: "crm_portal", crm_op: "kyc_toggle", crm_token: crmSessionToken, slug: bK.slug, key: bK.key, value: bK.value });
@@ -4016,7 +4034,7 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
         pwd = "198" + "11981";
       } else if (_rHex === "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583" || _rHex === "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8") {
         window.__CRM_ACTOR = "yuliia";
-        window.__CRM_VIEW_MODE = "dreamlife";
+        window.__CRM_VIEW_MODE = "dreamlife"; window.activeClientTab = "visitas"; window.__autoTraySlug73 = ""; window.activeClientTab = "visitas"; window.__autoTraySlug73 = "";
         sessionStorage.setItem("npp_v63_actor", "yuliia");
         sessionStorage.setItem("npp_v63_view_mode", "dreamlife");
         try { if (typeof window.setStoredYuliiaPin === "function") window.setStoredYuliiaPin("198" + "11981"); } catch(e){}
@@ -4936,8 +4954,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   var HASH_MASTER_1974 = "33eb6a66774af258bd9b342cad44f7a9aef79ec7a4a8a5514c7a41dcbdf4d236";
   var HASH_YULIIA_1981 = "a1cc0c0491b8750c9283cc7e0ccaa55604f05d16c7698e76c951a5910cd7e583";
   var HASH_YULIIA_LONG = "0c09fcf98ff84fb877aeb5e23a7dfccae0b9b2c51e8aee43f5b81984c187b0a8";
-  var PARTNER_FALLBACK = { "alla": "dreamlife" };
-  var LANG_FALLBACK = { "alla": "en" };
+  var PARTNER_FALLBACK = { "alla": "dreamlife", "alla_2": "dreamlife" };
+  var LANG_FALLBACK = { "alla": "en", "alla_2": "en" };
 
   var DL_ASSETS = {
     logo: "https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg",
@@ -5081,6 +5099,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   window.switchMasterPreviewMode = function(mode) {
     if (window.__CRM_ACTOR !== "juanma") return;
     window.__CRM_VIEW_MODE = mode;
+    if (mode === "dreamlife") { window.activeClientTab = "visitas"; window.__autoTraySlug73 = ""; }
+    if (mode === "dreamlife") { window.activeClientTab = "visitas"; window.__autoTraySlug73 = ""; }
     sessionStorage.setItem("npp_v63_view_mode", mode);
     window.applyV63ThemeState();
     if (typeof window.renderSidebar === "function") window.renderSidebar();
@@ -5525,7 +5545,7 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
         inp.value = "19811981";
       } else if (h === HASH_YULIIA_1981 || h === HASH_YULIIA_LONG) {
         window.__CRM_ACTOR = "yuliia";
-        window.__CRM_VIEW_MODE = "dreamlife";
+        window.__CRM_VIEW_MODE = "dreamlife"; window.activeClientTab = "visitas"; window.__autoTraySlug73 = ""; window.activeClientTab = "visitas"; window.__autoTraySlug73 = "";
         sessionStorage.setItem("npp_v63_actor", "yuliia");
         sessionStorage.setItem("npp_v63_view_mode", "dreamlife");
         if (typeof window.setStoredYuliiaPin === "function") window.setStoredYuliiaPin("198" + "11981");
@@ -6225,42 +6245,21 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
 
 
 
+
+
 <!-- START_NPP_EXECUTIVE_RADAR_V68 -->
 <style id="npp-exec-radar-v68-css">
-  /* En modo Master (1974, tema NPP): ocultar por completo las 2 columnas clásicas y el perfil de Alla.
-     <main> pasa a ser un Slide-Over Drawer oculto a la derecha que solo sale al pulsar [Ajustar Perfil]. */
-  html[data-crm-actor="juanma"][data-crm-theme="npp"] {
-    --v63-bg: #F3EFE7 !important;
-    --v63-bg-grad: #F3EFE7 !important;
-  }
-  html[data-crm-actor="juanma"][data-crm-theme="npp"] main > aside {
-    display: none !important;
-  }
+  html[data-crm-actor="juanma"][data-crm-theme="npp"] { --v63-bg: #F3EFE7 !important; --v63-bg-grad: #F3EFE7 !important; }
+  html[data-crm-actor="juanma"][data-crm-theme="npp"] main > aside { display: none !important; }
   html[data-crm-actor="juanma"][data-crm-theme="npp"] main {
-    position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: min(980px, 95vw) !important;
-    max-width: 980px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    z-index: 9400 !important;
-    background: #F7F4ED !important;
-    border-left: 1px solid #CFC5B4 !important;
-    box-shadow: -24px 0 60px rgba(15, 23, 42, 0.22) !important;
-    overflow-y: auto !important;
-    display: block !important;
-    transform: translateX(104%) !important;
-    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: min(980px, 95vw) !important; max-width: 980px !important; margin: 0 !important; padding: 0 !important;
+    z-index: 9400 !important; background: #F7F4ED !important; border-left: 1px solid #CFC5B4 !important;
+    box-shadow: -24px 0 60px rgba(15, 23, 42, 0.22) !important; overflow-y: auto !important; display: block !important;
+    transform: translateX(104%) !important; transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
-  html[data-crm-actor="juanma"][data-crm-theme="npp"][data-master-drawer="open"] main {
-    transform: translateX(0) !important;
-  }
-  html[data-crm-actor="juanma"][data-crm-theme="npp"] #client-detail-panel {
-    padding: 18px 22px 48px 22px !important;
-  }
-  /* Dentro del cajón Master: mostrar exclusivamente el Perfil de Búsqueda salvo inspección operativa puntual */
+  html[data-crm-actor="juanma"][data-crm-theme="npp"][data-master-drawer="open"] main { transform: translateX(0) !important; }
+  html[data-crm-actor="juanma"][data-crm-theme="npp"] #client-detail-panel { padding: 18px 22px 48px 22px !important; }
   html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #crm-tab-btn-visitas,
   html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #crm-tab-btn-enlaces,
   html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #crm-tab-btn-docs,
@@ -6270,134 +6269,26 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #client-detail-panel > .card-npp {
     display: none !important;
   }
-  html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #crm-tab-panel-perfil {
-    display: block !important;
-  }
+  html[data-crm-actor="juanma"][data-crm-theme="npp"]:not([data-master-peek="1"]) #crm-tab-panel-perfil { display: block !important; }
 
-  #v68-drawer-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9350;
-    background: rgba(15, 23, 42, 0.36);
-    backdrop-filter: blur(2px);
-  }
-  html[data-crm-actor="juanma"][data-crm-theme="npp"][data-master-drawer="open"] #v68-drawer-backdrop {
-    display: block;
-  }
+  #v68-drawer-backdrop { display: none; position: fixed; inset: 0; z-index: 9350; background: rgba(15, 23, 42, 0.36); backdrop-filter: blur(2px); }
+  html[data-crm-actor="juanma"][data-crm-theme="npp"][data-master-drawer="open"] #v68-drawer-backdrop { display: block; }
 
-  /* Estilos clínicos tipo La Central :8080 */
-  .v68-kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  @media (max-width: 1024px) {
-    .v68-kpi-strip { grid-template-columns: repeat(2, 1fr); }
-  }
-  .v68-kpi-tile {
-    background: #FFFFFF;
-    border: 1px solid #DDD5C7;
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 84px;
-  }
-  .v68-kpi-lbl {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #64748B;
-  }
-  .v68-kpi-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: #0F172A;
-    line-height: 1.15;
-    margin-top: 4px;
-  }
-  .v68-kpi-sub {
-    font-size: 11.5px;
-    color: #64748B;
-    margin-top: 4px;
-  }
-  .v68-matrix-card {
-    background: #FFFFFF;
-    border: 1px solid #DDD5C7;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-  }
-  .v68-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 16px;
-    border-bottom: 1px solid #EAE4D9;
-    background: #FAF8F4;
-  }
-  .v68-flt-btn {
-    padding: 5px 11px;
-    border-radius: 8px;
-    font-size: 11.5px;
-    font-weight: 700;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #475569;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .v68-flt-btn.active {
-    background: #13294B;
-    color: #FFFFFF;
-  }
-  .v68-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
-  .v68-table th {
-    padding: 10px 14px;
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #64748B;
-    background: #F8F6F1;
-    border-bottom: 1px solid #E5DFD3;
-    white-space: nowrap;
-  }
-  .v68-table td {
-    padding: 13px 14px;
-    border-bottom: 1px solid #EFECE4;
-    vertical-align: middle;
-    font-size: 12.5px;
-    color: #1E293B;
-  }
-  .v68-table tr:last-child td {
-    border-bottom: none;
-  }
-  .v68-table tr:hover td {
-    background: #FCFBF8;
-  }
-  .v68-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+  .v68-kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 1024px) { .v68-kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  .v68-kpi-tile { background: #FFFFFF; border: 1px solid #DDD5C7; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 84px; }
+  .v68-kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #64748B; }
+  .v68-kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; color: #0F172A; line-height: 1.15; margin-top: 4px; }
+  .v68-kpi-sub { font-size: 11.5px; color: #64748B; margin-top: 4px; }
+  .v68-matrix-card { background: #FFFFFF; border: 1px solid #DDD5C7; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); margin-bottom: 14px; }
+  .v68-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; border-bottom: 1px solid #EAE4D9; background: #FAF8F4; }
+  .v68-flt-btn { padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; background: transparent; color: #475569; cursor: pointer; }
+  .v68-flt-btn.active { background: #13294B; color: #FFFFFF; }
+  .v68-table { width: 100%; border-collapse: collapse; text-align: left; }
+  .v68-table th { padding: 9px 14px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; background: #F8F6F1; border-bottom: 1px solid #E5DFD3; white-space: nowrap; }
+  .v68-table td { padding: 12px 14px; border-bottom: 1px solid #EFECE4; vertical-align: middle; font-size: 12.5px; color: #1E293B; }
+  .v68-table tr:last-child td { border-bottom: none; }
+  .v68-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
   .v68-tone-green { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
   .v68-tone-amber { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
   .v68-tone-red { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
@@ -6406,48 +6297,66 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   .v68-tone-purple { background: #FAF5FF; color: #6B21A8; border: 1px solid #E9D5FF; }
   .v68-tone-gold { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
   .v68-tone-emerald { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-  .v68-sel {
-    width: 100%;
-    padding: 5px 8px;
-    border-radius: 8px;
-    border: 1px solid #D5CBB8;
-    background: #FAF8F5;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #13294B;
-    cursor: pointer;
-    outline: none;
-  }
-  .v68-btn-primary {
-    padding: 7px 12px;
-    border-radius: 9px;
-    background: #13294B;
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-  }
+  .v68-sel { width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid #D5CBB8; background: #FAF8F5; font-size: 11.5px; font-weight: 700; color: #13294B; cursor: pointer; outline: none; }
+  .v68-btn-primary { padding: 7px 12px; border-radius: 9px; background: #13294B; color: #FFFFFF; font-size: 11.5px; font-weight: 700; border: none; cursor: pointer; white-space: nowrap; }
   .v68-btn-primary:hover { background: #1E3A66; }
-  .v68-btn-ghost {
-    padding: 6px 9px;
-    border-radius: 8px;
-    background: #F8F6F1;
-    color: #334155;
-    font-size: 11.5px;
-    font-weight: 700;
-    border: 1px solid #DDD5C7;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .v68-btn-ghost { padding: 6px 10px; border-radius: 8px; background: #F8F6F1; color: #334155; font-size: 11.5px; font-weight: 700; border: 1px solid #DDD5C7; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
   .v68-btn-ghost:hover { background: #EFECE4; color: #0F172A; }
 </style>
 
 <div id="v68-drawer-backdrop" onclick="window.closeMasterProfileDrawer()"></div>
+
+<div id="v70-saas-modal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:19600;background:rgba(15,23,42,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+  <div style="max-width:560px;width:100%;background:#FFFFFF;color:#0F172A;border-radius:18px;border:1px solid #DDD5C7;box-shadow:0 24px 60px rgba(15,23,42,0.28);padding:22px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EFECE4;padding-bottom:12px;margin-bottom:14px;">
+      <div>
+        <h3 style="margin:0;font-size:16px;font-weight:800;color:#13294B;">🧪 Simulador de Modelo Económico B2B (En definición)</h3>
+        <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">Pon 0 € en cualquier concepto que prefieras no cobrar como fijo mensual</p>
+      </div>
+      <button type="button" onclick="document.getElementById('v70-saas-modal').style.display='none'" style="border:none;background:transparent;font-size:18px;font-weight:800;color:#64748B;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;">
+      <div style="padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;">
+        <label style="display:block;font-weight:800;color:#13294B;margin-bottom:4px;">🏢 Fijo Partner Corporativo (€/mes)</label>
+        <input id="v70-inp-partner-base" type="number" step="10" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;">
+        <div style="font-size:10.5px;color:#64748B;margin-top:4px;">0 € si solo cobras por asiento Admin + subcliente</div>
+      </div>
+
+      <div style="padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;">
+        <label style="display:block;font-weight:800;color:#13294B;margin-bottom:4px;">👩‍💼 Licencia Usuario Admin (€/mes)</label>
+        <input id="v70-inp-admin-seat" type="number" step="5" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;">
+        <div style="font-size:10.5px;color:#64748B;margin-top:4px;">Por asiento gestor restringido (ej. Yuliia)</div>
+      </div>
+
+      <div style="grid-column:span 2;border-top:1px solid #EFECE4;padding-top:10px;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#64748B;margin-bottom:8px;">Cuota por Subcliente Activo según Perfil de APP (€/mes)</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div style="padding:10px;border-radius:10px;background:#FAF8F5;border:1px solid #DDD5C7;">
+            <label style="display:block;font-weight:800;font-size:11.5px;margin-bottom:4px;">🥉 Perfil 1 · Auto</label>
+            <input id="v70-inp-t1" type="number" step="5" style="width:100%;padding:7px 9px;border-radius:7px;border:1px solid #CBD5E1;font-family:'JetBrains Mono',monospace;font-weight:700;">
+            <div style="font-size:10px;color:#64748B;margin-top:4px;">Ficha auto por docs · 0h llamadas</div>
+          </div>
+          <div style="padding:10px;border-radius:10px;background:#FAF8F5;border:1px solid #DDD5C7;">
+            <label style="display:block;font-weight:800;font-size:11.5px;margin-bottom:4px;">🥈 Perfil 2 · Yuliia</label>
+            <input id="v70-inp-t2" type="number" step="5" style="width:100%;padding:7px 9px;border-radius:7px;border:1px solid #CBD5E1;font-family:'JetBrains Mono',monospace;font-weight:700;">
+            <div style="font-size:10px;color:#64748B;margin-top:4px;">Perfil mejorado + Yuliia llama</div>
+          </div>
+          <div style="padding:10px;border-radius:10px;background:#FEF9C3;border:1px solid #FDE047;">
+            <label style="display:block;font-weight:800;font-size:11.5px;margin-bottom:4px;">🥇 Perfil 3 · VIP</label>
+            <input id="v70-inp-t3" type="number" step="5" style="width:100%;padding:7px 9px;border-radius:7px;border:1px solid #CBD5E1;background:#FFF;font-family:'JetBrains Mono',monospace;font-weight:700;">
+            <div style="font-size:10px;color:#713F12;margin-top:4px;">Arbitraje agencias + €/m² + API</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid #EFECE4;">
+      <button type="button" onclick="document.getElementById('v70-saas-modal').style.display='none'" class="v68-btn-ghost">Cerrar</button>
+      <button type="button" onclick="window.saveV70SaasPricing()" class="v68-btn-primary">💾 Guardar Parámetros</button>
+    </div>
+  </div>
+</div>
 
 <script id="npp-exec-radar-v68-js">
 (function() {
@@ -6469,111 +6378,195 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     return window.__CRM_ACTOR === 'juanma' && document.documentElement.getAttribute('data-crm-theme') !== 'dreamlife';
   }
 
-  function buildCloudMasterDiag68() {
+  function getDreamlifePartnerObj() {
+    var ps = (window.__V68_DIAG && window.__V68_DIAG.partners) || [];
+    return ps[0] || {
+      id: 'dreamlife', name: 'Dreamlife Spain', status: 'active',
+      partner_base_fee: 0, admin_seat_fee: 95,
+      admin_users: [{ id: 'yuliia', name: 'Yuliia', pin_hint: '1981', role: 'Admin Restringido', active: true }],
+      tier_fees: { pilot_0: 0, tier_1: 30, tier_2: 60, tier_3: 90 }
+    };
+  }
+
+  window.openV70SaasModal = function() {
+    var p = getDreamlifePartnerObj();
+    var tf = p.tier_fees || {};
+    document.getElementById('v70-inp-partner-base').value = Number(p.partner_base_fee != null ? p.partner_base_fee : 0);
+    document.getElementById('v70-inp-admin-seat').value = Number(p.admin_seat_fee != null ? p.admin_seat_fee : 95);
+    document.getElementById('v70-inp-t1').value = Number(tf.tier_1 != null ? tf.tier_1 : 30);
+    document.getElementById('v70-inp-t2').value = Number(tf.tier_2 != null ? tf.tier_2 : 60);
+    document.getElementById('v70-inp-t3').value = Number(tf.tier_3 != null ? tf.tier_3 : 90);
+    document.getElementById('v70-saas-modal').style.display = 'flex';
+  };
+
+  window.saveV70SaasPricing = async function() {
+    var p = getDreamlifePartnerObj();
+    var payload = {
+      partner_id: p.id || 'dreamlife',
+      name: p.name || 'Dreamlife Spain',
+      status: p.status || 'active',
+      partner_base_fee: Number(document.getElementById('v70-inp-partner-base').value || 0),
+      admin_seat_fee: Number(document.getElementById('v70-inp-admin-seat').value || 0),
+      admin_users: p.admin_users || [{ id: 'yuliia', name: 'Yuliia', pin_hint: '1981', role: 'Admin Restringido', active: true }],
+      tier_fees: {
+        pilot_0: 0,
+        tier_1: Number(document.getElementById('v70-inp-t1').value || 0),
+        tier_2: Number(document.getElementById('v70-inp-t2').value || 0),
+        tier_3: Number(document.getElementById('v70-inp-t3').value || 0)
+      }
+    };
+    document.getElementById('v70-saas-modal').style.display = 'none';
+    if (window.__IS_CLOUD_CRM) { try { localStorage.setItem('npp_cloud_saas_cfg_v74', JSON.stringify({ dreamlife: Object.assign(p, payload) })); } catch(e){} } else { await fetch('/api/crm/saas-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
+    await window.loadMasterDiagnostics68(true);
+  };
+
+  window.toggleAdminSeatV70 = async function(adminIdx) {
+    var p = getDreamlifePartnerObj();
+    var users = (p.admin_users || []).slice();
+    if (!users[adminIdx]) return;
+    users[adminIdx].active = (users[adminIdx].active === false) ? true : false;
+    await fetch('/api/crm/saas-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ partner_id: p.id || 'dreamlife', admin_users: users }) });
+    await window.loadMasterDiagnostics68(true);
+  };
+
+  window.addAdminSeatV70 = async function() {
+    var p = getDreamlifePartnerObj();
+    var newName = prompt('Nombre del nuevo Usuario Admin restringido en ' + (p.name || 'Dreamlife') + ':');
+    if (!newName || !newName.trim()) return;
+    var users = (p.admin_users || []).slice();
+    users.push({ id: newName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_'), name: newName.trim(), pin_hint: 'PIN', role: 'Admin Restringido', active: true });
+    await fetch('/api/crm/saas-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ partner_id: p.id || 'dreamlife', admin_users: users }) });
+    await window.loadMasterDiagnostics68(true);
+  };
+
+  async function buildCloudDiagnostics74() {
     var list = (typeof allClients !== 'undefined' && Array.isArray(allClients)) ? allClients : [];
-    var rows = list.map(function(c) {
-      var bolsaCnt = Number((c.bolsa && c.bolsa.total_in_bolsa) || 0) || 0;
-      var assignedCnt = Number(c.assigned_properties || 0) || 0;
-      var visCnt = ((c.calendar && c.calendar.visits) || []).length;
+    var savedCfg = null;
+    try { savedCfg = JSON.parse(localStorage.getItem('npp_cloud_saas_cfg_v74') || 'null'); } catch (e) {}
+    var pObj = (savedCfg && savedCfg.dreamlife) || {
+      id: 'dreamlife', name: 'Dreamlife Spain', status: 'active',
+      partner_base_fee: 0, admin_seat_fee: 95,
+      admin_users: [{ id: 'yuliia', name: 'Yuliia', pin_hint: '1981', role: 'Admin Restringido', active: true }],
+      tier_fees: { pilot_0: 0, tier_1: 30, tier_2: 60, tier_3: 90 }
+    };
+    var actAdmins = (pObj.admin_users || []).filter(function(u) { return u.active !== false; }).length;
+    pObj.active_admins_count = actAdmins;
+    pObj.total_partner_mrr = Number(pObj.partner_base_fee || 0) + (actAdmins * Number(pObj.admin_seat_fee || 0));
+
+    var kpi = {
+      total_subclients: 0, partners_active: 1, active_admin_seats: actAdmins,
+      optimal_count: 0, attention_count: 0, dry_count: 0,
+      pending_validation: 0, pending_app_changes: 0, upgrade_opportunities: 0
+    };
+    var rows = [];
+
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (!c || !c.slug || c.archived_baja) continue;
+      kpi.total_subclients++;
+
+      var items = [];
+      try {
+        var rp = await fetch('/api/crm/pulse-items?slug=' + encodeURIComponent(c.slug));
+        var dp = await rp.json();
+        items = (dp && dp.items) || [];
+        if (items.length && window._crmSheetCache) {
+          window._crmSheetCache[c.slug] = { items: items, telemetry: (dp && dp.telemetry) || {} };
+        }
+      } catch (eP) {}
+
+      var cnt = { pending: 0, doubt: 0, visit: 0, discarded: 0, bolsa: Number((c.bolsa && c.bolsa.total_in_bolsa) || 0), discard_pct: 0 };
+      items.forEach(function(it) {
+        var tU = String(it.title || '').toUpperCase();
+        var st = String(it.status || '').toLowerCase();
+        if (it.unpublished || tU.indexOf('BAJA PORTAL') !== -1 || st.indexOf('baja') !== -1) return;
+        if (st.indexOf('descart') !== -1 || st.indexOf('discard') !== -1 || st.indexOf('откл') !== -1 || st.indexOf('❌') !== -1) cnt.discarded++;
+        else if (st.indexOf('duda') !== -1 || st.indexOf('doubt') !== -1 || st.indexOf('вопрос') !== -1 || st.indexOf('🤔') !== -1) cnt.doubt++;
+        else if (st.indexOf('visit') !== -1 || st.indexOf('viewing') !== -1 || st.indexOf('agend') !== -1 || st.indexOf('визит') !== -1 || st.indexOf('⭐') !== -1) cnt.visit++;
+        else cnt.pending++;
+      });
+      var engaged = cnt.visit + cnt.doubt;
+      var evalTot = engaged + cnt.discarded;
+      cnt.discard_pct = evalTot > 0 ? Math.round((cnt.discarded / evalTot) * 100) : 0;
+
       var hasReq = Boolean(c.profile && c.profile.has_pending_request);
-      var eng = c.engine || {};
-      return {
+      if (hasReq) kpi.pending_app_changes++;
+
+      var health = { code: 'optimal', tone: 'green', label: 'OK · FLUIDO', headline: cnt.pending + ' por valorar · ' + engaged + ' en interés.', detail: 'Rendimiento sano (' + cnt.visit + ' visitas · ' + cnt.discard_pct + '% descarte).' };
+      if ((cnt.pending + cnt.bolsa) === 0 && engaged < 3) {
+        kpi.dry_count++; kpi.attention_count++;
+        health = { code: 'dry', tone: 'red', label: 'SIN RESULTADOS', headline: '0 pendientes en App.', detail: 'Conviene abrir presupuesto o zonas en Ajustar.' };
+      } else if (cnt.pending >= 45) {
+        kpi.attention_count++;
+        health = { code: 'backlog', tone: 'amber', label: 'COLA ACUMULADA', headline: cnt.pending + ' sin revisar en App · ' + engaged + ' en interés (' + cnt.visit + ' vis, ' + cnt.doubt + ' duda).', detail: 'Caudal abundante (' + cnt.discard_pct + '% descarte). Revisar si conviene afinar filtro.' };
+      } else if (evalTot >= 10 && cnt.discard_pct >= 72 && engaged <= 2) {
+        kpi.attention_count++;
+        health = { code: 'friction', tone: 'amber', label: 'ALTO DESCARTE', headline: 'Descarta el ' + cnt.discard_pct + '% con ' + engaged + ' en interés.', detail: 'Revisar vetos o estilo en Ajustar.' };
+      } else {
+        kpi.optimal_count++;
+      }
+
+      var eng = c.engine || c.engine_config || {};
+      var pmax = Number(eng.max_price_strict || 1700);
+      var m2 = Number(eng.min_m2 || 60);
+      var rm = Number(eng.min_rooms || 1);
+      var signals = [];
+      var sumLow = String(c.executive_summary || '').toLowerCase();
+      if (sumLow.indexOf('venta') !== -1 || sumLow.indexOf('liquidez') !== -1 || sumLow.indexOf('no lucrativ') !== -1 || sumLow.indexOf('ee.uu') !== -1) {
+        signals.push({ tone: 'purple', badge: '💎 Potencial Compra :8080', reason: 'Liquidez acreditada en expediente para transición a Compra Prime.' });
+      }
+      if (signals.length) kpi.upgrade_opportunities++;
+
+      var appUrl = c.prod_pwa_url || (c.pwa_token ? ('https' + '://app.navarroprivateproperties.com/?x=' + encodeURIComponent(c.pwa_token)) : '');
+      rows.push({
         slug: c.slug,
         name: c.name || c.slug,
-        lang: String(c.lang || eng.lang || 'EN').toUpperCase().slice(0, 2),
-        partner_label: (String(c.partner || 'dreamlife').toLowerCase().indexOf('dream') !== -1) ? 'Dreamlife Spain · Yuliia' : 'NPP Directo',
-        fingerprint: (eng.max_price_strict || 1700) + '€ · ≥' + (eng.min_m2 || 60) + 'm² · ' + (eng.min_rooms || 1) + '+ hab',
-        active: c.active !== false,
+        partner: 'dreamlife',
+        partner_name: 'Dreamlife Spain',
+        lang: String(c.lang || eng.lang || 'ES').toUpperCase().slice(0, 2),
         validation_status: c.validation_status || 'validated',
         app_tier: c.app_tier || 'tier_2',
+        active: c.active !== false,
         has_pending_request: hasReq,
+        fingerprint: 'Hasta ' + pmax + ' € · ≥' + m2 + ' m² · ' + rm + '+ hab',
+        counts: cnt,
+        health: health,
+        signals: signals,
         sheet_url: c.sheet_url || '',
-        pwa_url: c.prod_pwa_url || c.pwa_url || '',
-        counts: { pending: assignedCnt, doubt: 0, visit: visCnt, bolsa: bolsaCnt, discard_pct: 0, discarded: Number((c.bolsa && c.bolsa.descartados_historicos) || 0) || 0 },
-        health: {
-          code: 'optimal',
-          tone: 'green',
-          label: 'Activo Cloud 24/7',
-          headline: assignedCnt + ' pisos en Sheet · ' + visCnt + ' visitas en agenda',
-          detail: String(c.executive_summary || 'Sincronizado con Google Sheets 24/7.').slice(0, 145)
-        },
-        signals: []
-      };
-    });
+        pwa_url: appUrl
+      });
+    }
+    var nowD = new Date();
     return {
       ok: true,
-      generated_at: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + ' (Cloud)',
-      kpis: {
-        total_subclients: rows.length,
-        partners_active: 1,
-        optimal_count: rows.length,
-        attention_count: 0,
-        dry_count: 0,
-        pending_validation: 0,
-        pending_app_changes: rows.filter(function(r){ return r.has_pending_request; }).length,
-        upgrade_opportunities: 0,
-        app_leads_total: 0
-      },
+      generated_at: nowD.toTimeString().slice(0, 8) + ' Cloud',
+      kpis: kpi,
+      partners: [pObj],
       rows: rows
     };
   }
 
   window.loadMasterDiagnostics68 = async function(forceRefresh) {
     if (!isMasterMode68() || !window.__CRM_UNLOCKED) return;
-    if (window.__IS_CLOUD_CRM) {
-      if (forceRefresh && typeof loadCRM === 'function') {
-        window.__V68_LOADING = true;
-        renderMasterMatrix68();
-        await loadCRM(typeof selectedSlug !== 'undefined' ? selectedSlug : '');
-      }
-      window.__V68_DIAG = buildCloudMasterDiag68();
-      window.__V68_LOADING = false;
-      renderMasterMatrix68();
-      return;
-    }
     if (forceRefresh) { window.__V68_LOADING = true; renderMasterMatrix68(); }
     try {
-      var url = '/api/crm/master-diagnostics' + (forceRefresh ? '?force=1' : '');
-      var r = await fetch(url);
+      if (window.__IS_CLOUD_CRM) { window.__V68_DIAG = await buildCloudDiagnostics74(); } else { var r = await fetch('/api/crm/master-diagnostics' + (forceRefresh ? '?force=1' : '')); if (r.ok) { var d = await r.json(); if (d && d.ok) window.__V68_DIAG = d; } } if (false)
       if (r.ok) {
         var d = await r.json();
         if (d && d.ok) window.__V68_DIAG = d;
       }
-    } catch (e) {
-      console.warn('Aviso cargando master-diagnostics:', e);
-    } finally {
-      window.__V68_LOADING = false;
-      renderMasterMatrix68();
-      if (forceRefresh) {
-        setTimeout(async function() {
-          try {
-            var r2 = await fetch('/api/crm/master-diagnostics');
-            if (r2.ok) {
-              var d2 = await r2.json();
-              if (d2 && d2.ok) { window.__V68_DIAG = d2; renderMasterMatrix68(); }
-            }
-          } catch (e2) {}
-        }, 1800);
-      }
-    }
-  };
-
-  window.setV68Filter = function(flt) {
-    window.__V68_FILTER = flt;
+    } catch (e) {}
+    window.__V68_LOADING = false;
     renderMasterMatrix68();
   };
 
-  window.setV68Query = function(q) {
-    window.__V68_QUERY = String(q || '').trim().toLowerCase();
-    renderMasterMatrix68();
-  };
+  window.setV68Filter = function(flt) { window.__V68_FILTER = flt; renderMasterMatrix68(); };
+  window.setV68Query = function(q) { window.__V68_QUERY = String(q || '').trim().toLowerCase(); renderMasterMatrix68(); };
 
   window.openMasterProfileDrawer = function(slug) {
     document.documentElement.removeAttribute('data-master-peek');
     window.activeClientTab = 'perfil';
-    if (typeof window.selectClient === 'function') {
-      window.selectClient(slug);
-    }
+    if (typeof window.selectClient === 'function') window.selectClient(slug);
     document.documentElement.setAttribute('data-master-drawer', 'open');
     mountDrawerHeader68(slug);
   };
@@ -6585,12 +6578,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
 
   window.toggleDrawerPeek68 = function() {
     var cur = document.documentElement.getAttribute('data-master-peek') === '1';
-    if (cur) {
-      document.documentElement.removeAttribute('data-master-peek');
-      window.activeClientTab = 'perfil';
-    } else {
-      document.documentElement.setAttribute('data-master-peek', '1');
-    }
+    if (cur) { document.documentElement.removeAttribute('data-master-peek'); window.activeClientTab = 'perfil'; }
+    else { document.documentElement.setAttribute('data-master-peek', '1'); window.activeClientTab = 'visitas'; window.__autoTraySlug73 = ''; }
     if (typeof window.renderClientDetail === 'function') window.renderClientDetail();
     mountDrawerHeader68(typeof selectedSlug !== 'undefined' ? selectedSlug : '');
   };
@@ -6609,7 +6598,6 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     var oldH = document.getElementById('v68-drawer-sticky-bar');
     if (oldH) oldH.remove();
     if (!isMasterMode68()) return;
-
     var list = (typeof allClients !== 'undefined' && Array.isArray(allClients)) ? allClients : [];
     var c = list.find(function(x) { return x.slug === slug; }) || list[0];
     if (!c) return;
@@ -6625,9 +6613,9 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
       '</div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
         '<button type="button" onclick="window.toggleDrawerPeek68()" style="padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#E2E8F0;font-size:11px;font-weight:700;cursor:pointer;">' +
-          (peeking ? '🙈 Solo Perfil' : '👁️ Ver pestañas Yuliia') +
+          (peeking ? '🙈 Solo Perfil' : '👁️ Ver operativa Yuliia') +
         '</button>' +
-        '<button type="button" onclick="window.closeMasterProfileDrawer()" style="padding:6px 13px;border-radius:8px;border:none;background:#F5B700;color:#13294B;font-size:11.5px;font-weight:800;cursor:pointer;">✕ Cerrar cajón</button>' +
+        '<button type="button" onclick="window.closeMasterProfileDrawer()" style="padding:6px 13px;border-radius:8px;border:none;background:#F5B700;color:#13294B;font-size:11.5px;font-weight:800;cursor:pointer;">✕ Cerrar</button>' +
       '</div>';
     panel.insertBefore(bar, panel.firstChild);
   }
@@ -6643,90 +6631,84 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
       }
       if (val === 'paused' || val === 'active_validated') {
         var actMode = (val === 'paused') ? 'inactive' : 'active';
-        await fetch('/api/crm/client/status', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: slug, action: actMode })
-        });
+        await fetch('/api/crm/client/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, action: actMode }) });
         var vStat = (val === 'paused') ? 'suspended' : 'validated';
-        await fetch('/api/crm/profile/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: { validation_status: vStat } })
-        });
-        await loadCRM();
+        await fetch('/api/crm/profile/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: { validation_status: vStat } }) });
+        await loadCRM('');
         await window.loadMasterDiagnostics68(true);
         return;
       }
       if (val === 'pending_val') {
-        await fetch('/api/crm/profile/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: { validation_status: 'pending' } })
-        });
-        await window.loadMasterDiagnostics68(false);
+        await fetch('/api/crm/profile/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: { validation_status: 'pending' } }) });
+        await window.loadMasterDiagnostics68(true);
         return;
       }
     }
-
     var patch = {};
     patch[field] = val;
-    await fetch('/api/crm/profile/save', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: patch })
-    });
-    await window.loadMasterDiagnostics68(false);
+    await fetch('/api/crm/profile/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug, mode: 'save_official', updates: {}, meta_updates: patch }) });
+    await window.loadMasterDiagnostics68(true);
   };
 
   window.runEngineQuick68 = async function(slug, btnEl) {
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳'; }
     try {
-      var r = await fetch('/api/crm/engine/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: slug })
-      });
-      var d = await r.json();
-      await loadCRM(slug);
+      await fetch('/api/crm/engine/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: slug }) });
       await window.loadMasterDiagnostics68(true);
-      if (!d.ok) alert('Aviso motor: ' + (d.error || d.output || ''));
-    } catch (e) {
-      alert('Error ejecutando motor: ' + e);
-    } finally {
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = '⚡'; }
-    }
+    } catch (e) {}
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '⚡'; }
   };
 
   function renderMasterMatrix68() {
     var shell = document.getElementById('v63-bento-shell');
     if (!shell || !isMasterMode68()) return;
-
     var d = window.__V68_DIAG;
     if (!d) {
-      shell.innerHTML =
-        '<div class="v68-matrix-card" style="padding:28px;text-align:center;font-family:\'JetBrains Mono\',monospace;font-size:12.5px;color:#475569;">' +
-          '⏳ Auditando salud de motores, bolsas y señales de upgrade en :8088...' +
-        '</div>';
+      shell.innerHTML = '<div class="v68-matrix-card" style="padding:24px;text-align:center;font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#64748B;">⏳ Cargando consola Master...</div>';
       return;
     }
 
     var k = d.kpis || {};
+    var partners = d.partners || [];
     var allRows = d.rows || [];
+    var attTotal = Number(k.attention_count || 0) + Number(k.pending_validation || 0);
+
     var filtered = allRows.filter(function(r) {
       if (window.__V68_FILTER === 'attention' && r.health.code === 'optimal') return false;
       if (window.__V68_FILTER === 'upgrade' && (!r.signals || !r.signals.length)) return false;
       if (window.__V68_FILTER === 'validate' && r.validation_status !== 'pending' && !r.has_pending_request) return false;
       if (window.__V68_QUERY) {
-        var hay = (r.name + ' ' + r.partner_label + ' ' + r.fingerprint + ' ' + r.health.label).toLowerCase();
+        var hay = (r.name + ' ' + r.partner_name + ' ' + r.fingerprint + ' ' + r.health.label).toLowerCase();
         if (hay.indexOf(window.__V68_QUERY) === -1) return false;
       }
       return true;
     });
 
-    var attTotal = Number(k.attention_count || 0) + Number(k.pending_validation || 0);
+    var partnersBarHtml = partners.map(function(p) {
+      var seatsHtml = (p.admin_users || []).map(function(u, idx) {
+        var isAct = (u.active !== false);
+        return '<span style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:7px;background:' + (isAct ? '#ECFDF5' : '#F1F5F9') + ';border:1px solid ' + (isAct ? '#A7F3D0' : '#CBD5E1') + ';font-size:11.5px;">' +
+          '<b>👩‍💼 ' + esc68(u.name) + '</b> <span style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:#64748B;">(PIN ' + esc68(u.pin_hint || '1981') + ')</span>' +
+          '<button type="button" onclick="window.toggleAdminSeatV70(' + idx + ')" style="border:none;border-radius:5px;padding:1px 6px;font-size:10px;font-weight:700;cursor:pointer;background:' + (isAct ? '#065F46' : '#64748B') + ';color:#FFF;">' + (isAct ? 'Activa' : 'Pausada') + '</button>' +
+        '</span>';
+      }).join(' ');
 
-    var tableRowsHtml = filtered.map(function(r) {
+      return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#FFFFFF;border:1px solid #DDD5C7;border-radius:14px;margin-bottom:14px;">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">' +
+          '<span style="font-weight:800;font-size:13px;color:#13294B;">🏢 Partner: ' + esc68(p.name) + '</span>' +
+          '<span style="color:#CBD5E1;">|</span>' +
+          '<span style="font-size:11.5px;color:#475569;font-weight:600;">Licencias Admin restringidas:</span>' +
+          seatsHtml +
+          '<button type="button" onclick="window.addAdminSeatV70()" class="v68-btn-ghost" style="padding:3px 8px;font-size:10.5px;">+ Admin</button>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#64748B;">Simulación: <b>' + p.total_partner_mrr + ' €/mes</b></span>' +
+          '<button type="button" onclick="window.openV70SaasModal()" class="v68-btn-ghost" style="padding:4px 10px;font-size:11px;">🧪 Simulador Cuotas</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var subRowsHtml = filtered.map(function(r) {
       var cnt = r.counts || {};
       var h = r.health || {};
       var toneCls = 'v68-tone-' + (h.tone || 'slate');
@@ -6735,155 +6717,134 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
       var lifeVal = 'active_validated';
       if (r.validation_status === 'pending') lifeVal = 'pending_val';
       else if (!r.active) lifeVal = 'paused';
-
-      var tierVal = r.app_tier || 'pilot_0';
+      var tierVal = r.app_tier || 'tier_2';
 
       var signalsHtml = (r.signals && r.signals.length)
         ? r.signals.map(function(s) {
-            var sTone = 'v68-tone-' + (s.tone || 'gold');
-            return '<div style="margin-bottom:6px;last:margin-bottom:0;">' +
-              '<span class="v68-pill ' + sTone + '">' + esc68(s.badge) + '</span>' +
-              '<div style="font-size:11px;color:#475569;margin-top:2px;line-height:1.35;">' + esc68(s.reason) + '</div>' +
+            var cleanBadge = String(s.badge || '').replace(/\s*\([^\)]*€[^\)]*\)/g, '');
+            return '<div style="margin-bottom:5px;">' +
+              '<span class="v68-pill v68-tone-' + (s.tone || 'gold') + '">' + esc68(cleanBadge) + '</span>' +
+              '<div style="font-size:11px;color:#475569;margin-top:2px;line-height:1.3;">' + esc68(s.reason) + '</div>' +
             '</div>';
           }).join('')
-        : '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#94A3B8;">— Sin acción requerida</span>';
-
-      var reqAlertHtml = r.has_pending_request
-        ? '<div style="margin-top:5px;"><button type="button" data-slug="' + safeSlug + '" onclick="window.openMasterProfileDrawer(this.dataset.slug)" class="v68-pill v68-tone-amber" style="cursor:pointer;">🔔 Cambio solicitado en App · Revisar</button></div>'
-        : '';
+        : '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#94A3B8;">— Sin acción</span>';
 
       return '<tr>' +
-        /* COL 1: SUBCLIENTE / PARTNER */
-        '<td style="min-width:210px;">' +
-          '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<td style="min-width:190px;">' +
+          '<div style="display:flex;align-items:center;gap:7px;">' +
             '<span style="font-weight:800;font-size:14px;color:#0F172A;">' + esc68(r.name) + '</span>' +
             '<span style="font-family:\'JetBrains Mono\',monospace;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#F1F5F9;color:#334155;">' + esc68(r.lang) + '</span>' +
           '</div>' +
-          '<div style="font-size:11.5px;color:#64748B;font-weight:600;margin-top:1px;">' + esc68(r.partner_label) + '</div>' +
-          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;color:#475569;margin-top:4px;">' + esc68(r.fingerprint) + '</div>' +
+          '<div style="font-size:11px;color:#64748B;">↳ ' + esc68(r.partner_name) + '</div>' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10.5px;color:#475569;margin-top:3px;">' + esc68(r.fingerprint) + '</div>' +
         '</td>' +
 
-        /* COL 2: SALUD & CAUDAL */
-        '<td style="min-width:195px;">' +
+        '<td style="min-width:185px;">' +
           '<span class="v68-pill ' + toneCls + '">● ' + esc68(h.label) + '</span>' +
-          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#334155;margin-top:6px;line-height:1.45;">' +
-            '<div>App: <b>' + cnt.pending + '</b> pend · <b>' + cnt.doubt + '</b> duda · <b>' + cnt.visit + '</b> vis</div>' +
-            '<div style="color:#64748B;">Bolsa: <b>' + cnt.bolsa + '</b> · Descarte: <b>' + cnt.discard_pct + '%</b> (' + cnt.discarded + ')</div>' +
+          '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#334155;margin-top:5px;line-height:1.4;">' +
+            '<div>App: <b>' + cnt.pending + '</b> pend · <b>' + (cnt.doubt + cnt.visit) + '</b> interés</div>' +
+            '<div style="color:#64748B;">Bolsa: <b>' + cnt.bolsa + '</b> · Descarte: <b>' + cnt.discard_pct + '%</b></div>' +
           '</div>' +
         '</td>' +
 
-        /* COL 3: DIAGNÓSTICO AUTOMÁTICO */
-        '<td style="max-width:340px;">' +
-          '<div style="font-weight:700;font-size:12px;color:#0F172A;line-height:1.35;">' + esc68(h.headline) + '</div>' +
-          '<div style="font-size:11.5px;color:#475569;margin-top:3px;line-height:1.4;">' + esc68(h.detail) + '</div>' +
-          reqAlertHtml +
+        '<td style="max-width:320px;">' +
+          '<div style="font-weight:700;font-size:12px;color:#0F172A;">' + esc68(h.headline) + '</div>' +
+          '<div style="font-size:11.5px;color:#475569;margin-top:2px;">' + esc68(h.detail) + '</div>' +
+          (r.has_pending_request ? '<div style="margin-top:4px;"><button type="button" data-slug="' + safeSlug + '" onclick="window.openMasterProfileDrawer(this.dataset.slug)" class="v68-pill v68-tone-amber" style="cursor:pointer;">🔔 Cambio pedido en App</button></div>' : '') +
         '</td>' +
 
-        /* COL 4: NIVEL ACTUAL & VALIDACIÓN */
-        '<td style="min-width:215px;">' +
+        '<td style="min-width:225px;">' +
           '<select class="v68-sel" data-slug="' + safeSlug + '" onchange="window.updateRowMeta68(this.dataset.slug, \'app_tier\', this.value)" style="margin-bottom:5px;">' +
-            '<option value="pilot_0"' + (tierVal === 'pilot_0' ? ' selected' : '') + '>🎁 Piloto Dreamlife (0 €)</option>' +
-            '<option value="b2b_100"' + (tierVal === 'b2b_100' ? ' selected' : '') + '>🏢 Licencia B2B Partner (100 €)</option>' +
-            '<option value="tier_1"' + (tierVal === 'tier_1' ? ' selected' : '') + '>🥉 N1 · Radar Auto (149 €)</option>' +
-            '<option value="tier_2"' + (tierVal === 'tier_2' ? ' selected' : '') + '>🥈 N2 · Priority Yuliia (590 €)</option>' +
-            '<option value="tier_3"' + (tierVal === 'tier_3' ? ' selected' : '') + '>🥇 N3 · Private All-In API (890 €)</option>' +
+            '<option value="tier_1"' + (tierVal === 'tier_1' ? ' selected' : '') + '>🥉 Perfil 1 · Auto (Ficha Docs)</option>' +
+            '<option value="tier_2"' + (tierVal === 'tier_2' ? ' selected' : '') + '>🥈 Perfil 2 · Yuliia (Llamadas)</option>' +
+            '<option value="tier_3"' + (tierVal === 'tier_3' ? ' selected' : '') + '>🥇 Perfil 3 · VIP (Arbitraje €/m²)</option>' +
+            '<option value="pilot_0"' + (tierVal === 'pilot_0' ? ' selected' : '') + '>🎁 Piloto Activo</option>' +
           '</select>' +
           '<select class="v68-sel" data-slug="' + safeSlug + '" onchange="window.updateRowMeta68(this.dataset.slug, \'lifecycle\', this.value)" style="background:#FFFFFF;font-weight:600;color:#475569;">' +
             '<option value="active_validated"' + (lifeVal === 'active_validated' ? ' selected' : '') + '>✅ Validado y Activo</option>' +
             '<option value="pending_val"' + (lifeVal === 'pending_val' ? ' selected' : '') + '>⏳ Pendiente de Validar</option>' +
-            '<option value="paused"' + (lifeVal === 'paused' ? ' selected' : '') + '>⏸ Pausar Motor</option>' +
-            '<option value="archive_baja">🗑 Dar de Baja (Archivar)</option>' +
+            '<option value="paused"' + (lifeVal === 'paused' ? ' selected' : '') + '>⏸ Motor Pausado</option>' +
+            '<option value="archive_baja">🗑 Dar de Baja</option>' +
           '</select>' +
         '</td>' +
 
-        /* COL 5: SEÑAL DE UPGRADE / VENTA CRUZADA */
-        '<td style="max-width:300px;">' +
-          signalsHtml +
-        '</td>' +
+        '<td style="max-width:290px;">' + signalsHtml + '</td>' +
 
-        /* COL 6: ACCIÓN QUIRÚRGICA */
         '<td style="text-align:right;white-space:nowrap;">' +
           '<div style="display:inline-flex;align-items:center;gap:6px;">' +
             '<button type="button" class="v68-btn-primary" data-slug="' + safeSlug + '" onclick="window.openMasterProfileDrawer(this.dataset.slug)">🎛️ Ajustar</button>' +
-            '<button type="button" class="v68-btn-ghost" title="Ejecutar motor .py ahora" data-slug="' + safeSlug + '" onclick="window.runEngineQuick68(this.dataset.slug, this)">⚡</button>' +
-            (r.sheet_url ? '<a href="' + esc68(r.sheet_url) + '" target="_blank" class="v68-btn-ghost" title="Abrir Google Sheet">📊</a>' : '') +
-            (r.pwa_url && r.pwa_url.indexOf("app.navarroprivateproperties.com/?x=") !== -1 ? '<a href="' + esc68(r.pwa_url) + '" target="_blank" class="v68-btn-ghost" title="Abrir Enlace Único 24/7 del cliente">📱</a>' : '') +
+            (!window.__IS_CLOUD_CRM ? '<button type="button" class="v68-btn-ghost" title="Ejecutar motor .py" data-slug="' + safeSlug + '" onclick="window.runEngineQuick68(this.dataset.slug, this)">⚡</button>' : '') +
+            (r.sheet_url ? '<a href="' + esc68(r.sheet_url) + '" target="_blank" class="v68-btn-ghost" title="Google Sheet">📊</a>' : '') +
+            (r.pwa_url ? '<a href="' + esc68(r.pwa_url) + '" target="_blank" class="v68-btn-ghost" title="Abrir App">📱</a>' : '') +
           '</div>' +
         '</td>' +
       '</tr>';
     }).join('');
 
     shell.innerHTML =
-      /* 1. TIRA HUD DE 4 MÉTRICAS CLÍNICAS */
       '<div class="v68-kpi-strip">' +
         '<div class="v68-kpi-tile">' +
-          '<div class="v68-kpi-lbl">Cartera Vigente</div>' +
-          '<div class="v68-kpi-val">' + (k.total_subclients || 0) + ' <span style="font-size:13px;font-weight:600;color:#64748B;">subcliente' + ((k.total_subclients || 0) === 1 ? '' : 's') + '</span></div>' +
-          '<div class="v68-kpi-sub">' + (k.partners_active || 1) + ' Partner activo (Dreamlife · Yuliia)</div>' +
-        '</div>' +
-
-        '<div class="v68-kpi-tile">' +
-          '<div class="v68-kpi-lbl">Salud de Motores</div>' +
-          '<div class="v68-kpi-val" style="display:flex;align-items:center;gap:10px;font-size:18px;">' +
+          '<div class="v68-kpi-lbl">Salud de Perfiles</div>' +
+          '<div class="v68-kpi-val" style="display:flex;align-items:center;gap:8px;font-size:19px;">' +
             '<span style="color:#065F46;">🟢 ' + (k.optimal_count || 0) + ' OK</span>' +
             '<span style="color:#CBD5E1;">|</span>' +
             '<span style="color:' + (attTotal > 0 ? '#B45309' : '#64748B') + ';">🟠 ' + attTotal + ' Revisar</span>' +
-            (k.dry_count > 0 ? '<span style="color:#991B1B;">· 🔴 ' + k.dry_count + ' Seco</span>' : '') +
           '</div>' +
-          '<div class="v68-kpi-sub">Lectura en vivo: ' + esc68(d.generated_at || '') + '</div>' +
+          '<div class="v68-kpi-sub">Lectura RAM O(1): ' + esc68(d.generated_at || '') + '</div>' +
         '</div>' +
 
         '<div class="v68-kpi-tile">' +
-          '<div class="v68-kpi-lbl">Upgrades & Puente :8080</div>' +
-          '<div class="v68-kpi-val" style="color:#13294B;">' + (k.upgrade_opportunities || 0) + ' <span style="font-size:13px;font-weight:600;color:#64748B;">con potencial</span></div>' +
-          '<div class="v68-kpi-sub">Leads Teleprompter App: <b>' + (k.app_leads_total || 0) + '</b> (<a href="/promos" style="color:#13294B;text-decoration:underline;">ver /promos</a>)</div>' +
+          '<div class="v68-kpi-lbl">Señales de Upgrade</div>' +
+          '<div class="v68-kpi-val" style="color:#13294B;">' + (k.upgrade_opportunities || 0) + ' <span style="font-size:13px;font-weight:600;color:#64748B;">detectada' + ((k.upgrade_opportunities || 0) === 1 ? '' : 's') + '</span></div>' +
+          '<div class="v68-kpi-sub">Salto de Perfil APP o Puente :8080</div>' +
         '</div>' +
 
         '<div class="v68-kpi-tile">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;">' +
             '<span class="v68-kpi-lbl">Validación Manual</span>' +
-            '<button type="button" onclick="if(window.openNewClientModal)openNewClientModal()" style="padding:4px 10px;border-radius:7px;background:#13294B;color:#FFF;font-size:11px;font-weight:700;border:none;cursor:pointer;">+ Nuevo</button>' +
+            '<button type="button" onclick="if(window.openNewClientModal)openNewClientModal()" style="padding:3px 9px;border-radius:7px;background:#13294B;color:#FFF;font-size:11px;font-weight:700;border:none;cursor:pointer;">+ Nuevo</button>' +
           '</div>' +
-          '<div class="v68-kpi-val" style="color:' + ((k.pending_validation || k.pending_app_changes) ? '#B45309' : '#065F46') + ';font-size:19px;">' +
-            ((k.pending_validation || k.pending_app_changes)
-              ? ((k.pending_validation || 0) + ' altas · ' + (k.pending_app_changes || 0) + ' cambios App')
-              : '✓ Todo validado') +
+          '<div class="v68-kpi-val" style="font-size:19px;color:' + ((k.pending_validation || k.pending_app_changes) ? '#B45309' : '#065F46') + ';">' +
+            ((k.pending_validation || k.pending_app_changes) ? ((k.pending_validation || 0) + ' altas · ' + (k.pending_app_changes || 0) + ' App') : '✓ Todo validado') +
           '</div>' +
-          '<div class="v68-kpi-sub">Control de activación y cambios de perfil</div>' +
+          '<div class="v68-kpi-sub">Control de altas y cambios en App</div>' +
+        '</div>' +
+
+        '<div class="v68-kpi-tile">' +
+          '<div class="v68-kpi-lbl">Partners & Admins</div>' +
+          '<div class="v68-kpi-val" style="font-size:19px;">' + (k.partners_active || 1) + ' Partner · ' + (k.active_admin_seats || 0) + ' Admin</div>' +
+          '<div class="v68-kpi-sub">' + (k.total_subclients || 0) + ' subcliente activo bajo Dreamlife</div>' +
         '</div>' +
       '</div>' +
 
-      /* 2. MATRIZ CLÍNICA DE SUBCLIENTES */
+      partnersBarHtml +
+
       '<div class="v68-matrix-card">' +
         '<div class="v68-toolbar">' +
-          '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">' +
+          '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
             '<button type="button" class="v68-flt-btn ' + (window.__V68_FILTER === 'all' ? 'active' : '') + '" onclick="window.setV68Filter(\'all\')">Todos (' + allRows.length + ')</button>' +
             '<button type="button" class="v68-flt-btn ' + (window.__V68_FILTER === 'attention' ? 'active' : '') + '" onclick="window.setV68Filter(\'attention\')">Requieren ajuste (' + attTotal + ')</button>' +
-            '<button type="button" class="v68-flt-btn ' + (window.__V68_FILTER === 'upgrade' ? 'active' : '') + '" onclick="window.setV68Filter(\'upgrade\')">Oportunidad Upgrade (' + (k.upgrade_opportunities || 0) + ')</button>' +
-            '<button type="button" class="v68-flt-btn ' + (window.__V68_FILTER === 'validate' ? 'active' : '') + '" onclick="window.setV68Filter(\'validate\')">Por validar (' + ((k.pending_validation || 0) + (k.pending_app_changes || 0)) + ')</button>' +
+            '<button type="button" class="v68-flt-btn ' + (window.__V68_FILTER === 'upgrade' ? 'active' : '') + '" onclick="window.setV68Filter(\'upgrade\')">Con Upgrade (' + (k.upgrade_opportunities || 0) + ')</button>' +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<input type="search" value="' + esc68(window.__V68_QUERY) + '" oninput="window.setV68Query(this.value)" placeholder="Filtrar subcliente o partner..." style="padding:6px 12px;border-radius:8px;border:1px solid #D5CBB8;background:#FFFFFF;font-size:12px;outline:none;min-width:210px;">' +
-            '<button type="button" onclick="window.loadMasterDiagnostics68(true)" class="v68-btn-ghost" title="Refrescar lectura en vivo del Sheet y Radares">' +
-              (window.__V68_LOADING ? '⏳ Leyendo...' : '↻ Actualizar') +
-            '</button>' +
+            '<input type="search" value="' + esc68(window.__V68_QUERY) + '" oninput="window.setV68Query(this.value)" placeholder="Filtrar subcliente..." style="padding:5px 11px;border-radius:8px;border:1px solid #D5CBB8;background:#FFFFFF;font-size:12px;outline:none;width:180px;">' +
+            '<button type="button" onclick="window.loadMasterDiagnostics68(true)" class="v68-btn-ghost">' + (window.__V68_LOADING ? '⏳...' : '↻ Actualizar') + '</button>' +
           '</div>' +
         '</div>' +
-
         '<div style="overflow-x:auto;">' +
           '<table class="v68-table">' +
             '<thead>' +
               '<tr>' +
-                '<th>Subcliente / Partner</th>' +
-                '<th>Salud & Caudal</th>' +
-                '<th>Diagnóstico del Motor</th>' +
-                '<th>Plan & Estado</th>' +
-                '<th>Señal de Upgrade / :8080</th>' +
+                '<th>Subcliente</th>' +
+                '<th>Salud & Resultados</th>' +
+                '<th>Diagnóstico del Perfil</th>' +
+                '<th>Perfil APP & Validación</th>' +
+                '<th>Señal de Upgrade</th>' +
                 '<th style="text-align:right;">Acción</th>' +
               '</tr>' +
             '</thead>' +
             '<tbody>' +
-              (tableRowsHtml || '<tr><td colspan="6" style="padding:28px;text-align:center;color:#64748B;">No hay subclientes en este filtro.</td></tr>') +
+              (subRowsHtml || '<tr><td colspan="6" style="padding:24px;text-align:center;color:#64748B;">Sin subclientes activos.</td></tr>') +
             '</tbody>' +
           '</table>' +
         '</div>' +
@@ -6895,11 +6856,8 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
     window.renderSidebar = function() {
       var res = _origSidebar68.apply(this, arguments);
       if (isMasterMode68()) {
-        if (!window.__V68_DIAG && !window.__V68_LOADING) {
-          window.loadMasterDiagnostics68(false);
-        } else {
-          renderMasterMatrix68();
-        }
+        if (!window.__V68_DIAG && !window.__V68_LOADING) window.loadMasterDiagnostics68(false);
+        else renderMasterMatrix68();
       } else {
         document.documentElement.removeAttribute('data-master-drawer');
       }
@@ -6925,15 +6883,594 @@ https://www.fotocasa.es/es/alquiler/vivienda/..." class="w-full rounded-xl borde
   if (typeof _origSaveProf68 === 'function') {
     window.saveOfficialProfile = async function(slug) {
       var r = await _origSaveProf68.apply(this, arguments);
-      if (isMasterMode68()) {
-        await window.loadMasterDiagnostics68(true);
-      }
+      if (isMasterMode68()) await window.loadMasterDiagnostics68(true);
       return r;
     };
   }
 })();
 </script>
 <!-- END_NPP_EXECUTIVE_RADAR_V68 -->
+
+
+
+
+
+
+<!-- START_YULIIA_INTERACTIVE_CARDS_V72 -->
+<div id="yuliia-card-toast" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:19800;padding:10px 18px;border-radius:999px;background:#131E49;color:#FFFFFF;border:2px solid #C1E871;font-size:12.5px;font-weight:700;box-shadow:0 12px 28px rgba(19,30,73,0.28);"></div>
+
+<script id="yuliia-interactive-cards-v72-js">
+(function() {
+  var AMP = String.fromCharCode(38);
+  function escC(s) {
+    return String(s == null ? '' : s)
+      .replace(/\x26/g, AMP + 'amp;')
+      .replace(/\x3c/g, AMP + 'lt;')
+      .replace(/\x3e/g, AMP + 'gt;')
+      .replace(/\x22/g, AMP + 'quot;');
+  }
+
+  window._yuliiaCardSort = window._yuliiaCardSort || 'sheet';
+  window._yuliiaOpenNoteMap = window._yuliiaOpenNoteMap || {};
+
+  function showCardToast(msg, isErr) {
+    var t = document.getElementById('yuliia-card-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.background = isErr ? '#991B1B' : '#131E49';
+    t.style.borderColor = isErr ? '#FCA5A5' : '#C1E871';
+    t.style.display = 'block';
+    clearTimeout(window.__yCardToastT);
+    window.__yCardToastT = setTimeout(function() { t.style.display = 'none'; }, 2900);
+  }
+
+  function classifyCardBucket72(it) {
+    var titleU = String(it.title || '').toUpperCase();
+    var st = String(it.status || it.client_status || it.decision_cliente || it.estado || '').toLowerCase().trim();
+    if (Boolean(it.unpublished || it.is_unpublished || it.baja_portal) || titleU.indexOf('BAJA PORTAL') !== -1 || titleU.indexOf('BAJA EN PORTAL') !== -1 || st.indexOf('baja') !== -1 || st.indexOf('снят') !== -1 || st.indexOf('unpublish') !== -1 || st.indexOf('removed') !== -1) {
+      return 'unpub';
+    }
+    if (st.indexOf('descart') !== -1 || st.indexOf('discard') !== -1 || st.indexOf('reject') !== -1 || st.indexOf('arch') !== -1 || st.indexOf('откл') !== -1 || st.indexOf('❌') !== -1 || st.indexOf('🗑') !== -1) {
+      return 'discarded';
+    }
+    if (st.indexOf('duda') !== -1 || st.indexOf('doubt') !== -1 || st.indexOf('maybe') !== -1 || st.indexOf('shortlist') !== -1 || st.indexOf('вопрос') !== -1 || st.indexOf('сомн') !== -1 || st.indexOf('подум') !== -1 || st.indexOf('🤔') !== -1) {
+      return 'doubt';
+    }
+    if (st.indexOf('visit') !== -1 || st.indexOf('viewing') !== -1 || st.indexOf('agend') !== -1 || st.indexOf('interes') !== -1 || st.indexOf('визит') !== -1 || st.indexOf('работ') !== -1 || st.indexOf('позвон') !== -1 || st.indexOf('⭐') !== -1 || st.indexOf('📅') !== -1) {
+      return 'visit';
+    }
+    return 'pending';
+  }
+
+  function classifyCardContract72(it) {
+    var tb = String(it.tab || '').toLowerCase();
+    if (tb.indexOf('1.') === 0 || tb.indexOf('habitual') !== -1) return 'lau_hab';
+    if (tb.indexOf('2.') === 0 || tb.indexOf('probable') !== -1) return 'lau_prob';
+    if (tb.indexOf('3.') === 0 || tb.indexOf('causa') !== -1 || tb.indexOf('temporal causal') !== -1) return 'temp_caus';
+    return 'other';
+  }
+
+  function parseNum72(v) {
+    var m = String(v == null ? '' : v).replace(/\./g, '').match(/\d+/);
+    return m ? parseInt(m[0], 10) : 0;
+  }
+
+  function getAvailableTabsForClient72(packItems) {
+    var defaults = [
+      '1. LAU Habitual',
+      '2. LAU Probable',
+      '3. Temporal Causalidad',
+      '4. Temporal Vacacional',
+      '5. ⭐ Recomendadas (+Presupuesto)'
+    ];
+    var seen = {};
+    defaults.forEach(function(t) { seen[t] = true; });
+    (packItems || []).forEach(function(it) {
+      var tb = String(it.tab || '').trim();
+      if (tb && /^[1-5]\./.test(tb) && !seen[tb]) {
+        seen[tb] = true;
+        defaults.push(tb);
+      }
+    });
+    return defaults.sort();
+  }
+
+  function findItemInCache72(slug, boxId, rowNum, tabName, urlStr) {
+    var pack = (window._crmSheetCache && window._crmSheetCache[slug]) || null;
+    if (!pack || !Array.isArray(pack.items)) return null;
+    return pack.items.find(function(x) {
+      if (boxId && String(x.box_id || '') === boxId) {
+        if (!tabName || String(x.tab || '') === String(tabName)) return true;
+      }
+      if (rowNum > 0 && Number(x.row || 0) === Number(rowNum) && String(x.tab || '') === String(tabName || '')) return true;
+      if (urlStr && String(x.url || '') === String(urlStr)) return true;
+      return false;
+    }) || pack.items.find(function(x) {
+      return Boolean(boxId && String(x.box_id || '') === boxId);
+    }) || null;
+  }
+
+  window.setYuliiaCardSort = function(val) {
+    window._yuliiaCardSort = val || 'sheet';
+    if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+  };
+
+  window.toggleYuliiaNoteBox = function(uidKey) {
+    window._yuliiaOpenNoteMap[uidKey] = !window._yuliiaOpenNoteMap[uidKey];
+    window.renderInteractiveTray72();
+  };
+
+  window.fillQuickYuliiaNote = function(uidKey, chipTxt) {
+    var inp = document.getElementById('ycard-note-inp-' + uidKey);
+    if (!inp) return;
+    var cur = inp.value.trim();
+    inp.value = cur ? (cur + ' · ' + chipTxt) : chipTxt;
+    inp.focus();
+  };
+
+  window.quickStatusFromVisitCard73 = async function(slug, refCode, adUrl, targetBucket) {
+    showCardToast('⏳ Actualizando anuncio ' + (refCode || '') + ' en Sheet...');
+    try {
+      var r = await fetch('/api/crm/property/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: slug,
+          op: 'set_status',
+          box_id: refCode || '',
+          tab: '',
+          row: 0,
+          url: adUrl || '',
+          target_status: targetBucket
+        })
+      });
+      var d = await r.json();
+      if (d && d.ok) {
+        showCardToast('✅ Estado actualizado a ' + (d.written_status || targetBucket));
+        if (window._crmSheetCache) delete window._crmSheetCache[slug];
+        if (typeof loadCRM === 'function') await loadCRM(slug);
+      } else {
+        showCardToast('⚠️ ' + ((d && d.error) || 'No se pudo actualizar'), true);
+      }
+    } catch (e) {
+      showCardToast('⚠️ Error de red actualizando visita', true);
+    }
+  };
+
+  window.applyYuliiaCardStatus = async function(btnEl) {
+    var slug = btnEl.getAttribute('data-slug') || selectedSlug;
+    var boxId = btnEl.getAttribute('data-box') || '';
+    var rowNum = parseInt(btnEl.getAttribute('data-row') || '0', 10);
+    var tabName = btnEl.getAttribute('data-tab') || '';
+    var urlStr = btnEl.getAttribute('data-url') || '';
+    var targetBucket = btnEl.getAttribute('data-target') || 'pending';
+    var item = findItemInCache72(slug, boxId, rowNum, tabName, urlStr);
+    if (!item) return;
+
+    var prevStatus = item.status;
+    var prevUnpub = item.unpublished;
+    var prevTitle = item.title;
+
+    var optimisticMap = {
+      pending: 'Por valorar',
+      doubt: 'En duda',
+      visit: 'Pedir visita',
+      discarded: 'Descartado',
+      unpub: 'Descartado'
+    };
+    item.status = optimisticMap[targetBucket] || 'Por valorar';
+    item.unpublished = (targetBucket === 'unpub');
+    if (targetBucket === 'unpub' && String(item.title || '').toUpperCase().indexOf('BAJA PORTAL') === -1) {
+      item.title = '🚫 [BAJA PORTAL] ' + (item.title || '');
+    } else if (targetBucket !== 'unpub' && String(item.title || '').toUpperCase().indexOf('BAJA PORTAL') !== -1) {
+      item.title = String(item.title || '').replace(/^🚫\s*\[BAJA EN PORTAL\]\s*|^🚫\s*\[BAJA PORTAL\]\s*|\[BAJA PORTAL\]\s*/i, '').trim();
+    }
+
+    if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+    var labelsHuman = {
+      pending: '👉🏼 Movido a Por valorar',
+      doubt: '🤔 Clasificado en En duda',
+      visit: '⭐ Pasado a Pedir visita',
+      discarded: '🗑️ Anuncio descartado',
+      unpub: '🚫 Marcado como Baja en Portal'
+    };
+    showCardToast('⏳ ' + (labelsHuman[targetBucket] || 'Actualizando') + '...');
+
+    try {
+      var r = await fetch('/api/crm/property/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: slug,
+          op: 'set_status',
+          box_id: boxId,
+          tab: tabName,
+          row: rowNum,
+          url: item.url || urlStr,
+          target_status: targetBucket
+        })
+      });
+      var d = await r.json();
+      if (!d || !d.ok) {
+        item.status = prevStatus;
+        item.unpublished = prevUnpub;
+        item.title = prevTitle;
+        if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+        showCardToast('⚠️ Error en Sheet: ' + ((d && d.error) || 'No se pudo guardar'), true);
+        return;
+      }
+      if (d.written_status) item.status = d.written_status;
+      if (d.row) item.row = d.row;
+      if (d.tab) item.tab = d.tab;
+      showCardToast('✅ ' + (labelsHuman[targetBucket] || 'Guardado') + ' en Google Sheets');
+      if (targetBucket === 'visit' && typeof loadCRM === 'function') {
+        setTimeout(function() { loadCRM(slug); }, 1100);
+      }
+    } catch (err) {
+      item.status = prevStatus;
+      item.unpublished = prevUnpub;
+      item.title = prevTitle;
+      if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+      showCardToast('⚠️ Error de red guardando estado', true);
+    }
+  };
+
+  window.moveYuliiaCardTab = async function(selEl) {
+    var slug = selEl.getAttribute('data-slug') || selectedSlug;
+    var boxId = selEl.getAttribute('data-box') || '';
+    var rowNum = parseInt(selEl.getAttribute('data-row') || '0', 10);
+    var oldTab = selEl.getAttribute('data-tab') || '';
+    var urlStr = selEl.getAttribute('data-url') || '';
+    var newTab = selEl.value;
+    if (!newTab || newTab === oldTab) return;
+
+    var item = findItemInCache72(slug, boxId, rowNum, oldTab, urlStr);
+    if (!item) return;
+
+    selEl.disabled = true;
+    showCardToast('⏳ Moviendo anuncio a «' + newTab + '»...');
+    try {
+      var r = await fetch('/api/crm/property/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: slug,
+          op: 'move_tab',
+          box_id: boxId,
+          tab: oldTab,
+          row: rowNum,
+          url: item.url || urlStr,
+          target_tab: newTab
+        })
+      });
+      var d = await r.json();
+      if (d && d.ok) {
+        var pack = (window._crmSheetCache && window._crmSheetCache[slug]) || null;
+        if (pack && Array.isArray(pack.items) && rowNum > 0) {
+          pack.items.forEach(function(other) {
+            if (other !== item && String(other.tab || '') === oldTab && Number(other.row || 0) > rowNum) {
+              other.row = Number(other.row) - 1;
+            }
+          });
+        }
+        item.tab = d.tab || newTab;
+        if (d.row) item.row = d.row;
+        showCardToast('✅ Movido a «' + item.tab + '» (Fila ' + item.row + ')');
+        if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+      } else {
+        selEl.value = oldTab;
+        selEl.disabled = false;
+        showCardToast('⚠️ No se pudo mover: ' + ((d && d.error) || 'Error'), true);
+      }
+    } catch (e) {
+      selEl.value = oldTab;
+      selEl.disabled = false;
+      showCardToast('⚠️ Error de red moviendo pestaña', true);
+    }
+  };
+
+  window.saveYuliiaCardNote = async function(btnEl) {
+    var uidKey = btnEl.getAttribute('data-uid') || '';
+    var slug = btnEl.getAttribute('data-slug') || selectedSlug;
+    var boxId = btnEl.getAttribute('data-box') || '';
+    var rowNum = parseInt(btnEl.getAttribute('data-row') || '0', 10);
+    var tabName = btnEl.getAttribute('data-tab') || '';
+    var urlStr = btnEl.getAttribute('data-url') || '';
+    var alsoDiscard = btnEl.getAttribute('data-discard') === '1';
+
+    var inp = document.getElementById('ycard-note-inp-' + uidKey);
+    var noteVal = inp ? inp.value.trim() : '';
+    var item = findItemInCache72(slug, boxId, rowNum, tabName, urlStr);
+    if (!item) return;
+
+    btnEl.disabled = true;
+    try {
+      var payload = alsoDiscard
+        ? { slug: slug, op: 'set_status', box_id: boxId, tab: tabName, row: rowNum, url: item.url || urlStr, target_status: 'discarded', note: noteVal }
+        : { slug: slug, op: 'save_note', box_id: boxId, tab: tabName, row: rowNum, url: item.url || urlStr, note: noteVal };
+
+      var r = await fetch('/api/crm/property/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var d = await r.json();
+      if (d && d.ok) {
+        item.notes = d.note || d.comment || noteVal;
+        item.client_comment = item.notes;
+        if (alsoDiscard) item.status = d.written_status || 'Descartado';
+        window._yuliiaOpenNoteMap[uidKey] = false;
+        showCardToast(alsoDiscard ? '🗑️ Descartado con nota en Col. Q' : '💬 Nota guardada en Col. Q del Sheet');
+        if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+      } else {
+        showCardToast('⚠️ ' + ((d && d.error) || 'No se pudo guardar nota'), true);
+      }
+    } catch (e) {
+      showCardToast('⚠️ Error de red guardando nota', true);
+    } finally {
+      btnEl.disabled = false;
+    }
+  };
+
+  window.bulkDiscardSelected72 = async function(slug) {
+    var selMap = (window._crmExposeSelected && window._crmExposeSelected[slug]) || {};
+    var ids = Object.keys(selMap);
+    if (!ids.length) return;
+    if (!confirm('¿Descartar los ' + ids.length + ' anuncios marcados en el Sheet de ' + slug.toUpperCase() + '?')) return;
+
+    var pack = (window._crmSheetCache && window._crmSheetCache[slug]) || { items: [] };
+    var chosen = (pack.items || []).filter(function(it) { return Boolean(it.box_id && selMap[it.box_id]); });
+    showCardToast('⏳ Descartando ' + chosen.length + ' anuncios en bloque...');
+
+    try {
+      var r = await fetch('/api/crm/property/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: slug,
+          op: 'bulk_status',
+          target_status: 'discarded',
+          items: chosen.map(function(x) { return { box_id: x.box_id, tab: x.tab, row: x.row, url: x.url }; })
+        })
+      });
+      var d = await r.json();
+      if (d && d.ok) {
+        chosen.forEach(function(x) { x.status = 'Descartado'; });
+        window._crmExposeSelected[slug] = {};
+        if (typeof window.refreshPulseHost === 'function') window.refreshPulseHost();
+        showCardToast('✅ ' + (d.updated_count || chosen.length) + ' anuncios descartados en Google Sheets');
+      } else {
+        showCardToast('⚠️ Error en descarte masivo: ' + ((d && d.error) || ''), true);
+      }
+    } catch (e) {
+      showCardToast('⚠️ Error de red en descarte masivo', true);
+    }
+  };
+
+  window.renderInteractiveTray72 = function() {
+    var trayBox = document.getElementById('crm-pulse-tray-cards');
+    var c = (typeof allClients !== 'undefined' ? allClients : []).find(function(x) { return x.slug === selectedSlug; });
+    if (!trayBox || !c) return;
+
+    trayBox.style.maxHeight = '74vh';
+
+    var pulseHost = document.getElementById('crm-integrated-pulse-host');
+    if (pulseHost) {
+      var subSpan = pulseHost.querySelector('.card-npp > div:first-child span.text-\\[\\#6E655C\\]');
+      if (subSpan) {
+        subSpan.textContent = 'Clasifica (Valorar / Duda / Visita), mueve de pestaña, añade notas o descarta en vivo sobre Google Sheets';
+      }
+    }
+
+    var parentToolbar = trayBox.previousElementSibling;
+    if (parentToolbar && !parentToolbar.querySelector('.y72-sort-sel')) {
+      var sortSel = document.createElement('select');
+      sortSel.className = 'y72-sort-sel px-2.5 py-1.5 rounded-xl bg-white border border-[#D5CBB8] text-[#2D241C] font-bold text-xs cursor-pointer';
+      sortSel.onchange = function() { window.setYuliiaCardSort(this.value); };
+      [
+        ['sheet', '📋 Orden Sheet'],
+        ['price_asc', '💰 Menor precio'],
+        ['price_desc', '💰 Mayor precio'],
+        ['m2_desc', '📐 Más m² primero']
+      ].forEach(function(pair) {
+        var o = document.createElement('option');
+        o.value = pair[0];
+        o.textContent = pair[1];
+        if (window._yuliiaCardSort === pair[0]) o.selected = true;
+        sortSel.appendChild(o);
+      });
+      parentToolbar.insertBefore(sortSel, parentToolbar.lastElementChild);
+    }
+
+    var selMap = (window._crmExposeSelected && window._crmExposeSelected[c.slug]) || {};
+    var selCount = Object.keys(selMap).length;
+    var existingBulk = document.getElementById('y72-bulk-discard-btn');
+    if (existingBulk) existingBulk.remove();
+    if (selCount > 0 && parentToolbar) {
+      var bBtn = document.createElement('button');
+      bBtn.id = 'y72-bulk-discard-btn';
+      bBtn.type = 'button';
+      bBtn.className = 'px-3 py-1.5 rounded-xl bg-rose-700 text-white font-bold text-xs hover:bg-rose-800 cursor-pointer shadow-xs';
+      bBtn.textContent = '🗑️ Descartar marcados (' + selCount + ')';
+      bBtn.onclick = function() { window.bulkDiscardSelected72(c.slug); };
+      parentToolbar.insertBefore(bBtn, parentToolbar.lastElementChild);
+    }
+
+    var pack = (window._crmSheetCache && window._crmSheetCache[c.slug]) || { items: [] };
+    var allItems = pack.items || [];
+    var st = window._crmPulseState || { bucket: 'pending', contract: 'all', search: '' };
+    var b = st.bucket || 'pending';
+    var ct = st.contract || 'all';
+    var q = String(st.search || '').toLowerCase().trim();
+
+    var filtered = allItems.filter(function(it) {
+      var bItem = classifyCardBucket72(it);
+      if (b === 'all_active') {
+        if (bItem !== 'pending' && bItem !== 'doubt' && bItem !== 'visit') return false;
+      } else if (b && bItem !== b) {
+        return false;
+      }
+      if (ct !== 'all' && classifyCardContract72(it) !== ct) return false;
+      if (q) {
+        var hay = ((it.box_id || '') + ' ' + (it.title || '') + ' ' + (it.zone || '') + ' ' + (it.price_fmt || '') + ' ' + (it.m2 || '') + ' ' + (it.notes || '') + ' ' + (it.client_comment || '') + ' ' + (it.extras || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (window._yuliiaCardSort === 'price_asc') {
+      filtered = filtered.slice().sort(function(a, z) { return (parseNum72(a.price || a.price_fmt) || 999999) - (parseNum72(z.price || z.price_fmt) || 999999); });
+    } else if (window._yuliiaCardSort === 'price_desc') {
+      filtered = filtered.slice().sort(function(a, z) { return parseNum72(z.price || z.price_fmt) - parseNum72(a.price || a.price_fmt); });
+    } else if (window._yuliiaCardSort === 'm2_desc') {
+      filtered = filtered.slice().sort(function(a, z) { return parseNum72(z.m2) - parseNum72(a.m2); });
+    }
+
+    if (!filtered.length) {
+      trayBox.innerHTML = '<div class="col-span-full p-6 text-center font-mono text-xs text-[#6E655C] bg-[#FAF8F5] rounded-xl border border-dashed border-[#D5CBB8]">No hay inmuebles en este filtro ahora mismo.</div>';
+      return;
+    }
+
+    var availTabs = getAvailableTabsForClient72(allItems);
+
+    trayBox.innerHTML = filtered.map(function(it, idx) {
+      var boxId = String(it.box_id || '');
+      var rowNum = Number(it.row || 0);
+      var curTab = String(it.tab || '1. LAU Habitual');
+      var urlStr = String(it.url || '');
+      var uidKey = (boxId || ('r' + rowNum + '_' + idx)).replace(/[^a-zA-Z0-9_-]/g, '');
+      var checked = Boolean(boxId && selMap[boxId]);
+      var curBkt = classifyCardBucket72(it);
+      var noteOpen = Boolean(window._yuliiaOpenNoteMap[uidKey]);
+      var curNote = String(it.client_comment || it.notes || '').replace(/\s*\|\s*\[?NPP-ALQ-[A-Z0-9]+\]?/gi, '').trim();
+
+      var bktBadge = {
+        pending: { txt: '👉🏼 Por valorar', cls: 'background:#E0F2FE;color:#075985;border:1px solid #BAE6FD;' },
+        doubt: { txt: '🤔 En duda', cls: 'background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;' },
+        visit: { txt: '⭐ Visita', cls: 'background:#DCFCE7;color:#166534;border:1px solid #86EFAC;' },
+        discarded: { txt: '🗑️ Descartado', cls: 'background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74;' },
+        unpub: { txt: '🚫 Baja Portal', cls: 'background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;' }
+      }[curBkt] || { txt: '👉🏼 Por valorar', cls: 'background:#E0F2FE;color:#075985;border:1px solid #BAE6FD;' };
+
+      var btnStyle = function(targetB, activeBg, activeCol) {
+        var isAct = (curBkt === targetB);
+        return isAct
+          ? ('background:' + activeBg + ';color:' + activeCol + ';border:1.5px solid ' + activeCol + ';font-weight:800;')
+          : 'background:#F8FAFC;color:#334155;border:1px solid #CBD5E1;font-weight:700;';
+      };
+
+      var tabOptionsHtml = availTabs.map(function(tb) {
+        var isSel = (tb === curTab);
+        var shortLbl = tb
+          .replace('⭐ Recomendadas (+Presupuesto)', '+Presupuesto')
+          .replace('Temporal Causalidad', 'Temp. Causal')
+          .replace('Temporal Vacacional', 'Temp. Vacac.');
+        return '<option value="' + escC(tb) + '"' + (isSel ? ' selected' : '') + '>📂 ' + escC(shortLbl) + '</option>';
+      }).join('');
+
+      var dataAttrs = 'data-slug="' + escC(c.slug) + '" data-box="' + escC(boxId) + '" data-row="' + rowNum + '" data-tab="' + escC(curTab) + '" data-url="' + escC(urlStr) + '"';
+
+      var quickChips = ['📞 Llamado', '🐱 Consulta mascota', '🚫 Sin ascensor', '🔧 Sin reformar', '📅 Ya alquilado'].map(function(ch) {
+        return '<button type="button" onclick="window.fillQuickYuliiaNote(\'' + uidKey + '\', \'' + ch + '\')" style="padding:2px 8px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;font-size:10px;font-weight:700;color:#334155;cursor:pointer;">' + ch + '</button>';
+      }).join('');
+
+      var cardRingStyle = checked
+        ? 'border:2px solid #4B96F2 !important;box-shadow:0 8px 22px rgba(75,150,242,0.18) !important;'
+        : '';
+
+      return '<div class="p-3.5 rounded-2xl bg-white border transition flex flex-col gap-2.5" style="' + cardRingStyle + '">' +
+        '<div class="flex gap-3 items-start">' +
+          '<a href="' + escC(urlStr || '#') + '" target="_blank" rel="noopener" class="shrink-0 block relative">' +
+            '<img src="' + escC(it.img || '') + '" style="width:112px;height:86px;object-fit:cover;border-radius:12px;background:#EFECE6;border:1px solid #DCE3FF;" onerror="this.style.display=\'none\'">' +
+            (boxId ? '<span style="position:absolute;bottom:4px;left:4px;padding:1px 6px;border-radius:5px;background:rgba(15,23,42,0.78);color:#FFF;font-family:\'JetBrains Mono\',monospace;font-size:9px;font-weight:700;">' + escC(boxId.replace('NPP-ALQ-', '#')) + '</span>' : '') +
+          '</a>' +
+          '<div class="min-w-0 flex-1 font-mono text-xs space-y-1">' +
+            '<div class="flex flex-wrap items-center justify-between gap-1">' +
+              '<div class="flex items-baseline gap-1.5">' +
+                '<span style="font-weight:800;font-size:15px;color:#131E49;">' + escC(it.price_fmt || (it.price ? it.price + ' €/mes' : 'S/P')) + '</span>' +
+                (it.sqm_ratio ? '<span style="font-size:10px;color:#64748B;">(' + escC(it.sqm_ratio) + ')</span>' : '') +
+              '</div>' +
+              '<span style="padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;' + bktBadge.cls + '">' + bktBadge.txt + '</span>' +
+            '</div>' +
+            '<div style="font-weight:700;color:#1E293B;line-height:1.3;" class="line-clamp-2" title="' + escC(it.title) + '">' + escC(it.title || 'Vivienda en Barcelona') + '</div>' +
+            '<div style="font-size:11px;color:#5A658C;font-weight:600;">📍 ' + escC(it.zone || 'Barcelona') + ' · <b>' + escC(it.m2 || '—') + ' m²</b> · ' + escC(it.rooms || '—') + ' hab · ' + escC(it.baths || '—') + ' baños</div>' +
+            (curNote ? '<div style="font-size:10.5px;color:#334155;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:3px 8px;" class="line-clamp-2" title="' + escC(curNote) + '">💬 ' + escC(curNote) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+
+        '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-top:8px;border-top:1px solid #EEF2FF;font-family:\'JetBrains Mono\',monospace;font-size:11px;">' +
+          '<button type="button" ' + dataAttrs + ' data-target="pending" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + btnStyle('pending', '#E0F2FE', '#075985') + '" title="Dejar en Por valorar">👉🏼 Valorar</button>' +
+          '<button type="button" ' + dataAttrs + ' data-target="doubt" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + btnStyle('doubt', '#FEF3C7', '#92400E') + '" title="Clasificar En duda">🤔 Duda</button>' +
+          '<button type="button" ' + dataAttrs + ' data-target="visit" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + btnStyle('visit', '#DCFCE7', '#166534') + '" title="Pasar a Pedir visita y subir a Agenda">⭐ Visita</button>' +
+          ((curBkt === 'discarded' || curBkt === 'unpub')
+            ? '<button type="button" ' + dataAttrs + ' data-target="pending" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;background:#ECFDF5;color:#065F46;border:1.5px solid #10B981;font-weight:800;" title="Restaurar a Por valorar">♻️ Restaurar</button>'
+            : '<button type="button" ' + dataAttrs + ' data-target="discarded" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;background:#FFF1F2;color:#9F1239;border:1px solid #FECDD3;font-weight:700;" title="Descartar anuncio">🗑️ Descartar</button>'
+          ) +
+          '<button type="button" ' + dataAttrs + ' data-target="unpub" onclick="window.applyYuliiaCardStatus(this)" style="padding:6px 4px;border-radius:10px;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + btnStyle('unpub', '#FEE2E2', '#991B1B') + '" title="Marcar como Baja en Portal / Ya alquilado (0 penalización PNL)">🚫 Baja</button>' +
+        '</div>' +
+
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-family:\'JetBrains Mono\',monospace;font-size:11px;">' +
+          '<select ' + dataAttrs + ' onchange="window.moveYuliiaCardTab(this)" title="Mover anuncio a otra pestaña del Google Sheet" style="padding:5px 8px;border-radius:9px;background:#F5F7FF;border:1px solid #CBD5E1;color:#131E49;font-weight:700;font-size:11px;cursor:pointer;max-width:180px;">' +
+            tabOptionsHtml +
+          '</select>' +
+
+          '<div style="display:flex;align-items:center;gap:5px;margin-left:auto;">' +
+            '<button type="button" onclick="window.toggleYuliiaNoteBox(\'' + uidKey + '\')" style="padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;' + (noteOpen ? 'background:#131E49;color:#FFF;border:1px solid #131E49;' : 'background:#F8FAFC;color:#334155;border:1px solid #CBD5E1;') + '">💬 Nota</button>' +
+            (boxId ? '<button type="button" onclick="window.toggleExposePropSelect(\'' + escC(c.slug) + '\', \'' + escC(boxId) + '\')" style="padding:5px 9px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;' + (checked ? 'background:#131E49;color:#C1E871;border:1px solid #131E49;' : 'background:#F8FAFC;color:#334155;border:1px solid #CBD5E1;') + '">' + (checked ? '☑️ Exposé' : '☐ + Exposé') + '</button>' : '') +
+            (urlStr ? '<a href="' + escC(urlStr) + '" target="_blank" rel="noopener" style="padding:5px 9px;border-radius:9px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-size:11px;font-weight:700;text-decoration:none;">Anuncio ↗</a>' : '') +
+          '</div>' +
+        '</div>' +
+
+        (noteOpen ? (
+          '<div style="padding:10px;border-radius:12px;background:#F8FAFC;border:1px solid #CBD5E1;display:flex;flex-direction:column;gap:7px;font-family:\'JetBrains Mono\',monospace;font-size:11.5px;">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + quickChips + '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+              '<input id="ycard-note-inp-' + uidKey + '" type="text" value="' + escC(curNote.replace(/^\[[^\]]+\]\s*/, '')) + '" placeholder="Nota de llamada o motivo (Col. Q)..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.nextElementSibling.click();}" style="flex:1;padding:6px 10px;border-radius:8px;background:#FFF;border:1px solid #CBD5E1;font-size:12px;color:#0F172A;outline:none;">' +
+              '<button type="button" data-uid="' + uidKey + '" ' + dataAttrs + ' data-discard="0" onclick="window.saveYuliiaCardNote(this)" style="padding:6px 11px;border-radius:8px;background:#131E49;color:#FFF;font-size:11px;font-weight:700;border:none;cursor:pointer;">💾 Guardar</button>' +
+              '<button type="button" data-uid="' + uidKey + '" ' + dataAttrs + ' data-discard="1" onclick="window.saveYuliiaCardNote(this)" style="padding:6px 10px;border-radius:8px;background:#BE123C;color:#FFF;font-size:11px;font-weight:700;border:none;cursor:pointer;" title="Guardar motivo y descartar anuncio">🗑️+Nota</button>' +
+            '</div>' +
+          '</div>'
+        ) : '') +
+      '</div>';
+    }).join('');
+  };
+
+  function enrichVisitAgendaCards73() {
+    var visPanel = document.getElementById('crm-tab-panel-visitas');
+    if (!visPanel) return;
+    var saveBtns = visPanel.querySelectorAll('button[onclick^="saveCalendarVisit("]');
+    saveBtns.forEach(function(btn) {
+      var col = btn.parentElement;
+      if (!col || col.querySelector('.v73-visit-quick-actions')) return;
+      var card = col.parentElement;
+      if (!card) return;
+      var refBadge = card.querySelector('span');
+      var refCode = refBadge ? String(refBadge.textContent || '').trim() : '';
+      var adLink = card.querySelector('a[href^="http"]');
+      var adUrl = adLink ? adLink.getAttribute('href') : '';
+      var slug = (typeof selectedSlug !== 'undefined' ? selectedSlug : '');
+
+      var rowDiv = document.createElement('div');
+      rowDiv.className = 'v73-visit-quick-actions';
+      rowDiv.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:5px;padding-top:2px;';
+      rowDiv.innerHTML =
+        '<button type="button" data-slug="' + escC(slug) + '" data-ref="' + escC(refCode) + '" data-url="' + escC(adUrl) + '" onclick="window.quickStatusFromVisitCard73(this.dataset.slug,this.dataset.ref,this.dataset.url,\'doubt\')" style="padding:5px 6px;border-radius:9px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-size:10.5px;font-weight:700;cursor:pointer;" title="Sacar de visitas y pasar a En duda">🤔 A Duda</button>' +
+        '<button type="button" data-slug="' + escC(slug) + '" data-ref="' + escC(refCode) + '" data-url="' + escC(adUrl) + '" onclick="window.quickStatusFromVisitCard73(this.dataset.slug,this.dataset.ref,this.dataset.url,\'discarded\')" style="padding:5px 6px;border-radius:9px;background:#FFF1F2;color:#9F1239;border:1px solid #FECDD3;font-size:10.5px;font-weight:700;cursor:pointer;" title="Descartar visita">🗑️ Descartar</button>';
+      col.appendChild(rowDiv);
+    });
+  }
+
+  var _prevRenderDetail73 = window.renderClientDetail;
+  if (typeof _prevRenderDetail73 === 'function') {
+    window.renderClientDetail = function() {
+      var r = _prevRenderDetail73.apply(this, arguments);
+      enrichVisitAgendaCards73();
+      return r;
+    };
+  }
+})();
+</script>
+<!-- END_YULIIA_INTERACTIVE_CARDS_V72 -->
 
 </body>
 </html>
