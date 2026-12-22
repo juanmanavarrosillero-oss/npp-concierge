@@ -467,598 +467,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
     .npp-qfilter-bar::-webkit-scrollbar { display: none; }
 </style>
 <!-- DREAMLIFE_SKIN_END -->
-<!-- START_DREAMLIFE_AID_MODULE -->
-<style>
-  #dl-cobrand-lockup {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 2px;
-    background: transparent !important;
-    border: none !important;
-    padding: 1px 0 !important;
-    overflow: visible !important;
-  }
-  #dl-cobrand-lockup img {
-    height: 22px !important;
-    width: auto !important;
-    max-width: none !important;
-    object-fit: contain !important;
-    border-radius: 0 !important;
-    display: block !important;
-  }
-  #dl-header-row-2 {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    padding: 6px 2px 2px 2px;
-    margin-top: 2px;
-    border-top: 1px solid rgba(75, 150, 242, 0.18);
-  }
-  body.theme-dreamlife #dl-header-row-2 {
-    display: flex;
-  }
-  #dl-aid-top-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #C1E871;
-    color: #131E49;
-    border: 1.5px solid #131E49;
-    border-radius: 999px;
-    padding: 5px 12px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(75, 150, 242, 0.18);
-    white-space: nowrap;
-    transition: transform 0.15s ease;
-  }
-  #dl-aid-top-btn:active { transform: scale(0.96); }
-  #dl-pnl-banners-host { display: none; }
-  body.theme-dreamlife #dl-pnl-banners-host { display: block; }
-  body.theme-dreamlife #bespoke-teleprompter { display: none; }
-  .dl-pnl-card {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    min-height: 96px;
-    background: #131E49;
-    border: 1.5px solid #4B96F2;
-    box-shadow: 0 10px 24px -8px rgba(19, 30, 73, 0.35);
-    cursor: pointer;
-    display: flex;
-    align-items: stretch;
-  }
-  .dl-pnl-left {
-    width: 62%;
-    padding: 11px 13px;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: linear-gradient(90deg, #131E49 0%, #131E49 78%, rgba(19,30,73,0) 100%);
-  }
-  .dl-pnl-right {
-    position: absolute;
-    right: 0; top: 0; bottom: 0;
-    width: 48%;
-    background-size: cover;
-    background-position: center;
-  }
-  #dl-aid-drawer-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9800;
-    background: rgba(19, 30, 73, 0.72);
-    backdrop-filter: blur(5px);
-    align-items: flex-end;
-    justify-content: center;
-  }
-  #dl-aid-drawer-sheet {
-    width: 100%;
-    max-width: 540px;
-    max-height: 90vh;
-    background: #EFF2FF;
-    border-radius: 26px 26px 0 0;
-    border-top: 2px solid #4B96F2;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 -20px 50px rgba(19, 30, 73, 0.38);
-    font-family: 'Montserrat', sans-serif;
-    color: #131E49;
-  }
-  .dl-srv-card {
-    background: #FFFFFF;
-    border: 1.5px solid #DCE3FF;
-    border-radius: 16px;
-    padding: 11px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    transition: all 0.16s ease;
-  }
-  .dl-srv-card.is-picked {
-    border-color: #4B96F2;
-    background: #F4FCE3;
-    box-shadow: 0 6px 18px rgba(75, 150, 242, 0.15);
-  }
-  .dl-srv-card.is-contracted {
-    opacity: 0.6;
-    background: #F5F7FF;
-  }
-</style>
-
-<div id="dl-aid-drawer-backdrop" onclick="if(event.target===this)window.closeDreamlifeAid()">
-  <div id="dl-aid-drawer-sheet">
-    <div style="background:#FFFFFF;padding:15px 18px 11px;border-bottom:1px solid #DCE3FF;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:flex;align-items:center;gap:9px;">
-          <img src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife" style="height:22px;width:auto;">
-          <span style="width:1px;height:16px;background:#CBD5E1;"></span>
-          <span style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#131E49;display:inline-flex;align-items:center;gap:3px;">
-            <span style="font-weight:500;opacity:0.75;text-transform:lowercase;">by</span>
-            <span style="letter-spacing:0.15em;font-weight:800;">F<svg width="10" height="10" viewBox="0 0 24 24" style="display:inline;vertical-align:-1px;margin:0 1px;"><circle cx="12" cy="12" r="9" fill="none" stroke="#131E49" stroke-width="2.6"/><circle cx="12" cy="12" r="3.4" fill="#D4AF37"/></svg>CUS</span>
-          </span>
-          <span style="background:#C1E871;color:#131E49;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #131E49;">✦ AID</span>
-        </div>
-        <button type="button" onclick="window.closeDreamlifeAid()" style="width:30px;height:30px;border-radius:999px;border:1px solid #DCE3FF;background:#EFF2FF;color:#131E49;font-weight:800;cursor:pointer;">✕</button>
-      </div>
-      <p id="dl-aid-sub" style="font-size:11.5px;color:#4F5D87;margin:6px 0 10px;font-weight:500;"></p>
-      <div id="dl-aid-cats" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
-    </div>
-
-    <div id="dl-aid-list" style="flex:1;overflow-y:auto;padding:12px 15px;display:flex;flex-direction:column;gap:9px;"></div>
-
-    <div id="dl-aid-confirm-box" style="display:none;margin:0 15px 10px;padding:12px;border-radius:14px;background:#ECFDF5;border:1.5px solid #10B981;font-size:11.5px;color:#065F46;"></div>
-
-    <div style="background:#131E49;color:#FFFFFF;padding:13px 16px 18px;border-top:2px solid #4B96F2;">
-      <input id="dl-aid-note" type="text" placeholder="Nota opcional para tu Personal Manager..." style="width:100%;margin-bottom:9px;padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#FFFFFF;font-size:11.5px;outline:none;" />
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div>
-          <div id="dl-aid-count-lbl" style="font-size:10.5px;color:#93C5FD;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">0 servicios seleccionados</div>
-          <div id="dl-aid-total-lbl" style="font-size:21px;font-weight:800;color:#C1E871;line-height:1.15;">0 €</div>
-        </div>
-        <button id="dl-aid-submit-btn" type="button" onclick="window.submitDreamlifeAidOrder()" style="background:#C1E871;color:#131E49;border:none;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(193,232,113,0.3);">
-          📲 Solicitar a Dreamlife
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  var DL_CAT_EMBED = {"whatsapp_phone": "", "brand_mode": "DREAMLIFE by FOCUS", "default_new_client": {"stage": "pre_arrival", "contracted": ["visa_initial", "housing_search"]}, "banners": [{"id": "bn_tax", "category": "cat_tax", "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "tag": {"es": "FISCALIDAD & BANCA EXPAT", "en": "EXPAT TAX & BANKING", "ru": "НАЛОГИ И БАНК В ИСПАНИИ"}, "hook": {"es": "Protege tus ingresos antes del día 183.", "en": "Protect your global income before day 183.", "ru": "Защитите доход и налоги до 183-го дня."}, "cta": {"es": "Planificar ➔", "en": "Plan now ➔", "ru": "Открыть ➔"}}, {"id": "bn_legal", "category": "cat_legal", "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "tag": {"es": "ATERRIZAJE SIN COLAS", "en": "FAST-TRACK LANDING", "ru": "ДОКУМЕНТЫ БЕЗ ОЧЕРЕДЕЙ"}, "hook": {"es": "TIE, padrón y seguro médico listos a tiempo.", "en": "Your TIE, Padrón & health insurance—zero queues.", "ru": "Карта TIE, прописка и страховка без ожидания."}, "cta": {"es": "Activar ➔", "en": "Fast-Track ➔", "ru": "Выбрать ➔"}}, {"id": "bn_family", "category": "cat_family", "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "tag": {"es": "CONTINUIDAD & FAMILIA", "en": "RENEWAL & DREAMFAMILY", "ru": "ПРОДЛЕНИЕ ВНЖ И СЕМЬЯ"}, "hook": {"es": "Asegura renovación, colegios o carnet hoy.", "en": "Secure visa renewal, schools or license early.", "ru": "Продление ВНЖ, школы и обмен прав вовремя."}, "cta": {"es": "Ver opciones ➔", "en": "See options ➔", "ru": "Подробнее ➔"}}], "categories": [{"id": "all", "es": "Todos", "en": "All Services", "ru": "Все услуги"}, {"id": "cat_tax", "es": "📊 Fiscal & Banca", "en": "📊 Tax & Bank", "ru": "📊 Налоги и Банк"}, {"id": "cat_legal", "es": "🪪 TIE, NIE & Salud", "en": "🪪 TIE, NIE & Health", "ru": "🪪 TIE, NIE и Мед."}, {"id": "cat_family", "es": "👨‍👩‍👧 Familia & Renovación", "en": "👨‍👩‍👧 Family & Renewal", "ru": "👨‍👩‍👧 Семья и ВНЖ"}], "services": [{"id": "consult_1on1", "category": "cat_legal", "price": 150, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6362-6136-4334-b339-343230653664/3d-casual-life-thoug.png", "title": {"es": "Consultoría Legal / Migratoria 1-a-1", "en": "1-on-1 Legal & Relocation Consultation", "ru": "Персональная консультация юриста 1-на-1"}, "desc": {"es": "Sesión privada con hoja de ruta personalizada.", "en": "Private strategy session & custom roadmap.", "ru": "Личный разбор кейса и пошаговый план."}}, {"id": "tax_beckham", "category": "cat_tax", "price": 250, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Planificación Fiscal Expat & Ley Beckham", "en": "Expat Tax Structuring & Beckham Law", "ru": "Налоговое планирование и Закон Бекхэма"}, "desc": {"es": "Optimización de residencia fiscal y tratados.", "en": "Tax residency optimization before 183 days.", "ru": "Оптимизация налогов резидента до 183 дней."}}, {"id": "bank_insurance", "category": "cat_tax", "price": 290, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Cuenta Bancaria + Seguro Médico sin copago", "en": "Spanish Bank Account + No-Copay Insurance", "ru": "Счет в банке Испании + Медстраховка без доплат"}, "desc": {"es": "Apertura asistida y póliza válida para extranjería.", "en": "Assisted IBAN setup & visa-compliant health cover.", "ru": "Открытие IBAN и полис для резиденции и аренды."}}, {"id": "autonomo_setup", "category": "cat_tax", "price": 390, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Alta Autónomo Internacional & Seg. Social", "en": "International Freelancer (Autónomo) Setup", "ru": "Регистрация Autónomo и соцстрахования"}, "desc": {"es": "Registro completo en Hacienda, RETA y certificado.", "en": "Full tax agency, social security & digital cert.", "ru": "Налоговая, соцстрах и цифровой сертификат."}}, {"id": "nie_padron", "category": "cat_legal", "price": 190, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "title": {"es": "Asignación NIE / Empadronamiento Express", "en": "Express NIE & City Hall Empadronamiento", "ru": "Получение NIE и прописка (Empadronamiento)"}, "desc": {"es": "Citas prioritarias y acompañamiento documental.", "en": "Priority appointment booking & document prep.", "ru": "Приоритетная запись и подготовка пакета бумаг."}}, {"id": "tie_fingerprints", "category": "cat_legal", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild3738-3865-4239-a231-636563316133/Cover_Housing_in_Spa.jpg", "title": {"es": "Tarjeta Física TIE & Toma de Huellas", "en": "Physical TIE Card & Police Fingerprints", "ru": "Оформление карты TIE и сдача отпечатков"}, "desc": {"es": "Cita en comisaría, tasas 790 y expediente completo.", "en": "Police station slot, fee forms & full dossier.", "ru": "Запись в полицию, пошлины и сопровождение."}}, {"id": "driving_exchange", "category": "cat_family", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "title": {"es": "Canje / Homologación Carnet de Conducir", "en": "Driver's License Exchange (DGT Spain)", "ru": "Обмен водительского удостоверения в DGT"}, "desc": {"es": "Gestión integral ante DGT y psicotécnico.", "en": "End-to-end DGT exchange & medical check booking.", "ru": "Полное сопровождение обмена прав в Испании."}}, {"id": "dreamfamily_school", "category": "cat_family", "price": 950, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png", "title": {"es": "DreamFamily · Colegios & Guarderías BCN", "en": "DreamFamily · International Schools Search", "ru": "DreamFamily · Подбор школы или детского сада"}, "desc": {"es": "Selección, entrevistas y matrícula en Barcelona.", "en": "Shortlist, tours & enrollment in top BCN schools.", "ru": "Отбор частных/международных школ и зачисление."}}, {"id": "visa_renewal", "category": "cat_family", "price": 1200, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Renovación o Modificación de Residencia", "en": "Residence Permit Renewal / Visa Upgrade", "ru": "Продление или модификация ВНЖ Испании"}, "desc": {"es": "Preparación jurídica y presentación telemática.", "en": "Full legal review & fast electronic filing.", "ru": "Юридическая проверка и электронная подача."}}], "base_flags": [{"id": "visa_initial", "es": "🛂 Visado / Residencia Inicial", "en": "🛂 Initial Visa / Residency", "ru": "🛂 Базовая виза / ВНЖ"}, {"id": "housing_search", "es": "🏠 Búsqueda Vivienda Dreamlife", "en": "🏠 Dreamlife Housing Search", "ru": "🏠 Подбор жилья Dreamlife"}]};
-  var GAS_DLAID_URL = "https://script.google.com/macros/s/AKfycbx_X5ZgrwKz0FWi7KlS2_4g9ksQS-OaM7ACqovKGN7___rnJwT1CcHSesxSPhSf2WBQ/exec";
-  var KNOWN_DL_TOKENS = ["t_0kBIKmo8t8DHYhCiE70BtL8IK0Ttsbnfuv-BdKR4Hc", "t_XdemM3CJrceHpyY6GSI-MqhESySTC8G91b0N0hsV-4", "lisa", "maryia_hrytskevich", "alla", "alla_2", "olga", "vladimir", "dmitry_valeria"];
-
-  window.__dlAidState = {
-    partner: "npp_direct",
-    clientSlug: "",
-    clientName: "",
-    lang: "en",
-    stage: "in_barcelona",
-    contracted: ["visa_initial", "housing_search"],
-    whatsappPhone: DL_CAT_EMBED.whatsapp_phone || "",
-    activeCat: "all",
-    picked: {},
-    bannerIdx: 0
-  };
-
-  function getUiLangDl() {
-    var l = String(window._clientNativeLang || window.__dlAidState.lang || "en").toLowerCase();
-    if (l.indexOf("ru") === 0 || l.indexOf("uk") === 0) return "ru";
-    if (l.indexOf("es") === 0) return "es";
-    return "en";
-  }
-
-  var UI_TXT = {
-    es: {
-      hint: "NIE · Fiscal · TIE · Colegios ➔",
-      sub: "Marca los servicios adicionales que necesites; el importe se calcula al instante.",
-      add: "+ Añadir", added: "✓ Añadido", inc: "✓ Ya contratado",
-      sel0: "Selecciona 1 o más servicios", selN: "servicio(s) seleccionado(s)",
-      notePh: "Nota opcional (fecha prevista, dudas...)...",
-      send: "📲 Solicitar a Dreamlife", sending: "⏳ Registrando...",
-      okTitle: "✅ Solicitud registrada con código ",
-      okSub: "Tu Personal Manager de Dreamlife ya tiene el detalle de tu pedido y te enviará la activación directa."
-    },
-    en: {
-      hint: "Tax · TIE · Insurance · Schools ➔",
-      sub: "Select any extra relocation services you need—your estimate updates live.",
-      add: "+ Add", added: "✓ Selected", inc: "✓ Included in file",
-      sel0: "Select 1 or more services", selN: "service(s) selected",
-      notePh: "Optional note for your Personal Manager...",
-      send: "📲 Request from Dreamlife", sending: "⏳ Sending...",
-      okTitle: "✅ Request logged under reference ",
-      okSub: "Your Dreamlife Personal Manager has received your selection and will follow up directly."
-    },
-    ru: {
-      hint: "Налоги · TIE · Страховка · Школы ➔",
-      sub: "Отметьте нужные услуги Dreamlife — итоговая сумма рассчитывается автоматически.",
-      add: "+ Добавить", added: "✓ Выбрано", inc: "✓ Уже в пакете",
-      sel0: "Выберите 1 или несколько услуг", selN: "услуг(и) выбрано",
-      notePh: "Комментарий для вашего менеджера (по желанию)...",
-      send: "📲 Отправить в Dreamlife", sending: "⏳ Отправка...",
-      okTitle: "✅ Заявка зарегистрирована · код ",
-      okSub: "Ваш менеджер Dreamlife получил список выбранных услуг и свяжется с вами для активации."
-    }
-  };
-
-  function dockExtraButtonsToRow2() {
-    var welcomeEl = document.getElementById("client-welcome");
-    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
-    var row2Right = document.getElementById("dl-header-row-2-right");
-    var hintEl = document.getElementById("dl-aid-row2-hint");
-    if (!topBarRow || !row2Right) return;
-    var rightCol = topBarRow.lastElementChild;
-    if (!rightCol) return;
-
-    if (document.body.classList.contains("theme-dreamlife")) {
-      Array.from(rightCol.children).forEach(function(ch) {
-        if (ch.id === "dl-aid-top-btn") {
-          var r2Left = document.getElementById("dl-header-row-2-left");
-          if (r2Left) r2Left.insertBefore(ch, r2Left.firstChild);
-          return;
-        }
-        var oc = String(ch.getAttribute("onclick") || "");
-        var isProfile = oc.indexOf("setMainView") !== -1 || ch.id === "st-profile-top" || ch.contains(welcomeEl);
-        var isRefresh = oc.indexOf("loadClientData") !== -1;
-        if (!isProfile && !isRefresh) {
-          ch.setAttribute("data-docked-from-top", "1");
-          row2Right.appendChild(ch);
-        }
-      });
-    } else {
-      Array.from(row2Right.children).forEach(function(ch) {
-        if (ch.getAttribute("data-docked-from-top") === "1") {
-          rightCol.insertBefore(ch, rightCol.firstChild);
-        }
-      });
-    }
-
-    if (hintEl) {
-      var hasQaBtn = Array.from(row2Right.children).some(function(el) { return el.offsetParent !== null && el.style.display !== "none"; });
-      var L = getUiLangDl();
-      hintEl.textContent = (UI_TXT[L] || UI_TXT.en).hint;
-      hintEl.style.display = hasQaBtn ? "none" : "inline-block";
-    }
-  }
-
-  function ensureHeaderAndBannerDom() {
-    var welcomeEl = document.getElementById("client-welcome");
-    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
-    if (topBarRow && !document.getElementById("dl-header-row-2")) {
-      var row2 = document.createElement("div");
-      row2.id = "dl-header-row-2";
-      row2.innerHTML =
-        '<div id="dl-header-row-2-left" style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-          '<button id="dl-aid-top-btn" type="button"><span>✦</span><span>Dreamlife AID</span></button>' +
-          '<span id="dl-aid-row2-hint" style="font-size:10px;font-weight:700;color:#4F5D87;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>' +
-        '</div>' +
-        '<div id="dl-header-row-2-right" style="display:flex;align-items:center;gap:6px;flex-shrink:0;"></div>';
-      topBarRow.parentElement.insertBefore(row2, topBarRow.nextSibling);
-      document.getElementById("dl-aid-top-btn").onclick = function() { window.openDreamlifeAid("all"); };
-      document.getElementById("dl-aid-row2-hint").onclick = function() { window.openDreamlifeAid("all"); };
-
-      var rightCol = topBarRow.lastElementChild;
-      if (rightCol && window.MutationObserver && !rightCol.__dlObsBound) {
-        rightCol.__dlObsBound = true;
-        var obs = new MutationObserver(function() { dockExtraButtonsToRow2(); });
-        obs.observe(rightCol, { childList: true, subtree: false });
-      }
-    }
-
-    var tp = document.getElementById("bespoke-teleprompter");
-    var tpBox = tp && tp.parentElement;
-    if (tpBox && !document.getElementById("dl-pnl-banners-host")) {
-      var host = document.createElement("div");
-      host.id = "dl-pnl-banners-host";
-      host.style.marginTop = "4px";
-      tpBox.parentElement.insertBefore(host, tpBox.nextSibling);
-    }
-  }
-
-  function applyDreamlifeCoBranding(on) {
-    ensureHeaderAndBannerDom();
-    var tp = document.getElementById("bespoke-teleprompter");
-    if (tp && tp.parentElement) {
-      tp.parentElement.style.display = on ? "none" : "";
-    }
-
-    var welcomeEl = document.getElementById("client-welcome");
-    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
-    var leftBrandCol = topBarRow ? topBarRow.firstElementChild : null;
-    if (leftBrandCol) {
-      if (!leftBrandCol.hasAttribute("data-orig-brand-col")) {
-        leftBrandCol.setAttribute("data-orig-brand-col", leftBrandCol.innerHTML);
-      }
-      if (on) {
-        leftBrandCol.innerHTML =
-          '<div id="dl-cobrand-lockup">' +
-            '<img id="npp-brand-logo" src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife Spain">' +
-            '<div style="display:inline-flex;align-items:center;gap:3.5px;line-height:1;padding-left:1px;">' +
-              '<span style="font-size:9px;font-weight:600;color:#5A658C;text-transform:lowercase;letter-spacing:0.02em;">by</span>' +
-              '<span style="font-size:9.5px;font-weight:800;color:#131E49;letter-spacing:0.16em;display:inline-flex;align-items:center;">F<svg width="9" height="9" viewBox="0 0 24 24" style="display:inline-block;margin:0 1px;"><circle cx="12" cy="12" r="9" fill="none" stroke="#131E49" stroke-width="2.7"/><circle cx="12" cy="12" r="3.5" fill="#D4AF37"/></svg>CUS</span>' +
-            '</div>' +
-          '</div>';
-      } else if (leftBrandCol.hasAttribute("data-orig-brand-col")) {
-        leftBrandCol.innerHTML = leftBrandCol.getAttribute("data-orig-brand-col");
-      }
-    }
-    dockExtraButtonsToRow2();
-  }
-
-  function getMissingBanners() {
-    var contracted = window.__dlAidState.contracted || [];
-    return (DL_CAT_EMBED.banners || []).filter(function(bn) {
-      var catSrvs = (DL_CAT_EMBED.services || []).filter(function(s) { return s.category === bn.category; });
-      return catSrvs.some(function(s) { return contracted.indexOf(s.id) === -1; });
-    });
-  }
-
-  window.renderDlPnlBanner = function() {
-    var host = document.getElementById("dl-pnl-banners-host");
-    if (!host || !document.body.classList.contains("theme-dreamlife")) return;
-    var bns = getMissingBanners();
-    if (!bns.length) bns = DL_CAT_EMBED.banners || [];
-    var idx = window.__dlAidState.bannerIdx % bns.length;
-    var bn = bns[idx];
-    var L = getUiLangDl();
-    var dots = bns.map(function(_, i) {
-      return '<span data-idx="' + i + '" onclick="event.stopPropagation();window.__setDlBnIdx(Number(this.dataset.idx))" style="width:' + (i === idx ? '14px' : '6px') + ';height:6px;border-radius:999px;background:' + (i === idx ? '#C1E871' : 'rgba(255,255,255,0.35)') + ';display:inline-block;transition:all 0.2s;cursor:pointer;"></span>';
-    }).join("");
-
-    host.innerHTML =
-      '<div class="dl-pnl-card" data-cat="' + bn.category + '" onclick="window.openDreamlifeAid(this.dataset.cat)">' +
-        '<div class="dl-pnl-left">' +
-          '<div style="display:flex;align-items:center;gap:6px;">' +
-            '<span style="background:rgba(193,232,113,0.18);color:#C1E871;border:1px solid rgba(193,232,113,0.5);font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:0.06em;">' + (bn.tag[L] || bn.tag.en) + '</span>' +
-          '</div>' +
-          '<div style="font-size:12.5px;font-weight:800;color:#FFFFFF;line-height:1.24;margin:5px 0 7px;">' + (bn.hook[L] || bn.hook.en) + '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-            '<span style="background:#C1E871;color:#131E49;font-size:10px;font-weight:800;padding:3.5px 10px;border-radius:999px;">' + (bn.cta[L] || bn.cta.en) + '</span>' +
-            '<div style="display:flex;gap:4px;align-items:center;">' + dots + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="dl-pnl-right" id="dl-pnl-bg-img"></div>' +
-      '</div>';
-    var bgNode = document.getElementById("dl-pnl-bg-img");
-    if (bgNode) bgNode.style.backgroundImage = "url(" + bn.img + ")";
-  };
-
-  window.__setDlBnIdx = function(i) {
-    window.__dlAidState.bannerIdx = i;
-    window.renderDlPnlBanner();
-  };
-
-  setInterval(function() {
-    if (document.body.classList.contains("theme-dreamlife")) {
-      window.__dlAidState.bannerIdx = (window.__dlAidState.bannerIdx + 1) % 3;
-      window.renderDlPnlBanner();
-      dockExtraButtonsToRow2();
-    }
-  }, 7000);
-
-  window.openDreamlifeAid = function(catId) {
-    window.__dlAidState.activeCat = catId || "all";
-    var cBox = document.getElementById("dl-aid-confirm-box");
-    if (cBox) cBox.style.display = "none";
-    document.getElementById("dl-aid-drawer-backdrop").style.display = "flex";
-    window.renderDreamlifeAidModal();
-  };
-
-  window.closeDreamlifeAid = function() {
-    document.getElementById("dl-aid-drawer-backdrop").style.display = "none";
-  };
-
-  window.setDlAidCategory = function(catId) {
-    window.__dlAidState.activeCat = catId || "all";
-    window.renderDreamlifeAidModal();
-  };
-
-  window.toggleDlAidService = function(srvId) {
-    if ((window.__dlAidState.contracted || []).indexOf(srvId) !== -1) return;
-    if (window.__dlAidState.picked[srvId]) delete window.__dlAidState.picked[srvId];
-    else window.__dlAidState.picked[srvId] = true;
-    window.renderDreamlifeAidModal();
-  };
-
-  window.renderDreamlifeAidModal = function() {
-    var L = getUiLangDl();
-    var T = UI_TXT[L] || UI_TXT.en;
-    document.getElementById("dl-aid-sub").textContent = T.sub;
-    document.getElementById("dl-aid-note").placeholder = T.notePh;
-    var sBtn = document.getElementById("dl-aid-submit-btn");
-    if (sBtn && !sBtn.disabled) sBtn.textContent = T.send;
-
-    var catsEl = document.getElementById("dl-aid-cats");
-    catsEl.innerHTML = (DL_CAT_EMBED.categories || []).map(function(ct) {
-      var act = window.__dlAidState.activeCat === ct.id;
-      return '<button type="button" data-cat="' + ct.id + '" onclick="window.setDlAidCategory(this.dataset.cat)" style="padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid ' + (act ? '#131E49' : '#DCE3FF') + ';background:' + (act ? '#131E49' : '#EFF2FF') + ';color:' + (act ? '#C1E871' : '#131E49') + ';">' + (ct[L] || ct.en) + '</button>';
-    }).join("");
-
-    var contracted = window.__dlAidState.contracted || [];
-    var srvs = (DL_CAT_EMBED.services || []).filter(function(s) {
-      return window.__dlAidState.activeCat === "all" || s.category === window.__dlAidState.activeCat;
-    });
-    srvs.sort(function(a, b) {
-      var ca = contracted.indexOf(a.id) !== -1 ? 1 : 0;
-      var cb = contracted.indexOf(b.id) !== -1 ? 1 : 0;
-      if (ca !== cb) return ca - cb;
-      if (window.__dlAidState.stage === "pre_arrival" && a.pre_arrival_prio !== b.pre_arrival_prio) {
-        return a.pre_arrival_prio ? -1 : 1;
-      }
-      return 0;
-    });
-
-    var listEl = document.getElementById("dl-aid-list");
-    listEl.innerHTML = srvs.map(function(s) {
-      var isInc = contracted.indexOf(s.id) !== -1;
-      var isPick = Boolean(window.__dlAidState.picked[s.id]);
-      return '<div class="dl-srv-card ' + (isPick ? 'is-picked' : '') + ' ' + (isInc ? 'is-contracted' : '') + '" data-sid="' + s.id + '" onclick="window.toggleDlAidService(this.dataset.sid)" style="cursor:' + (isInc ? 'default' : 'pointer') + ';">' +
-        '<img src="' + s.img + '" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:#EFF2FF;flex-shrink:0;border:1px solid #DCE3FF;">' +
-        '<div style="flex:1;min-width:0;">' +
-          '<div style="font-size:12.5px;font-weight:800;color:#131E49;line-height:1.22;">' + (s.title[L] || s.title.en) + '</div>' +
-          '<div style="font-size:10.5px;color:#4F5D87;margin-top:2px;line-height:1.3;">' + (s.desc[L] || s.desc.en) + '</div>' +
-          '<div style="font-size:13px;font-weight:800;color:#4B96F2;margin-top:4px;">' + s.price.toLocaleString("es-ES") + ' €</div>' +
-        '</div>' +
-        '<div>' +
-          (isInc
-            ? '<span style="font-size:10px;font-weight:800;color:#059669;background:#D1FAE5;padding:5px 9px;border-radius:999px;white-space:nowrap;">' + T.inc + '</span>'
-            : '<button type="button" style="padding:7px 11px;border-radius:999px;font-size:10.5px;font-weight:800;cursor:pointer;border:1.5px solid #131E49;background:' + (isPick ? '#131E49' : '#C1E871') + ';color:' + (isPick ? '#C1E871' : '#131E49') + ';white-space:nowrap;">' + (isPick ? T.added : T.add) + '</button>'
-          ) +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    var pickedList = (DL_CAT_EMBED.services || []).filter(function(s) { return Boolean(window.__dlAidState.picked[s.id]); });
-    var sumEur = pickedList.reduce(function(acc, s) { return acc + Number(s.price || 0); }, 0);
-    document.getElementById("dl-aid-count-lbl").textContent = pickedList.length ? (pickedList.length + " " + T.selN) : T.sel0;
-    document.getElementById("dl-aid-total-lbl").textContent = sumEur.toLocaleString("es-ES") + " €";
-  };
-
-  window.submitDreamlifeAidOrder = async function() {
-    var L = getUiLangDl();
-    var T = UI_TXT[L] || UI_TXT.en;
-    var pickedList = (DL_CAT_EMBED.services || []).filter(function(s) { return Boolean(window.__dlAidState.picked[s.id]); });
-    if (!pickedList.length) return;
-    var sumEur = pickedList.reduce(function(acc, s) { return acc + Number(s.price || 0); }, 0);
-    var note = (document.getElementById("dl-aid-note").value || "").trim();
-    var ordCode = "DLAID-" + String(Math.floor(1000 + Math.random() * 9000));
-    var btn = document.getElementById("dl-aid-submit-btn");
-    btn.disabled = true;
-    btn.textContent = T.sending;
-
-    var up = new URLSearchParams(window.location.search);
-    var tok = up.get("x") || up.get("client") || window.__dlAidState.clientSlug || "";
-    var payload = {
-      _endpoint: "dlaid_order",
-      type: "dreamlife_aid",
-      order_code: ordCode,
-      token: tok,
-      client: window.__dlAidState.clientSlug || tok,
-      client_name: window.__dlAidState.clientName || (document.getElementById("client-welcome") || {}).textContent || "",
-      lang: L,
-      services: pickedList.map(function(s) { return { id: s.id, title: s.title[L] || s.title.en, price: s.price }; }),
-      total_eur: sumEur,
-      note: note
-    };
-
-    try {
-      var isLoc = (location.hostname === "localhost" || location.hostname === "127.0.0.1");
-      if (isLoc) {
-        await fetch("/api/pwa/concierge-lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      } else {
-        await fetch(GAS_DLAID_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-      }
-    } catch (e) {}
-
-    btn.disabled = false;
-    btn.textContent = T.send;
-    window.__dlAidState.picked = {};
-    document.getElementById("dl-aid-note").value = "";
-    window.renderDreamlifeAidModal();
-
-    var cBox = document.getElementById("dl-aid-confirm-box");
-    cBox.innerHTML = '<div style="font-weight:800;margin-bottom:3px;">' + T.okTitle + '<span style="font-family:monospace;background:#065F46;color:#FFF;padding:1px 6px;border-radius:5px;">#' + ordCode + '</span></div><div>' + T.okSub + '</div>';
-    cBox.style.display = "block";
-
-    var ph = String(window.__dlAidState.whatsappPhone || "").replace(/[^0-9]/g, "");
-    if (ph.length >= 8) {
-      var lines = pickedList.map(function(s) { return "• " + (s.title[L] || s.title.en) + " (" + s.price + "€)"; }).join("\n");
-      var msg = "Hello Dreamlife Team! Ref #" + ordCode + " (" + (payload.client_name || "Client") + ")\nI would like to add:\n" + lines + "\nEstimated total: " + sumEur + "€" + (note ? ("\nNote: " + note) : "");
-      window.open("https://wa.me/" + ph + "?text=" + encodeURIComponent(msg), "_blank");
-    }
-  };
-
-  window.__activateDreamlifeFromData = function(d) {
-    if (!d || typeof d !== "object") return;
-    if (d.client) window.__dlAidState.clientSlug = String(d.client).toLowerCase();
-    if (d.client_name) window.__dlAidState.clientName = String(d.client_name);
-    if (d.lang) window.__dlAidState.lang = String(d.lang).toLowerCase();
-    if (d.dl_aid && typeof d.dl_aid === "object") {
-      if (d.dl_aid.stage) window.__dlAidState.stage = d.dl_aid.stage;
-      if (Array.isArray(d.dl_aid.contracted)) window.__dlAidState.contracted = d.dl_aid.contracted;
-      if (d.dl_aid.whatsapp_phone) window.__dlAidState.whatsappPhone = d.dl_aid.whatsapp_phone;
-    }
-    var prt = String(d.partner || "").toLowerCase();
-    if (!prt && KNOWN_DL_TOKENS.indexOf(window.__dlAidState.clientSlug) !== -1) prt = "dreamlife";
-    if (prt === "dreamlife") {
-      window.__dlAidState.partner = "dreamlife";
-      if (typeof window.setTheme === "function" && !document.body.classList.contains("theme-dreamlife")) {
-        window.setTheme("dreamlife");
-      }
-      applyDreamlifeCoBranding(true);
-      window.renderDlPnlBanner();
-    }
-  };
-
-  var _prevFetchDl = window.fetch;
-  window.fetch = function() {
-    return _prevFetchDl.apply(this, arguments).then(function(resp) {
-      if (resp && typeof resp.json === "function" && !resp.__dlWrapped) {
-        var _origJ = resp.json.bind(resp);
-        resp.__dlWrapped = true;
-        resp.json = function() {
-          return _origJ().then(function(data) {
-            try { window.__activateDreamlifeFromData(data); } catch (e) {}
-            return data;
-          });
-        };
-      }
-      return resp;
-    });
-  };
-
-  var _prevSetTh = window.setTheme;
-  window.setTheme = function(th) {
-    if (typeof _prevSetTh === "function") _prevSetTh(th);
-    applyDreamlifeCoBranding(th === "dreamlife");
-    if (th === "dreamlife") window.renderDlPnlBanner();
-  };
-
-  window.addEventListener("DOMContentLoaded", function() {
-    var up = new URLSearchParams(window.location.search);
-    var qTok = (up.get("x") || up.get("client") || "").trim();
-    if (up.get("theme") === "dreamlife" || KNOWN_DL_TOKENS.indexOf(qTok) !== -1 || KNOWN_DL_TOKENS.indexOf(qTok.toLowerCase()) !== -1) {
-      setTimeout(function() {
-        if (typeof window.setTheme === "function") window.setTheme("dreamlife");
-        applyDreamlifeCoBranding(true);
-        window.renderDlPnlBanner();
-      }, 90);
-      setTimeout(dockExtraButtonsToRow2, 450);
-    }
-  });
-})();
-</script>
-<!-- END_DREAMLIFE_AID_MODULE -->
-<!-- START_DL_CARD_POLISH -->
-<style>
-  /* Eliminar pastilla verde lima vacía arriba a la izquierda en las fotos */
-  body.theme-dreamlife article .absolute.top-3.left-3,
-  body.theme-dreamlife article .absolute.top-2\.5.left-2\.5,
-  body.theme-dreamlife article .bg-black\/75:first-child {
-    display: none !important;
-  }
-  body.theme-dreamlife article .bg-black\/75,
-  body.theme-dreamlife article .bg-black\/75 *,
-  body.theme-dreamlife article .text-\[\#D4AF37\] {
-    color: #131E49 !important;
-  }
-  /* Evitar que el botón Visitas brille en verde lima cuando NO está activo */
-  body.theme-dreamlife #st-visit:not(.active-tab):not([data-active="1"]) {
-    box-shadow: none !important;
-  }
-</style>
-<!-- END_DL_CARD_POLISH -->
 </head>
 <body class="phone-preview-mode min-h-screen">
 
@@ -1303,69 +711,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
 })();
 </script>
 
-<!-- DREAMLIFE_SKIN_START -->
-<script>
-(function() {
-  const origSetTheme = window.setTheme;
-  let origLogoSrc = null;
-  let origBrandTitle = null;
-  let origConciergeText = null;
-
-  window.setTheme = function(th) {
-    const logoImg = document.getElementById('npp-brand-logo');
-    const brandSpan = logoImg ? logoImg.closest('.flex.items-center.gap-2')?.querySelector('.font-cinzel') : null;
-    const concSpan = document.getElementById('lbl-concierge');
-
-    if (logoImg && !origLogoSrc) origLogoSrc = logoImg.src;
-    if (brandSpan && !origBrandTitle) origBrandTitle = brandSpan.textContent;
-    if (concSpan && !origConciergeText) origConciergeText = concSpan.textContent;
-
-    if (typeof origSetTheme === 'function') {
-      origSetTheme(th);
-    }
-
-    document.body.classList.remove('theme-dreamlife');
-    const btnDl = document.getElementById('btn-th-dreamlife');
-
-    if (th === 'dreamlife') {
-      document.body.classList.add('theme-dreamlife');
-      ['editorial', 'aman', 'obsidian'].forEach(k => {
-        const b = document.getElementById('btn-th-' + k);
-        if (b) b.className = 'px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition cursor-pointer';
-      });
-      if (btnDl) {
-        btnDl.className = 'px-2.5 py-1 rounded-md bg-[#c1e871] text-black font-bold transition cursor-pointer shadow-md';
-      }
-      if (logoImg) {
-        /* logo gestionado por applyDreamlifeCoBranding */
-        logoImg.parentElement.style.background = '#eff2ff';
-        logoImg.parentElement.style.borderColor = '#4b96f2';
-      }
-      if (brandSpan) brandSpan.textContent = 'DREAMLIFE SPAIN';
-      if (concSpan) concSpan.textContent = 'by FOCUS';
-    } else {
-      if (btnDl) {
-        btnDl.className = 'px-2.5 py-1 rounded-md bg-[#4b96f2]/80 hover:bg-[#4b96f2] text-white font-bold transition cursor-pointer';
-      }
-      if (logoImg && origLogoSrc) {
-        logoImg.src = origLogoSrc;
-        logoImg.parentElement.style.background = 'var(--text-main)';
-        logoImg.parentElement.style.borderColor = 'var(--accent-gold)';
-      }
-      if (brandSpan && origBrandTitle) brandSpan.textContent = origBrandTitle;
-      if (concSpan && origConciergeText) concSpan.textContent = origConciergeText;
-    }
-  };
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const up = new URLSearchParams(window.location.search);
-    if (up.get('theme') === 'dreamlife') {
-      setTimeout(() => window.setTheme('dreamlife'), 150);
-    }
-  });
-})();
-</script>
-<!-- DREAMLIFE_SKIN_END -->
 
 <!-- START_YULIIA_QA_MODULE -->
 <div id="yuliia-pin-modal" style="display:none !important;"></div>
@@ -3046,5 +2391,613 @@ body.master-mode #lab-toolbar { display: flex !important; }
   });
 })();
 </script>
+<!-- START_DREAMLIFE_AID_MODULE -->
+<style>
+  /* dl-card-green-fix */
+  body.theme-dreamlife #dl-cobrand-lockup {
+    display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+    gap: 3px !important; background: transparent !important; border: none !important;
+    padding: 1px 0 !important; overflow: visible !important; width: auto !important; height: auto !important;
+  }
+  body.theme-dreamlife #dl-cobrand-lockup img#npp-brand-logo {
+    height: 22px !important; width: auto !important; max-width: 155px !important;
+    object-fit: contain !important; border-radius: 0 !important; display: block !important;
+  }
+  body.theme-dreamlife #dl-header-row-2 { display: flex !important; }
+  body.theme-dreamlife article .absolute.top-3.left-3.right-3 > span:first-child,
+  body.theme-dreamlife article span.bg-black\/75 { display: none !important; }
+  body.theme-dreamlife article .absolute.top-3.left-3.right-3 { justify-content: flex-end !important; }
+
+  #dl-cobrand-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    background: transparent !important;
+    border: none !important;
+    padding: 1px 0 !important;
+    overflow: visible !important;
+  }
+  #dl-cobrand-lockup img {
+    height: 22px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    border-radius: 0 !important;
+    display: block !important;
+  }
+  #dl-header-row-2 {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 2px 2px 2px;
+    margin-top: 2px;
+    border-top: 1px solid rgba(75, 150, 242, 0.18);
+  }
+  body.theme-dreamlife #dl-header-row-2 {
+    display: flex;
+  }
+  #dl-aid-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #C1E871;
+    color: #131E49;
+    border: 1.5px solid #131E49;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(75, 150, 242, 0.18);
+    white-space: nowrap;
+    transition: transform 0.15s ease;
+  }
+  #dl-aid-top-btn:active { transform: scale(0.96); }
+  #dl-pnl-banners-host { display: none; }
+  body.theme-dreamlife #dl-pnl-banners-host { display: block; }
+  body.theme-dreamlife #bespoke-teleprompter { display: none; }
+  .dl-pnl-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 96px;
+    background: #131E49;
+    border: 1.5px solid #4B96F2;
+    box-shadow: 0 10px 24px -8px rgba(19, 30, 73, 0.35);
+    cursor: pointer;
+    display: flex;
+    align-items: stretch;
+  }
+  .dl-pnl-left {
+    width: 62%;
+    padding: 11px 13px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #131E49 0%, #131E49 78%, rgba(19,30,73,0) 100%);
+  }
+  .dl-pnl-right {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 48%;
+    background-size: cover;
+    background-position: center;
+  }
+  #dl-aid-drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9800;
+    background: rgba(19, 30, 73, 0.72);
+    backdrop-filter: blur(5px);
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #dl-aid-drawer-sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    background: #EFF2FF;
+    border-radius: 26px 26px 0 0;
+    border-top: 2px solid #4B96F2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -20px 50px rgba(19, 30, 73, 0.38);
+    font-family: 'Montserrat', sans-serif;
+    color: #131E49;
+  }
+  .dl-srv-card {
+    background: #FFFFFF;
+    border: 1.5px solid #DCE3FF;
+    border-radius: 16px;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: all 0.16s ease;
+  }
+  .dl-srv-card.is-picked {
+    border-color: #4B96F2;
+    background: #F4FCE3;
+    box-shadow: 0 6px 18px rgba(75, 150, 242, 0.15);
+  }
+  .dl-srv-card.is-contracted {
+    opacity: 0.6;
+    background: #F5F7FF;
+  }
+</style>
+
+<div id="dl-aid-drawer-backdrop" onclick="if(event.target===this)window.closeDreamlifeAid()">
+  <div id="dl-aid-drawer-sheet">
+    <div style="background:#FFFFFF;padding:15px 18px 11px;border-bottom:1px solid #DCE3FF;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <img src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife" style="height:22px;width:auto;">
+          <span style="width:1px;height:16px;background:#CBD5E1;"></span>
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#131E49;display:inline-flex;align-items:center;gap:3px;">
+            <span style="font-weight:500;opacity:0.75;text-transform:lowercase;">by</span>
+            <span style="letter-spacing:0.15em;font-weight:800;">F<svg width="10" height="10" viewBox="0 0 24 24" style="display:inline;vertical-align:-1px;margin:0 1px;"><circle cx="12" cy="12" r="9" fill="none" stroke="#131E49" stroke-width="2.6"/><circle cx="12" cy="12" r="3.4" fill="#D4AF37"/></svg>CUS</span>
+          </span>
+          <span style="background:#C1E871;color:#131E49;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #131E49;">✦ AID</span>
+        </div>
+        <button type="button" onclick="window.closeDreamlifeAid()" style="width:30px;height:30px;border-radius:999px;border:1px solid #DCE3FF;background:#EFF2FF;color:#131E49;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <p id="dl-aid-sub" style="font-size:11.5px;color:#4F5D87;margin:6px 0 10px;font-weight:500;"></p>
+      <div id="dl-aid-cats" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
+    </div>
+
+    <div id="dl-aid-list" style="flex:1;overflow-y:auto;padding:12px 15px;display:flex;flex-direction:column;gap:9px;"></div>
+
+    <div id="dl-aid-confirm-box" style="display:none;margin:0 15px 10px;padding:12px;border-radius:14px;background:#ECFDF5;border:1.5px solid #10B981;font-size:11.5px;color:#065F46;"></div>
+
+    <div style="background:#131E49;color:#FFFFFF;padding:13px 16px 18px;border-top:2px solid #4B96F2;">
+      <input id="dl-aid-note" type="text" placeholder="Nota opcional para tu Personal Manager..." style="width:100%;margin-bottom:9px;padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#FFFFFF;font-size:11.5px;outline:none;" />
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div id="dl-aid-count-lbl" style="font-size:10.5px;color:#93C5FD;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">0 servicios seleccionados</div>
+          <div id="dl-aid-total-lbl" style="font-size:21px;font-weight:800;color:#C1E871;line-height:1.15;">0 €</div>
+        </div>
+        <button id="dl-aid-submit-btn" type="button" onclick="window.submitDreamlifeAidOrder()" style="background:#C1E871;color:#131E49;border:none;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(193,232,113,0.3);">
+          📲 Solicitar a Dreamlife
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var DL_CAT_EMBED = {"whatsapp_phone": "", "brand_mode": "DREAMLIFE by FOCUS", "default_new_client": {"stage": "pre_arrival", "contracted": ["visa_initial", "housing_search"]}, "banners": [{"id": "bn_tax", "category": "cat_tax", "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "tag": {"es": "FISCALIDAD & BANCA EXPAT", "en": "EXPAT TAX & BANKING", "ru": "НАЛОГИ И БАНК В ИСПАНИИ"}, "hook": {"es": "Protege tus ingresos antes del día 183.", "en": "Protect your global income before day 183.", "ru": "Защитите доход и налоги до 183-го дня."}, "cta": {"es": "Planificar ➔", "en": "Plan now ➔", "ru": "Открыть ➔"}}, {"id": "bn_legal", "category": "cat_legal", "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "tag": {"es": "ATERRIZAJE SIN COLAS", "en": "FAST-TRACK LANDING", "ru": "ДОКУМЕНТЫ БЕЗ ОЧЕРЕДЕЙ"}, "hook": {"es": "TIE, padrón y seguro médico listos a tiempo.", "en": "Your TIE, Padrón & health insurance—zero queues.", "ru": "Карта TIE, прописка и страховка без ожидания."}, "cta": {"es": "Activar ➔", "en": "Fast-Track ➔", "ru": "Выбрать ➔"}}, {"id": "bn_family", "category": "cat_family", "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "tag": {"es": "CONTINUIDAD & FAMILIA", "en": "RENEWAL & DREAMFAMILY", "ru": "ПРОДЛЕНИЕ ВНЖ И СЕМЬЯ"}, "hook": {"es": "Asegura renovación, colegios o carnet hoy.", "en": "Secure visa renewal, schools or license early.", "ru": "Продление ВНЖ, школы и обмен прав вовремя."}, "cta": {"es": "Ver opciones ➔", "en": "See options ➔", "ru": "Подробнее ➔"}}], "categories": [{"id": "all", "es": "Todos", "en": "All Services", "ru": "Все услуги"}, {"id": "cat_tax", "es": "📊 Fiscal & Banca", "en": "📊 Tax & Bank", "ru": "📊 Налоги и Банк"}, {"id": "cat_legal", "es": "🪪 TIE, NIE & Salud", "en": "🪪 TIE, NIE & Health", "ru": "🪪 TIE, NIE и Мед."}, {"id": "cat_family", "es": "👨‍👩‍👧 Familia & Renovación", "en": "👨‍👩‍👧 Family & Renewal", "ru": "👨‍👩‍👧 Семья и ВНЖ"}], "services": [{"id": "consult_1on1", "category": "cat_legal", "price": 150, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6362-6136-4334-b339-343230653664/3d-casual-life-thoug.png", "title": {"es": "Consultoría Legal / Migratoria 1-a-1", "en": "1-on-1 Legal & Relocation Consultation", "ru": "Персональная консультация юриста 1-на-1"}, "desc": {"es": "Sesión privada con hoja de ruta personalizada.", "en": "Private strategy session & custom roadmap.", "ru": "Личный разбор кейса и пошаговый план."}}, {"id": "tax_beckham", "category": "cat_tax", "price": 250, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Planificación Fiscal Expat & Ley Beckham", "en": "Expat Tax Structuring & Beckham Law", "ru": "Налоговое планирование и Закон Бекхэма"}, "desc": {"es": "Optimización de residencia fiscal y tratados.", "en": "Tax residency optimization before 183 days.", "ru": "Оптимизация налогов резидента до 183 дней."}}, {"id": "bank_insurance", "category": "cat_tax", "price": 290, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Cuenta Bancaria + Seguro Médico sin copago", "en": "Spanish Bank Account + No-Copay Insurance", "ru": "Счет в банке Испании + Медстраховка без доплат"}, "desc": {"es": "Apertura asistida y póliza válida para extranjería.", "en": "Assisted IBAN setup & visa-compliant health cover.", "ru": "Открытие IBAN и полис для резиденции и аренды."}}, {"id": "autonomo_setup", "category": "cat_tax", "price": 390, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Alta Autónomo Internacional & Seg. Social", "en": "International Freelancer (Autónomo) Setup", "ru": "Регистрация Autónomo и соцстрахования"}, "desc": {"es": "Registro completo en Hacienda, RETA y certificado.", "en": "Full tax agency, social security & digital cert.", "ru": "Налоговая, соцстрах и цифровой сертификат."}}, {"id": "nie_padron", "category": "cat_legal", "price": 190, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "title": {"es": "Asignación NIE / Empadronamiento Express", "en": "Express NIE & City Hall Empadronamiento", "ru": "Получение NIE и прописка (Empadronamiento)"}, "desc": {"es": "Citas prioritarias y acompañamiento documental.", "en": "Priority appointment booking & document prep.", "ru": "Приоритетная запись и подготовка пакета бумаг."}}, {"id": "tie_fingerprints", "category": "cat_legal", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild3738-3865-4239-a231-636563316133/Cover_Housing_in_Spa.jpg", "title": {"es": "Tarjeta Física TIE & Toma de Huellas", "en": "Physical TIE Card & Police Fingerprints", "ru": "Оформление карты TIE и сдача отпечатков"}, "desc": {"es": "Cita en comisaría, tasas 790 y expediente completo.", "en": "Police station slot, fee forms & full dossier.", "ru": "Запись в полицию, пошлины и сопровождение."}}, {"id": "driving_exchange", "category": "cat_family", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "title": {"es": "Canje / Homologación Carnet de Conducir", "en": "Driver's License Exchange (DGT Spain)", "ru": "Обмен водительского удостоверения в DGT"}, "desc": {"es": "Gestión integral ante DGT y psicotécnico.", "en": "End-to-end DGT exchange & medical check booking.", "ru": "Полное сопровождение обмена прав в Испании."}}, {"id": "dreamfamily_school", "category": "cat_family", "price": 950, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png", "title": {"es": "DreamFamily · Colegios & Guarderías BCN", "en": "DreamFamily · International Schools Search", "ru": "DreamFamily · Подбор школы или детского сада"}, "desc": {"es": "Selección, entrevistas y matrícula en Barcelona.", "en": "Shortlist, tours & enrollment in top BCN schools.", "ru": "Отбор частных/международных школ и зачисление."}}, {"id": "visa_renewal", "category": "cat_family", "price": 1200, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Renovación o Modificación de Residencia", "en": "Residence Permit Renewal / Visa Upgrade", "ru": "Продление или модификация ВНЖ Испании"}, "desc": {"es": "Preparación jurídica y presentación telemática.", "en": "Full legal review & fast electronic filing.", "ru": "Юридическая проверка и электронная подача."}}], "base_flags": [{"id": "visa_initial", "es": "🛂 Visado / Residencia Inicial", "en": "🛂 Initial Visa / Residency", "ru": "🛂 Базовая виза / ВНЖ"}, {"id": "housing_search", "es": "🏠 Búsqueda Vivienda Dreamlife", "en": "🏠 Dreamlife Housing Search", "ru": "🏠 Подбор жилья Dreamlife"}]};
+  var GAS_DLAID_URL = "https://script.google.com/macros/s/AKfycbx_X5ZgrwKz0FWi7KlS2_4g9ksQS-OaM7ACqovKGN7___rnJwT1CcHSesxSPhSf2WBQ/exec";
+  var KNOWN_DL_TOKENS = ["alla", "alla_2", "andrii_anastasia", "dmitry_valeria", "larisa", "lisa", "maryia_hrytskevich", "olga", "vladimir", "t_lavoutwHZJRD4x0sSC5lD8giFvCIjppbnHwPxPqf84", "t_TN4N12jfOnBegeNFlh28em714bAfnX_n_IDMpoYrH5", "t_0kBIKmo8t8DHYhCiE7OBtL8IK0Ttsbnfuv-BdKR4Hc", "t_XdemM3CJrceHpyY6GSI-MqhESySTC8G9ib0N0hsV-4"];
+
+  window.__dlAidState = {
+    partner: "npp_direct",
+    clientSlug: "",
+    clientName: "",
+    lang: "en",
+    stage: "in_barcelona",
+    contracted: ["visa_initial", "housing_search"],
+    whatsappPhone: DL_CAT_EMBED.whatsapp_phone || "",
+    activeCat: "all",
+    picked: {},
+    bannerIdx: 0
+  };
+
+  function getUiLangDl() {
+    var l = String(window._clientNativeLang || window.__dlAidState.lang || "en").toLowerCase();
+    if (l.indexOf("ru") === 0 || l.indexOf("uk") === 0) return "ru";
+    if (l.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  var UI_TXT = {
+    es: {
+      hint: "NIE · Fiscal · TIE · Colegios ➔",
+      sub: "Marca los servicios adicionales que necesites; el importe se calcula al instante.",
+      add: "+ Añadir", added: "✓ Añadido", inc: "✓ Ya contratado",
+      sel0: "Selecciona 1 o más servicios", selN: "servicio(s) seleccionado(s)",
+      notePh: "Nota opcional (fecha prevista, dudas...)...",
+      send: "📲 Solicitar a Dreamlife", sending: "⏳ Registrando...",
+      okTitle: "✅ Solicitud registrada con código ",
+      okSub: "Tu Personal Manager de Dreamlife ya tiene el detalle de tu pedido y te enviará la activación directa."
+    },
+    en: {
+      hint: "Tax · TIE · Insurance · Schools ➔",
+      sub: "Select any extra relocation services you need—your estimate updates live.",
+      add: "+ Add", added: "✓ Selected", inc: "✓ Included in file",
+      sel0: "Select 1 or more services", selN: "service(s) selected",
+      notePh: "Optional note for your Personal Manager...",
+      send: "📲 Request from Dreamlife", sending: "⏳ Sending...",
+      okTitle: "✅ Request logged under reference ",
+      okSub: "Your Dreamlife Personal Manager has received your selection and will follow up directly."
+    },
+    ru: {
+      hint: "Налоги · TIE · Страховка · Школы ➔",
+      sub: "Отметьте нужные услуги Dreamlife — итоговая сумма рассчитывается автоматически.",
+      add: "+ Добавить", added: "✓ Выбрано", inc: "✓ Уже в пакете",
+      sel0: "Выберите 1 или несколько услуг", selN: "услуг(и) выбрано",
+      notePh: "Комментарий для вашего менеджера (по желанию)...",
+      send: "📲 Отправить в Dreamlife", sending: "⏳ Отправка...",
+      okTitle: "✅ Заявка зарегистрирована · код ",
+      okSub: "Ваш менеджер Dreamlife получил список выбранных услуг и свяжется с вами для активации."
+    }
+  };
+
+  function dockExtraButtonsToRow2() {
+    var welcomeEl = document.getElementById("client-welcome");
+    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
+    var row2Right = document.getElementById("dl-header-row-2-right");
+    var hintEl = document.getElementById("dl-aid-row2-hint");
+    if (!topBarRow || !row2Right) return;
+    var rightCol = topBarRow.lastElementChild;
+    if (!rightCol) return;
+
+    if (document.body.classList.contains("theme-dreamlife")) {
+      Array.from(rightCol.children).forEach(function(ch) {
+        if (ch.id === "dl-aid-top-btn") {
+          var r2Left = document.getElementById("dl-header-row-2-left");
+          if (r2Left) r2Left.insertBefore(ch, r2Left.firstChild);
+          return;
+        }
+        var oc = String(ch.getAttribute("onclick") || "");
+        var isProfile = oc.indexOf("setMainView") !== -1 || ch.id === "st-profile-top" || ch.contains(welcomeEl);
+        var isRefresh = oc.indexOf("loadClientData") !== -1;
+        if (!isProfile && !isRefresh) {
+          ch.setAttribute("data-docked-from-top", "1");
+          row2Right.appendChild(ch);
+        }
+      });
+    } else {
+      Array.from(row2Right.children).forEach(function(ch) {
+        if (ch.getAttribute("data-docked-from-top") === "1") {
+          rightCol.insertBefore(ch, rightCol.firstChild);
+        }
+      });
+    }
+
+    if (hintEl) {
+      var hasQaBtn = Array.from(row2Right.children).some(function(el) { return el.offsetParent !== null && el.style.display !== "none"; });
+      var L = getUiLangDl();
+      hintEl.textContent = (UI_TXT[L] || UI_TXT.en).hint;
+      hintEl.style.display = hasQaBtn ? "none" : "inline-block";
+    }
+  }
+
+  function ensureHeaderAndBannerDom() {
+    var welcomeEl = document.getElementById("client-welcome");
+    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
+    if (topBarRow && !document.getElementById("dl-header-row-2")) {
+      var row2 = document.createElement("div");
+      row2.id = "dl-header-row-2";
+      row2.innerHTML =
+        '<div id="dl-header-row-2-left" style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+          '<button id="dl-aid-top-btn" type="button"><span>✦</span><span>Dreamlife AID</span></button>' +
+          '<span id="dl-aid-row2-hint" style="font-size:10px;font-weight:700;color:#4F5D87;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>' +
+        '</div>' +
+        '<div id="dl-header-row-2-right" style="display:flex;align-items:center;gap:6px;flex-shrink:0;"></div>';
+      topBarRow.parentElement.insertBefore(row2, topBarRow.nextSibling);
+      document.getElementById("dl-aid-top-btn").onclick = function() { window.openDreamlifeAid("all"); };
+      document.getElementById("dl-aid-row2-hint").onclick = function() { window.openDreamlifeAid("all"); };
+
+      var rightCol = topBarRow.lastElementChild;
+      if (rightCol && window.MutationObserver && !rightCol.__dlObsBound) {
+        rightCol.__dlObsBound = true;
+        var obs = new MutationObserver(function() { dockExtraButtonsToRow2(); });
+        obs.observe(rightCol, { childList: true, subtree: false });
+      }
+    }
+
+    var tp = document.getElementById("bespoke-teleprompter");
+    var tpBox = tp && tp.parentElement;
+    if (tpBox && !document.getElementById("dl-pnl-banners-host")) {
+      var host = document.createElement("div");
+      host.id = "dl-pnl-banners-host";
+      host.style.marginTop = "4px";
+      tpBox.parentElement.insertBefore(host, tpBox.nextSibling);
+    }
+  }
+
+  function applyDreamlifeCoBranding(on) {
+    ensureHeaderAndBannerDom();
+    var tp = document.getElementById("bespoke-teleprompter");
+    if (tp && tp.parentElement) {
+      tp.parentElement.style.display = on ? "none" : "";
+    }
+
+    var welcomeEl = document.getElementById("client-welcome");
+    var topBarRow = welcomeEl ? welcomeEl.closest(".justify-between") : null;
+    var leftBrandCol = topBarRow ? topBarRow.firstElementChild : null;
+    if (leftBrandCol) {
+      if (!leftBrandCol.hasAttribute("data-orig-brand-col")) {
+        leftBrandCol.setAttribute("data-orig-brand-col", leftBrandCol.innerHTML);
+      }
+      if (on) {
+        leftBrandCol.innerHTML =
+          '<div id="dl-cobrand-lockup">' +
+            '<img id="npp-brand-logo" src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife Spain">' +
+            '<div style="display:inline-flex;align-items:center;gap:3.5px;line-height:1;padding-left:1px;">' +
+              '<span style="font-size:9px;font-weight:600;color:#5A658C;text-transform:lowercase;letter-spacing:0.02em;">by</span>' +
+              '<span style="font-size:9.5px;font-weight:800;color:#131E49;letter-spacing:0.16em;display:inline-flex;align-items:center;">F<svg width="9" height="9" viewBox="0 0 24 24" style="display:inline-block;margin:0 1px;"><circle cx="12" cy="12" r="9" fill="none" stroke="#131E49" stroke-width="2.7"/><circle cx="12" cy="12" r="3.5" fill="#D4AF37"/></svg>CUS</span>' +
+            '</div>' +
+          '</div>';
+      } else if (leftBrandCol.hasAttribute("data-orig-brand-col")) {
+        leftBrandCol.innerHTML = leftBrandCol.getAttribute("data-orig-brand-col");
+      }
+    }
+    dockExtraButtonsToRow2();
+  }
+
+  function getMissingBanners() {
+    var contracted = window.__dlAidState.contracted || [];
+    return (DL_CAT_EMBED.banners || []).filter(function(bn) {
+      var catSrvs = (DL_CAT_EMBED.services || []).filter(function(s) { return s.category === bn.category; });
+      return catSrvs.some(function(s) { return contracted.indexOf(s.id) === -1; });
+    });
+  }
+
+  window.renderDlPnlBanner = function() {
+    var host = document.getElementById("dl-pnl-banners-host");
+    if (!host || !document.body.classList.contains("theme-dreamlife")) return;
+    var bns = getMissingBanners();
+    if (!bns.length) bns = DL_CAT_EMBED.banners || [];
+    var idx = window.__dlAidState.bannerIdx % bns.length;
+    var bn = bns[idx];
+    var L = getUiLangDl();
+    var dots = bns.map(function(_, i) {
+      return '<span data-idx="' + i + '" onclick="event.stopPropagation();window.__setDlBnIdx(Number(this.dataset.idx))" style="width:' + (i === idx ? '14px' : '6px') + ';height:6px;border-radius:999px;background:' + (i === idx ? '#C1E871' : 'rgba(255,255,255,0.35)') + ';display:inline-block;transition:all 0.2s;cursor:pointer;"></span>';
+    }).join("");
+
+    host.innerHTML =
+      '<div class="dl-pnl-card" data-cat="' + bn.category + '" onclick="window.openDreamlifeAid(this.dataset.cat)">' +
+        '<div class="dl-pnl-left">' +
+          '<div style="display:flex;align-items:center;gap:6px;">' +
+            '<span style="background:rgba(193,232,113,0.18);color:#C1E871;border:1px solid rgba(193,232,113,0.5);font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:0.06em;">' + (bn.tag[L] || bn.tag.en) + '</span>' +
+          '</div>' +
+          '<div style="font-size:12.5px;font-weight:800;color:#FFFFFF;line-height:1.24;margin:5px 0 7px;">' + (bn.hook[L] || bn.hook.en) + '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span style="background:#C1E871;color:#131E49;font-size:10px;font-weight:800;padding:3.5px 10px;border-radius:999px;">' + (bn.cta[L] || bn.cta.en) + '</span>' +
+            '<div style="display:flex;gap:4px;align-items:center;">' + dots + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dl-pnl-right" id="dl-pnl-bg-img"></div>' +
+      '</div>';
+    var bgNode = document.getElementById("dl-pnl-bg-img");
+    if (bgNode) bgNode.style.backgroundImage = "url(" + bn.img + ")";
+  };
+
+  window.__setDlBnIdx = function(i) {
+    window.__dlAidState.bannerIdx = i;
+    window.renderDlPnlBanner();
+  };
+
+  setInterval(function() {
+    if (document.body.classList.contains("theme-dreamlife")) {
+      window.__dlAidState.bannerIdx = (window.__dlAidState.bannerIdx + 1) % 3;
+      window.renderDlPnlBanner();
+      dockExtraButtonsToRow2();
+    }
+  }, 7000);
+
+  window.openDreamlifeAid = function(catId) {
+    window.__dlAidState.activeCat = catId || "all";
+    var cBox = document.getElementById("dl-aid-confirm-box");
+    if (cBox) cBox.style.display = "none";
+    document.getElementById("dl-aid-drawer-backdrop").style.display = "flex";
+    window.renderDreamlifeAidModal();
+  };
+
+  window.closeDreamlifeAid = function() {
+    document.getElementById("dl-aid-drawer-backdrop").style.display = "none";
+  };
+
+  window.setDlAidCategory = function(catId) {
+    window.__dlAidState.activeCat = catId || "all";
+    window.renderDreamlifeAidModal();
+  };
+
+  window.toggleDlAidService = function(srvId) {
+    if ((window.__dlAidState.contracted || []).indexOf(srvId) !== -1) return;
+    if (window.__dlAidState.picked[srvId]) delete window.__dlAidState.picked[srvId];
+    else window.__dlAidState.picked[srvId] = true;
+    window.renderDreamlifeAidModal();
+  };
+
+  window.renderDreamlifeAidModal = function() {
+    var L = getUiLangDl();
+    var T = UI_TXT[L] || UI_TXT.en;
+    document.getElementById("dl-aid-sub").textContent = T.sub;
+    document.getElementById("dl-aid-note").placeholder = T.notePh;
+    var sBtn = document.getElementById("dl-aid-submit-btn");
+    if (sBtn && !sBtn.disabled) sBtn.textContent = T.send;
+
+    var catsEl = document.getElementById("dl-aid-cats");
+    catsEl.innerHTML = (DL_CAT_EMBED.categories || []).map(function(ct) {
+      var act = window.__dlAidState.activeCat === ct.id;
+      return '<button type="button" data-cat="' + ct.id + '" onclick="window.setDlAidCategory(this.dataset.cat)" style="padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid ' + (act ? '#131E49' : '#DCE3FF') + ';background:' + (act ? '#131E49' : '#EFF2FF') + ';color:' + (act ? '#C1E871' : '#131E49') + ';">' + (ct[L] || ct.en) + '</button>';
+    }).join("");
+
+    var contracted = window.__dlAidState.contracted || [];
+    var srvs = (DL_CAT_EMBED.services || []).filter(function(s) {
+      return window.__dlAidState.activeCat === "all" || s.category === window.__dlAidState.activeCat;
+    });
+    srvs.sort(function(a, b) {
+      var ca = contracted.indexOf(a.id) !== -1 ? 1 : 0;
+      var cb = contracted.indexOf(b.id) !== -1 ? 1 : 0;
+      if (ca !== cb) return ca - cb;
+      if (window.__dlAidState.stage === "pre_arrival" && a.pre_arrival_prio !== b.pre_arrival_prio) {
+        return a.pre_arrival_prio ? -1 : 1;
+      }
+      return 0;
+    });
+
+    var listEl = document.getElementById("dl-aid-list");
+    listEl.innerHTML = srvs.map(function(s) {
+      var isInc = contracted.indexOf(s.id) !== -1;
+      var isPick = Boolean(window.__dlAidState.picked[s.id]);
+      return '<div class="dl-srv-card ' + (isPick ? 'is-picked' : '') + ' ' + (isInc ? 'is-contracted' : '') + '" data-sid="' + s.id + '" onclick="window.toggleDlAidService(this.dataset.sid)" style="cursor:' + (isInc ? 'default' : 'pointer') + ';">' +
+        '<img src="' + s.img + '" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:#EFF2FF;flex-shrink:0;border:1px solid #DCE3FF;">' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="font-size:12.5px;font-weight:800;color:#131E49;line-height:1.22;">' + (s.title[L] || s.title.en) + '</div>' +
+          '<div style="font-size:10.5px;color:#4F5D87;margin-top:2px;line-height:1.3;">' + (s.desc[L] || s.desc.en) + '</div>' +
+          '<div style="font-size:13px;font-weight:800;color:#4B96F2;margin-top:4px;">' + s.price.toLocaleString("es-ES") + ' €</div>' +
+        '</div>' +
+        '<div>' +
+          (isInc
+            ? '<span style="font-size:10px;font-weight:800;color:#059669;background:#D1FAE5;padding:5px 9px;border-radius:999px;white-space:nowrap;">' + T.inc + '</span>'
+            : '<button type="button" style="padding:7px 11px;border-radius:999px;font-size:10.5px;font-weight:800;cursor:pointer;border:1.5px solid #131E49;background:' + (isPick ? '#131E49' : '#C1E871') + ';color:' + (isPick ? '#C1E871' : '#131E49') + ';white-space:nowrap;">' + (isPick ? T.added : T.add) + '</button>'
+          ) +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var pickedList = (DL_CAT_EMBED.services || []).filter(function(s) { return Boolean(window.__dlAidState.picked[s.id]); });
+    var sumEur = pickedList.reduce(function(acc, s) { return acc + Number(s.price || 0); }, 0);
+    document.getElementById("dl-aid-count-lbl").textContent = pickedList.length ? (pickedList.length + " " + T.selN) : T.sel0;
+    document.getElementById("dl-aid-total-lbl").textContent = sumEur.toLocaleString("es-ES") + " €";
+  };
+
+  window.submitDreamlifeAidOrder = async function() {
+    var L = getUiLangDl();
+    var T = UI_TXT[L] || UI_TXT.en;
+    var pickedList = (DL_CAT_EMBED.services || []).filter(function(s) { return Boolean(window.__dlAidState.picked[s.id]); });
+    if (!pickedList.length) return;
+    var sumEur = pickedList.reduce(function(acc, s) { return acc + Number(s.price || 0); }, 0);
+    var note = (document.getElementById("dl-aid-note").value || "").trim();
+    var ordCode = "DLAID-" + String(Math.floor(1000 + Math.random() * 9000));
+    var btn = document.getElementById("dl-aid-submit-btn");
+    btn.disabled = true;
+    btn.textContent = T.sending;
+
+    var up = new URLSearchParams(window.location.search);
+    var tok = up.get("x") || up.get("client") || window.__dlAidState.clientSlug || "";
+    var payload = {
+      _endpoint: "dlaid_order",
+      type: "dreamlife_aid",
+      order_code: ordCode,
+      token: tok,
+      client: window.__dlAidState.clientSlug || tok,
+      client_name: window.__dlAidState.clientName || (document.getElementById("client-welcome") || {}).textContent || "",
+      lang: L,
+      services: pickedList.map(function(s) { return { id: s.id, title: s.title[L] || s.title.en, price: s.price }; }),
+      total_eur: sumEur,
+      note: note
+    };
+
+    try {
+      var isLoc = (location.hostname === "localhost" || location.hostname === "127.0.0.1");
+      if (isLoc) {
+        await fetch("/api/pwa/concierge-lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      } else {
+        await fetch(GAS_DLAID_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      }
+    } catch (e) {}
+
+    btn.disabled = false;
+    btn.textContent = T.send;
+    window.__dlAidState.picked = {};
+    document.getElementById("dl-aid-note").value = "";
+    window.renderDreamlifeAidModal();
+
+    var cBox = document.getElementById("dl-aid-confirm-box");
+    cBox.innerHTML = '<div style="font-weight:800;margin-bottom:3px;">' + T.okTitle + '<span style="font-family:monospace;background:#065F46;color:#FFF;padding:1px 6px;border-radius:5px;">#' + ordCode + '</span></div><div>' + T.okSub + '</div>';
+    cBox.style.display = "block";
+
+    var ph = String(window.__dlAidState.whatsappPhone || "").replace(/[^0-9]/g, "");
+    if (ph.length >= 8) {
+      var lines = pickedList.map(function(s) { return "• " + (s.title[L] || s.title.en) + " (" + s.price + "€)"; }).join("\n");
+      var msg = "Hello Dreamlife Team! Ref #" + ordCode + " (" + (payload.client_name || "Client") + ")\nI would like to add:\n" + lines + "\nEstimated total: " + sumEur + "€" + (note ? ("\nNote: " + note) : "");
+      window.open("https://wa.me/" + ph + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+  };
+
+    var _baseSetTheme = window.setTheme;
+  window.setTheme = function(th) {
+    if (typeof _baseSetTheme === "function" && th !== "dreamlife") _baseSetTheme(th);
+    document.body.classList.remove("theme-dreamlife");
+    var btnDl = document.getElementById("btn-th-dreamlife");
+    if (th === "dreamlife") {
+      document.body.classList.remove("theme-aman", "theme-obsidian");
+      document.body.classList.add("theme-dreamlife");
+      ["editorial", "aman", "obsidian"].forEach(function(k) {
+        var b = document.getElementById("btn-th-" + k);
+        if (b) b.className = "px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 transition cursor-pointer";
+      });
+      if (btnDl) btnDl.className = "px-2.5 py-1 rounded-md bg-[#c1e871] text-black font-bold transition cursor-pointer shadow-md";
+      applyDreamlifeCoBranding(true);
+      window.renderDlPnlBanner();
+    } else {
+      if (btnDl) btnDl.className = "px-2.5 py-1 rounded-md bg-[#4b96f2]/80 hover:bg-[#4b96f2] text-white font-bold transition cursor-pointer";
+      applyDreamlifeCoBranding(false);
+    }
+  };
+
+  window.__activateDreamlifeFromData = function(d) {
+    if (!d || typeof d !== "object") return;
+    if (d.client) window.__dlAidState.clientSlug = String(d.client).toLowerCase();
+    if (d.client_name) window.__dlAidState.clientName = String(d.client_name);
+    if (d.lang) window.__dlAidState.lang = String(d.lang).toLowerCase();
+    if (d.dl_aid && typeof d.dl_aid === "object") {
+      if (d.dl_aid.stage) window.__dlAidState.stage = d.dl_aid.stage;
+      if (Array.isArray(d.dl_aid.contracted)) window.__dlAidState.contracted = d.dl_aid.contracted;
+      if (d.dl_aid.whatsapp_phone) window.__dlAidState.whatsappPhone = d.dl_aid.whatsapp_phone;
+    }
+    var prt = String(d.partner || "").toLowerCase();
+    if (!prt && KNOWN_DL_TOKENS.indexOf(window.__dlAidState.clientSlug) !== -1) prt = "dreamlife";
+    if (prt === "dreamlife") {
+      window.__dlAidState.partner = "dreamlife";
+      window.setTheme("dreamlife");
+    }
+  };
+
+  var _prevFetchDl = window.fetch;
+  window.fetch = function() {
+    return _prevFetchDl.apply(this, arguments).then(function(resp) {
+      if (resp && !resp.__dlWrapped) {
+        resp.__dlWrapped = true;
+        if (typeof resp.json === "function") {
+          var _oj = resp.json.bind(resp);
+          resp.json = function() {
+            return _oj().then(function(data) {
+              try { window.__activateDreamlifeFromData(data); } catch (e) {}
+              return data;
+            });
+          };
+        }
+        if (typeof resp.text === "function") {
+          var _ot = resp.text.bind(resp);
+          resp.text = function() {
+            return _ot().then(function(t) {
+              try { if (t && t.charAt(0) === "{") window.__activateDreamlifeFromData(JSON.parse(t)); } catch (e) {}
+              return t;
+            });
+          };
+        }
+      }
+      return resp;
+    });
+  };
+
+  function bootDlMode() {
+    var up = new URLSearchParams(window.location.search);
+    var qTok = (up.get("x") || up.get("client") || "").trim();
+    if (up.get("theme") === "dreamlife" || KNOWN_DL_TOKENS.indexOf(qTok) !== -1 || KNOWN_DL_TOKENS.indexOf(qTok.toLowerCase()) !== -1) {
+      window.setTheme("dreamlife");
+      setTimeout(dockExtraButtonsToRow2, 250);
+      setTimeout(dockExtraButtonsToRow2, 1000);
+    }
+  }
+  bootDlMode();
+  window.addEventListener("DOMContentLoaded", bootDlMode);
+})();
+</script>
+<!-- END_DREAMLIFE_AID_MODULE -->
 </body>
 </html>
