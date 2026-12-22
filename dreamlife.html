@@ -430,7 +430,7 @@
           '<div style="font-size:12px;font-weight:800;line-height:1.22;margin:4px 0 6px;">' + b.hook + '</div>' +
           '<div><span style="background:#C1E871;color:#131E49;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;">' + b.cta + '</span></div>' +
         '</div>' +
-        '<div class="ph-bn-r" style="background-image:url(\'' + b.img + '\');"></div>';
+        '<div class="ph-bn-r" id="sim-bn-bg"></div>'; var sbg = document.getElementById("sim-bn-bg"); if (sbg) sbg.style.backgroundImage = "url(" + b.img + ")";
     }
 
     function openSimAidFromBanner() {
@@ -459,7 +459,7 @@
       var sum = list.reduce(function(a, s) { return a + s.price; }, 0);
       root.innerHTML = SIM_SRVS.map(function(s) {
         var on = Boolean(simPicked[s.id]);
-        return '<div class="ph-srv-item ' + (on ? 'on' : '') + '" onclick="toggleSimSrv(\'' + s.id + '\')">' +
+        return '<div class="ph-srv-item ' + (on ? 'on' : '') + '" data-sid="' + s.id + '" onclick="toggleSimSrv(this.dataset.sid)">' +
           '<img src="' + s.img + '" style="width:36px;height:36px;border-radius:9px;object-fit:cover;">' +
           '<div style="flex:1;min-width:0;"><div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + s.title + '</div>' +
           '<div style="font-size:11px;font-weight:800;color:#4B96F2;">' + s.price + ' €</div></div>' +
@@ -540,24 +540,94 @@
         s1_kicker: "Founding Partner Proposal · Barcelona",
         s1_h1: "From housing tracker to automated cross-selling & new client engine for Dreamlife",
         s1_lead: "Validated alongside Yuliia during our Beta phase, our System triples housing management capacity and turns every expat's daily App into a smart storefront for the Dreamlife services they haven't purchased yet.",
+        k1: "Real Dreamlife files operated in Beta (Lisa & Maryia active today at €0 fee)",
+        k2: "Listings scanned & cleaned daily removing duplicates, rented flats & fake seasonals",
+        k3: "Estimated manual search hours saved per Personal Manager + 1-click white-label Exposé",
+        k4: "In-App cross-selling (Dreamlife AID) + qualified leads from our Telegram BCN ads",
         s2_kicker: "Live today on Lisa, Maryia & future clients",
         s2_h2: "«DREAMLIFE by FOCUS» Mode + Interactive Dreamlife AID",
+        s2_p: "Once a client buys a visa or housing package, they stop visiting dreamlifespain.com—but they open this App multiple times a day for weeks. We monetize that daily attention naturally:",
+        f1_b: "1. Smart gap filter from day 1 (even pre-arrival):",
+        f1_t: " When creating the profile, already-paid services are checked. The 3 top Banners only promote what the client still needs.",
+        f2_b: "2. Three PNL Banners with your official photos & direct jump:",
+        f2_t: " Concise hooks in the client's native language (EN / RU / ES) opening Dreamlife AID directly on that exact category.",
+        f3_b: "3. Live Euro calculator + pre-filled ticket to your WhatsApp:",
+        f3_t: " Clients bundle services, send the order to your official WhatsApp number and log reference #DLAID for transparent tracking.",
+        sim_try: "Try live on the phone:",
         s3_kicker: "Immediate Go-To-Market · Launching this week",
-        s3_h2: "Two-way revenue route: higher ticket per Dreamlife client + new expat leads from Telegram BCN",
+        s3_h2: "Two-way sales route: higher ticket on your clients + new clients from Telegram Barcelona",
+        s3_lead: "This week we launch paid acquisition across Barcelona's top expat Telegram channels. The alliance drives revenue in both directions:",
+        l1_t: "LANE 1 · Dreamlife's own clients ➔ Automated in-App cross-sell + Prime Purchase bridge",
+        l1_b: "FOCUS fee on AID: 10% starter (tiered up to 20%) · Prime Purchase: 10%–15% referral for Dreamlife",
+        l1_s1_t: "Pre-checked onboarding", l1_s1_d: "Yuliia activates the client (abroad or in BCN) marking services already contracted.",
+        l1_s2_t: "Daily organic exposure", l1_s2_d: "While reviewing flats daily, clients see 3 Dreamlife banners tailored to their pending needs.",
+        l1_s3_t: "1-click Dreamlife AID order", l1_s3_d: "They calculate their bundle (Tax, TIE, Insurance, Schools, Renewal) & send #DLAID to your WhatsApp.",
+        l1_s4_t: "100% billing + Purchase upside", l1_s4_d: "Dreamlife bills the client directly, plus earns 10%–15% referral if they buy a Prime home.",
+        l2_t: "LANE 2 · FOCUS paid campaigns on Telegram BCN (100% our ad spend) ➔ New clients for Dreamlife",
+        l2_b: "€0 ad cost for Dreamlife · FOCUS acquisition fee: 25% on closed relocation packages",
+        l2_s1_t: "FOCUS ad spend on Telegram", l2_s1_d: "We fund campaigns across EN / RU / UK expat communities offering our clean rental System.",
+        l2_s2_t: "Relocation need detected", l2_s2_d: "Solvent tenants enter looking for a flat while still needing Visas, NIE, Beckham Law or Schools.",
+        l2_s3_t: "Dreamlife as Official Partner", l2_s3_d: "Inside our direct App, Dreamlife Spain is featured as Official Immigration & Relocation Partner.",
+        l2_s4_t: "Zero-CAC new revenue", l2_s4_d: "You receive warm leads ready for €1,500–€7,000 packages, paying commission only upon closing.",
+        leg1_k: "Operational independence in rentals", leg1_h: "Pure B2B SaaS technology under your brand",
+        leg1_p: "In rental & relocation files, FOCUS acts strictly as B2B software and public-data provider («DREAMLIFE by FOCUS»). Dreamlife retains full ownership of client relationships, pricing and documentation.",
+        leg2_k: "Prime Real Estate Channel", leg2_h: "Prime Property Purchase with clean referral fee",
+        leg2_p: "When a Dreamlife client decides to buy property in Barcelona or the coast, our licensed real estate division handles the entire purchase mandate, registry checks and notary, paying Dreamlife 10%–15% of net fees.",
         s5_kicker: "Transparent Profit Simulator · Illustrative Scenario",
-        s5_h2: "Calculate Dreamlife's additional net monthly profit"
+        s5_h2: "Calculate how much extra net profit Dreamlife generates every month",
+        s5_lead: "Move the sliders to match your monthly volume. Lisa & Maryia remain €0 waived from Beta, and monthly commissions can be netted in a single statement.",
+        c_sl1: "Dreamlife housing search files / month",
+        c_sl2: "Extra services ordered via Dreamlife AID / month (avg ~€450)",
+        c_sl3: "New clients referred from Telegram BCN (avg ~€1,500 · 25% FOCUS)",
+        c_sl4: "Dreamlife clients buying Prime property / year (15% Dreamlife referral)",
+        r_top: "Estimated monthly net impact for Dreamlife Spain"
       },
       ru: {
         nav1: "Итоги Бета", nav2: "Dreamlife AID", nav3: "Двойная воронка", nav4: "Калькулятор прибыли",
         s1_kicker: "Предложение для Founding Partner · Барселона",
         s1_h1: "От подбора жилья к автоматическим допродажам и новым клиентам для Dreamlife",
-        s1_lead: "Проверенная вместе с Юлией в Бета-фазе система утраивает скорость работы с жильем и превращает ежедневное приложение клиента в витрину услуг Dreamlife, которые он еще не приобрел.",
-        s2_kicker: "Уже активно у Лизы, Марии и новых клиентов",
-        s2_h2: "Режим «DREAMLIFE by FOCUS» + кнопка Dreamlife AID",
+        s1_lead: "Проверенная вместе с Юлией в Бета-фазе система утраивает скорость работы с жильем и превращает ежедневное приложение клиента в умную витрину услуг Dreamlife, которые он еще не заказал.",
+        k1: "Реальных кейсов Dreamlife в Бета-фазе (Лиза и Мария сейчас активны за 0 €)",
+        k2: "Объявлений очищается ежедневно от дублей, сданных квартир и скрытой краткосрочки",
+        k3: "Экономии ручного поиска в неделю на менеджера + Exposé в 1 клик",
+        k4: "Авто-допродажи в приложении (Dreamlife AID) + поток клиентов из Telegram Барселоны",
+        s2_kicker: "Уже активно у Лизы, Марии и будущих клиентов",
+        s2_h2: "Режим «DREAMLIFE by FOCUS» + интерактивный каталог Dreamlife AID",
+        s2_p: "После оплаты визы или подбора жилья клиент перестает заходить на сайт, но открывает это приложение каждый день неделями. Мы монетизируем это внимание:",
+        f1_b: "1. Умный фильтр с момента создания анкеты (даже до приезда в Испанию):",
+        f1_t: " Уже оплаченные услуги отмечаются галочками. 3 верхних баннера показывают только то, что клиенту еще предстоит решить.",
+        f2_b: "2. Три баннера с фото с вашего сайта и прямым переходом:",
+        f2_t: " Короткие триггеры на родном языке клиента (RU / EN / ES) открывают Dreamlife AID сразу на нужной категории.",
+        f3_b: "3. Авто-расчет суммы в евро + готовая заявка в ваш WhatsApp:",
+        f3_t: " Клиент выбирает услуги, отправляет предзаполненный заказ в WhatsApp Dreamlife, а код #DLAID фиксируется в системе.",
+        sim_try: "Попробуйте на экране телефона:",
         s3_kicker: "Запуск на этой неделе · Двусторонний поток",
         s3_h2: "Двусторонний маршрут продаж: рост чека ваших клиентов + новые лиды из Telegram Барселоны",
-        s5_kicker: "Прозрачный симулятор экономики",
-        s5_h2: "Рассчитайте чистую дополнительную прибыль Dreamlife в месяц"
+        s3_lead: "На этой неделе мы запускаем платную рекламу в крупнейших экспат-каналах Telegram Барселоны. Партнерство работает в обе стороны:",
+        l1_t: "ПОТОК 1 · Клиенты Dreamlife ➔ Допродажи в приложении + Переход в покупку недвижимости Prime",
+        l1_b: "Комиссия FOCUS в AID: 10% старт (шкала до 20%) · Покупка Prime: 10%–15% бонус для Dreamlife",
+        l1_s1_t: "Анкета с отмеченным пакетом", l1_s1_d: "Юлия активирует клиента (за рубежом или в Барселоне), отмечая уже купленные услуги.",
+        l1_s2_t: "Ежедневный нативный показ", l1_s2_d: "Просматривая квартиры каждый день, клиент видит 3 баннера Dreamlife по актуальным задачам.",
+        l1_s3_t: "Заказ через Dreamlife AID", l1_s3_d: "Считает сумму (Налоги, TIE, Страховка, Школы, Продление ВНЖ) и шлет #DLAID в ваш WhatsApp.",
+        l1_s4_t: "Оплата в Dreamlife + Покупка", l1_s4_d: "Dreamlife получает 100% оплаты от клиента + 10%–15% комиссии при покупке им жилья Prime.",
+        l2_t: "ПОТОК 2 · Реклама FOCUS в Telegram Барселоны (100% наш бюджет) ➔ Новые клиенты для Dreamlife",
+        l2_b: "0 € затрат на рекламу для Dreamlife · Комиссия FOCUS за привлечение: 25% с закрытой сделки",
+        l2_s1_t: "Маркетинг FOCUS в Telegram", l2_s1_d: "Мы инвестируем свой бюджет в RU / EN / UK каналы экспатов, привлекая арендаторов в приложение.",
+        l2_s2_t: "Запрос на ВНЖ и релокацию", l2_s2_d: "Заходят платежеспособные клиенты в поиске квартиры, которым нужны виза, NIE, налоги или школа.",
+        l2_s3_t: "Dreamlife — Официальный Партнер", l2_s3_d: "В нашем прямом приложении Dreamlife Spain представлена как официальный партнер по релокации.",
+        l2_s4_t: "Новые клиенты без риска", l2_s4_d: "Вы получаете готового лида на пакеты 1.500 €–7.000 € с оплатой комиссии только по факту выручки.",
+        leg1_k: "Операционная независимость в аренде", leg1_h: "Чистая B2B SaaS-технология под вашим брендом",
+        leg1_p: "В аренде и релокации FOCUS выступает исключительно поставщиком ПО и анализа открытых данных («DREAMLIFE by FOCUS»). Dreamlife полностью контролирует работу со своим клиентом и документами.",
+        leg2_k: "Покупка недвижимости Prime", leg2_h: "Сделки покупки с чистой партнерской выплатой",
+        leg2_p: "Когда клиент Dreamlife решает купить недвижимость в Барселоне или на побережье, наше лицензированное подразделение берет на себя сделку под ключ и выплачивает Dreamlife 10%–15% от чистой комиссии.",
+        s5_kicker: "Прозрачный финансовый симулятор · Ориентировочный расчет",
+        s5_h2: "Рассчитайте чистую дополнительную прибыль Dreamlife каждый месяц",
+        s5_lead: "Двигайте ползунки под ваш объем. Лиза и Мария остаются за 0 € по итогам Бета-фазы, а взаиморасчеты можно сводить единым нетто-платежом раз в месяц.",
+        c_sl1: "Активных поисков жилья Dreamlife / мес.",
+        c_sl2: "Доп. заказов через Dreamlife AID / мес. (средний чек ~450 €)",
+        c_sl3: "Новых клиентов из Telegram Барселоны (средний чек ~1.500 € · 25% FOCUS)",
+        c_sl4: "Сделок покупки недвижимости Prime клиентами Dreamlife / год (15% бонус)",
+        r_top: "Оценочный ежемесячный чистый плюс для Dreamlife Spain"
       }
     };
     var ORIG_ES = {};

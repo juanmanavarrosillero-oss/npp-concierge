@@ -483,8 +483,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(75, 150, 242, 0.2);
-    position: relative;
-    overflow: hidden;
     white-space: nowrap;
     transition: transform 0.15s ease;
   }
@@ -492,7 +490,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
   body.theme-dreamlife #dl-aid-top-btn { display: inline-flex; }
   #dl-pnl-banners-host { display: none; }
   body.theme-dreamlife #dl-pnl-banners-host { display: block; }
-  /* En Modo Dreamlife ocultamos el teleprompter antiguo para que luzcan limpios los 3 Banners PNL */
   body.theme-dreamlife #bespoke-teleprompter { display: none; }
   .dl-pnl-card {
     position: relative;
@@ -607,7 +604,7 @@ body.master-mode #lab-toolbar { display: flex !important; }
 
 <script>
 (function() {
-  var DL_CAT_EMBED = {"whatsapp_phone": "", "brand_mode": "DREAMLIFE by FOCUS", "default_new_client": {"stage": "pre_arrival", "contracted": ["visa_initial", "housing_search"]}, "base_ flags": [{"id": "visa_initial", "es": "🛂 Visado / Residencia Inicial", "en": "🛂 Initial Visa / Residency", "ru": "🛂 Базовая виза / ВНЖ"}, {"id": "housing_search", "es": "🏠 Búsqueda Vivienda Dreamlife", "en": "🏠 Dreamlife Housing Search", "ru": "🏠 Подбор жилья Dreamlife"}], "banners": [{"id": "bn_tax", "category": "cat_tax", "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "tag": {"es": "FISCALIDAD & BANCA EXPAT", "en": "EXPAT TAX & BANKING", "ru": "НАЛОГИ И БАНК В ИСПАНИИ"}, "hook": {"es": "Protege tus ingresos antes del día 183.", "en": "Protect your global income before day 183.", "ru": "Защитите доход и налоги до 183-го дня."}, "cta": {"es": "Planificar ➔", "en": "Plan now ➔", "ru": "Открыть ➔"}}, {"id": "bn_legal", "category": "cat_legal", "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "tag": {"es": "ATERRIZAJE SIN COLAS", "en": "FAST-TRACK LANDING", "ru": "ДОКУМЕНТЫ БЕЗ ОЧЕРЕДЕЙ"}, "hook": {"es": "TIE, padrón y seguro médico listos a tiempo.", "en": "Your TIE, Padrón & health insurance—zero queues.", "ru": "Карта TIE, прописка и страховка без ожидания."}, "cta": {"es": "Activar ➔", "en": "Fast-Track ➔", "ru": "Выбрать ➔"}}, {"id": "bn_family", "category": "cat_family", "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "tag": {"es": "CONTINUIDAD & FAMILIA", "en": "RENEWAL & DREAMFAMILY", "ru": "ПРОДЛЕНИЕ ВНЖ И СЕМЬЯ"}, "hook": {"es": "Asegura renovación, colegios o carnet hoy.", "en": "Secure visa renewal, schools or license early.", "ru": "Продление ВНЖ, школы и обмен прав вовремя."}, "cta": {"es": "Ver opciones ➔", "en": "See options ➔", "ru": "Подробнее ➔"}}], "categories": [{"id": "all", "es": "Todos", "en": "All Services", "ru": "Все услуги"}, {"id": "cat_tax", "es": "📊 Fiscal & Banca", "en": "📊 Tax & Bank", "ru": "📊 Налоги и Банк"}, {"id": "cat_legal", "es": "🪪 TIE, NIE & Salud", "en": "🪪 TIE, NIE & Health", "ru": "🪪 TIE, NIE и Мед."}, {"id": "cat_family", "es": "👨‍👩‍👧 Familia & Renovación", "en": "👨‍👩‍👧 Family & Renewal", "ru": "👨‍👩‍👧 Семья и ВНЖ"}], "services": [{"id": "consult_1on1", "category": "cat_legal", "price": 150, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6362-6136-4334-b339-343230653664/3d-casual-life-thoug.png", "title": {"es": "Consultoría Legal / Migratoria 1-a-1", "en": "1-on-1 Legal & Relocation Consultation", "ru": "Персональная консультация юриста 1-на-1"}, "desc": {"es": "Sesión privada con hoja de ruta personalizada.", "en": "Private strategy session & custom roadmap.", "ru": "Личный разбор кейса и пошаговый план."}}, {"id": "tax_beckham", "category": "cat_tax", "price": 250, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Planificación Fiscal Expat & Ley Beckham", "en": "Expat Tax Structuring & Beckham Law", "ru": "Налоговое планирование и Закон Бекхэма"}, "desc": {"es": "Optimización de residencia fiscal y tratados.", "en": "Tax residency optimization before 183 days.", "ru": "Оптимизация налогов резидента до 183 дней."}}, {"id": "bank_insurance", "category": "cat_tax", "price": 290, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Cuenta Bancaria + Seguro Médico sin copago", "en": "Spanish Bank Account + No-Copay Insurance", "ru": "Счет в банке Испании + Медстраховка без доплат"}, "desc": {"es": "Apertura asistida y póliza válida para extranjería.", "en": "Assisted IBAN setup & visa-compliant health cover.", "ru": "Открытие IBAN и полис для резиденции и аренды."}}, {"id": "autonomo_setup", "category": "cat_tax", "price": 390, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Alta Autónomo Internacional & Seg. Social", "en": "International Freelancer (Autónomo) Setup", "ru": "Регистрация Autónomo и соцстрахования"}, "desc": {"es": "Registro completo en Hacienda, RETA y certificado.", "en": "Full tax agency, social security & digital cert.", "ru": "Налоговая, соцстрах и цифровой сертификат."}}, {"id": "nie_padron", "category": "cat_legal", "price": 190, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "title": {"es": "Asignación NIE / Empadronamiento Express", "en": "Express NIE & City Hall Empadronamiento", "ru": "Получение NIE и прописка (Empadronamiento)"}, "desc": {"es": "Citas prioritarias y acompañamiento documental.", "en": "Priority appointment booking & document prep.", "ru": "Приоритетная запись и подготовка пакета бумаг."}}, {"id": "tie_fingerprints", "category": "cat_legal", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild3738-3865-4239-a231-636563316133/Cover_Housing_in_Spa.jpg", "title": {"es": "Tarjeta Física TIE & Toma de Huellas", "en": "Physical TIE Card & Police Fingerprints", "ru": "Оформление карты TIE и сдача отпечатков"}, "desc": {"es": "Cita en comisaría, tasas 790 y expediente completo.", "en": "Police station slot, fee forms & full dossier.", "ru": "Запись в полицию, пошлины и сопровождение."}}, {"id": "driving_exchange", "category": "cat_family", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "title": {"es": "Canje / Homologación Carnet de Conducir", "en": "Driver's License Exchange (DGT Spain)", "ru": "Обмен водительского удостоверения в DGT"}, "desc": {"es": "Gestión integral ante DGT y psicotécnico.", "en": "End-to-end DGT exchange & medical check booking.", "ru": "Полное сопровождение обмена прав в Испании."}}, {"id": "dreamfamily_school", "category": "cat_family", "price": 950, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png", "title": {"es": "DreamFamily · Colegios & Guarderías BCN", "en": "DreamFamily · International Schools Search", "ru": "DreamFamily · Подбор школы или детского сада"}, "desc": {"es": "Selección, entrevistas y matrícula en Barcelona.", "en": "Shortlist, tours & enrollment in top BCN schools.", "ru": "Отбор частных/международных школ и зачисление."}}, {"id": "visa_renewal", "category": "cat_family", "price": 1200, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Renovación o Modificación de Residencia", "en": "Residence Permit Renewal / Visa Upgrade", "ru": "Продление или модификация ВНЖ Испании"}, "desc": {"es": "Preparación jurídica y presentación telemática.", "en": "Full legal review & fast electronic filing.", "ru": "Юридическая проверка и электронная подача."}}]};
+  var DL_CAT_EMBED = {"whatsapp_phone": "", "brand_mode": "DREAMLIFE by FOCUS", "default_new_client": {"stage": "pre_arrival", "contracted": ["visa_initial", "housing_search"]}, "banners": [{"id": "bn_tax", "category": "cat_tax", "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "tag": {"es": "FISCALIDAD & BANCA EXPAT", "en": "EXPAT TAX & BANKING", "ru": "НАЛОГИ И БАНК В ИСПАНИИ"}, "hook": {"es": "Protege tus ingresos antes del día 183.", "en": "Protect your global income before day 183.", "ru": "Защитите доход и налоги до 183-го дня."}, "cta": {"es": "Planificar ➔", "en": "Plan now ➔", "ru": "Открыть ➔"}}, {"id": "bn_legal", "category": "cat_legal", "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "tag": {"es": "ATERRIZAJE SIN COLAS", "en": "FAST-TRACK LANDING", "ru": "ДОКУМЕНТЫ БЕЗ ОЧЕРЕДЕЙ"}, "hook": {"es": "TIE, padrón y seguro médico listos a tiempo.", "en": "Your TIE, Padrón & health insurance—zero queues.", "ru": "Карта TIE, прописка и страховка без ожидания."}, "cta": {"es": "Activar ➔", "en": "Fast-Track ➔", "ru": "Выбрать ➔"}}, {"id": "bn_family", "category": "cat_family", "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "tag": {"es": "CONTINUIDAD & FAMILIA", "en": "RENEWAL & DREAMFAMILY", "ru": "ПРОДЛЕНИЕ ВНЖ И СЕМЬЯ"}, "hook": {"es": "Asegura renovación, colegios o carnet hoy.", "en": "Secure visa renewal, schools or license early.", "ru": "Продление ВНЖ, школы и обмен прав вовремя."}, "cta": {"es": "Ver opciones ➔", "en": "See options ➔", "ru": "Подробнее ➔"}}], "categories": [{"id": "all", "es": "Todos", "en": "All Services", "ru": "Все услуги"}, {"id": "cat_tax", "es": "📊 Fiscal & Banca", "en": "📊 Tax & Bank", "ru": "📊 Налоги и Банк"}, {"id": "cat_legal", "es": "🪪 TIE, NIE & Salud", "en": "🪪 TIE, NIE & Health", "ru": "🪪 TIE, NIE и Мед."}, {"id": "cat_family", "es": "👨‍👩‍👧 Familia & Renovación", "en": "👨‍👩‍👧 Family & Renewal", "ru": "👨‍👩‍👧 Семья и ВНЖ"}], "services": [{"id": "consult_1on1", "category": "cat_legal", "price": 150, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6362-6136-4334-b339-343230653664/3d-casual-life-thoug.png", "title": {"es": "Consultoría Legal / Migratoria 1-a-1", "en": "1-on-1 Legal & Relocation Consultation", "ru": "Персональная консультация юриста 1-на-1"}, "desc": {"es": "Sesión privada con hoja de ruta personalizada.", "en": "Private strategy session & custom roadmap.", "ru": "Личный разбор кейса и пошаговый план."}}, {"id": "tax_beckham", "category": "cat_tax", "price": 250, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Planificación Fiscal Expat & Ley Beckham", "en": "Expat Tax Structuring & Beckham Law", "ru": "Налоговое планирование и Закон Бекхэма"}, "desc": {"es": "Optimización de residencia fiscal y tratados.", "en": "Tax residency optimization before 183 days.", "ru": "Оптимизация налогов резидента до 183 дней."}}, {"id": "bank_insurance", "category": "cat_tax", "price": 290, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Cuenta Bancaria + Seguro Médico sin copago", "en": "Spanish Bank Account + No-Copay Insurance", "ru": "Счет в банке Испании + Медстраховка без доплат"}, "desc": {"es": "Apertura asistida y póliza válida para extranjería.", "en": "Assisted IBAN setup & visa-compliant health cover.", "ru": "Открытие IBAN и полис для резиденции и аренды."}}, {"id": "autonomo_setup", "category": "cat_tax", "price": 390, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png", "title": {"es": "Alta Autónomo Internacional & Seg. Social", "en": "International Freelancer (Autónomo) Setup", "ru": "Регистрация Autónomo и соцстрахования"}, "desc": {"es": "Registro completo en Hacienda, RETA y certificado.", "en": "Full tax agency, social security & digital cert.", "ru": "Налоговая, соцстрах и цифровой сертификат."}}, {"id": "nie_padron", "category": "cat_legal", "price": 190, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", "title": {"es": "Asignación NIE / Empadronamiento Express", "en": "Express NIE & City Hall Empadronamiento", "ru": "Получение NIE и прописка (Empadronamiento)"}, "desc": {"es": "Citas prioritarias y acompañamiento documental.", "en": "Priority appointment booking & document prep.", "ru": "Приоритетная запись и подготовка пакета бумаг."}}, {"id": "tie_fingerprints", "category": "cat_legal", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild3738-3865-4239-a231-636563316133/Cover_Housing_in_Spa.jpg", "title": {"es": "Tarjeta Física TIE & Toma de Huellas", "en": "Physical TIE Card & Police Fingerprints", "ru": "Оформление карты TIE и сдача отпечатков"}, "desc": {"es": "Cita en comisaría, tasas 790 y expediente completo.", "en": "Police station slot, fee forms & full dossier.", "ru": "Запись в полицию, пошлины и сопровождение."}}, {"id": "driving_exchange", "category": "cat_family", "price": 350, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", "title": {"es": "Canje / Homologación Carnet de Conducir", "en": "Driver's License Exchange (DGT Spain)", "ru": "Обмен водительского удостоверения в DGT"}, "desc": {"es": "Gestión integral ante DGT y psicotécnico.", "en": "End-to-end DGT exchange & medical check booking.", "ru": "Полное сопровождение обмена прав в Испании."}}, {"id": "dreamfamily_school", "category": "cat_family", "price": 950, "pre_arrival_prio": true, "img": "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png", "title": {"es": "DreamFamily · Colegios & Guarderías BCN", "en": "DreamFamily · International Schools Search", "ru": "DreamFamily · Подбор школы или детского сада"}, "desc": {"es": "Selección, entrevistas y matrícula en Barcelona.", "en": "Shortlist, tours & enrollment in top BCN schools.", "ru": "Отбор частных/международных школ и зачисление."}}, {"id": "visa_renewal", "category": "cat_family", "price": 1200, "pre_arrival_prio": false, "img": "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", "title": {"es": "Renovación o Modificación de Residencia", "en": "Residence Permit Renewal / Visa Upgrade", "ru": "Продление или модификация ВНЖ Испании"}, "desc": {"es": "Preparación jurídica y presentación telemática.", "en": "Full legal review & fast electronic filing.", "ru": "Юридическая проверка и электронная подача."}}], "base_flags": [{"id": "visa_initial", "es": "🛂 Visado / Residencia Inicial", "en": "🛂 Initial Visa / Residency", "ru": "🛂 Базовая виза / ВНЖ"}, {"id": "housing_search", "es": "🏠 Búsqueda Vivienda Dreamlife", "en": "🏠 Dreamlife Housing Search", "ru": "🏠 Подбор жилья Dreamlife"}]};
   var GAS_DLAID_URL = "https://script.google.com/macros/s/AKfycbx_X5ZgrwKz0FWi7KlS2_4g9ksQS-OaM7ACqovKGN7___rnJwT1CcHSesxSPhSf2WBQ/exec";
   var KNOWN_DL_TOKENS = ["t_0kBIKmo8t8DHYhCiE70BtL8IK0Ttsbnfuv-BdKR4Hc", "t_XdemM3CJrceHpyY6GSI-MqhESySTC8G91b0N0hsV-4", "lisa", "maryia_hrytskevich", "alla", "alla_2", "olga", "vladimir", "dmitry_valeria"];
 
@@ -664,7 +661,8 @@ body.master-mode #lab-toolbar { display: flex !important; }
   function ensureHeaderAndBannerDom() {
     var welcomeEl = document.getElementById("client-welcome");
     if (welcomeEl && !document.getElementById("dl-aid-top-btn")) {
-      var rightRow = welcomeEl.closest(".flex.items-center.gap-1\\.5");
+      var profTrigger = welcomeEl.closest("[onclick]") || (welcomeEl.parentElement && welcomeEl.parentElement.parentElement);
+      var rightRow = profTrigger && profTrigger.parentElement;
       if (rightRow) {
         var btn = document.createElement("button");
         btn.id = "dl-aid-top-btn";
@@ -693,7 +691,7 @@ body.master-mode #lab-toolbar { display: flex !important; }
     }
     var logoImg = document.getElementById("npp-brand-logo");
     if (!logoImg) return;
-    var brandRow = logoImg.parentElement && logoImg.parentElement.parentElement;
+    var brandRow = logoImg.closest(".shrink-0") || (logoImg.parentElement && logoImg.parentElement.parentElement);
     if (!brandRow) return;
     if (!brandRow.getAttribute("data-orig-html")) {
       brandRow.setAttribute("data-orig-html", brandRow.innerHTML);
@@ -732,11 +730,11 @@ body.master-mode #lab-toolbar { display: flex !important; }
     var bn = bns[idx];
     var L = getUiLangDl();
     var dots = bns.map(function(_, i) {
-      return '<span onclick="event.stopPropagation();window.__setDlBnIdx(' + i + ')" style="width:' + (i === idx ? '14px' : '6px') + ';height:6px;border-radius:999px;background:' + (i === idx ? '#C1E871' : 'rgba(255,255,255,0.35)') + ';display:inline-block;transition:all 0.2s;cursor:pointer;"></span>';
+      return '<span data-idx="' + i + '" onclick="event.stopPropagation();window.__setDlBnIdx(Number(this.dataset.idx))" style="width:' + (i === idx ? '14px' : '6px') + ';height:6px;border-radius:999px;background:' + (i === idx ? '#C1E871' : 'rgba(255,255,255,0.35)') + ';display:inline-block;transition:all 0.2s;cursor:pointer;"></span>';
     }).join("");
 
     host.innerHTML =
-      '<div class="dl-pnl-card" onclick="window.openDreamlifeAid('' + bn.category + '')">' +
+      '<div class="dl-pnl-card" data-cat="' + bn.category + '" onclick="window.openDreamlifeAid(this.dataset.cat)">' +
         '<div class="dl-pnl-left">' +
           '<div style="display:flex;align-items:center;gap:6px;">' +
             '<span style="background:rgba(193,232,113,0.18);color:#C1E871;border:1px solid rgba(193,232,113,0.5);font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:0.06em;">' + (bn.tag[L] || bn.tag.en) + '</span>' +
@@ -747,8 +745,10 @@ body.master-mode #lab-toolbar { display: flex !important; }
             '<div style="display:flex;gap:4px;align-items:center;">' + dots + '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="dl-pnl-right" style="background-image:url('' + bn.img + '');"></div>' +
+        '<div class="dl-pnl-right" id="dl-pnl-bg-img"></div>' +
       '</div>';
+    var bgNode = document.getElementById("dl-pnl-bg-img");
+    if (bgNode) bgNode.style.backgroundImage = "url(" + bn.img + ")";
   };
 
   window.__setDlBnIdx = function(i) {
@@ -775,6 +775,11 @@ body.master-mode #lab-toolbar { display: flex !important; }
     document.getElementById("dl-aid-drawer-backdrop").style.display = "none";
   };
 
+  window.setDlAidCategory = function(catId) {
+    window.__dlAidState.activeCat = catId || "all";
+    window.renderDreamlifeAidModal();
+  };
+
   window.toggleDlAidService = function(srvId) {
     if ((window.__dlAidState.contracted || []).indexOf(srvId) !== -1) return;
     if (window.__dlAidState.picked[srvId]) delete window.__dlAidState.picked[srvId];
@@ -793,7 +798,7 @@ body.master-mode #lab-toolbar { display: flex !important; }
     var catsEl = document.getElementById("dl-aid-cats");
     catsEl.innerHTML = (DL_CAT_EMBED.categories || []).map(function(ct) {
       var act = window.__dlAidState.activeCat === ct.id;
-      return '<button type="button" onclick="window.__dlAidState.activeCat='' + ct.id + '';window.renderDreamlifeAidModal()" style="padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid ' + (act ? '#131E49' : '#DCE3FF') + ';background:' + (act ? '#131E49' : '#EFF2FF') + ';color:' + (act ? '#C1E871' : '#131E49') + ';">' + (ct[L] || ct.en) + '</button>';
+      return '<button type="button" data-cat="' + ct.id + '" onclick="window.setDlAidCategory(this.dataset.cat)" style="padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid ' + (act ? '#131E49' : '#DCE3FF') + ';background:' + (act ? '#131E49' : '#EFF2FF') + ';color:' + (act ? '#C1E871' : '#131E49') + ';">' + (ct[L] || ct.en) + '</button>';
     }).join("");
 
     var contracted = window.__dlAidState.contracted || [];
@@ -814,7 +819,7 @@ body.master-mode #lab-toolbar { display: flex !important; }
     listEl.innerHTML = srvs.map(function(s) {
       var isInc = contracted.indexOf(s.id) !== -1;
       var isPick = Boolean(window.__dlAidState.picked[s.id]);
-      return '<div class="dl-srv-card ' + (isPick ? 'is-picked' : '') + ' ' + (isInc ? 'is-contracted' : '') + '" onclick="window.toggleDlAidService('' + s.id + '')" style="cursor:' + (isInc ? 'default' : 'pointer') + ';">' +
+      return '<div class="dl-srv-card ' + (isPick ? 'is-picked' : '') + ' ' + (isInc ? 'is-contracted' : '') + '" data-sid="' + s.id + '" onclick="window.toggleDlAidService(this.dataset.sid)" style="cursor:' + (isInc ? 'default' : 'pointer') + ';">' +
         '<img src="' + s.img + '" alt="" style="width:52px;height:52px;border-radius:12px;object-fit:cover;background:#EFF2FF;flex-shrink:0;border:1px solid #DCE3FF;">' +
         '<div style="flex:1;min-width:0;">' +
           '<div style="font-size:12.5px;font-weight:800;color:#131E49;line-height:1.22;">' + (s.title[L] || s.title.en) + '</div>' +
@@ -879,7 +884,7 @@ body.master-mode #lab-toolbar { display: flex !important; }
     window.renderDreamlifeAidModal();
 
     var cBox = document.getElementById("dl-aid-confirm-box");
-    cBox.innerHTML = "<div style='font-weight:800;margin-bottom:3px;'>" + T.okTitle + "<span style='font-family:monospace;background:#065F46;color:#FFF;padding:1px 6px;border-radius:5px;'>#" + ordCode + "</span></div><div>" + T.okSub + "</div>";
+    cBox.innerHTML = '<div style="font-weight:800;margin-bottom:3px;">' + T.okTitle + '<span style="font-family:monospace;background:#065F46;color:#FFF;padding:1px 6px;border-radius:5px;">#' + ordCode + '</span></div><div>' + T.okSub + '</div>';
     cBox.style.display = "block";
 
     var ph = String(window.__dlAidState.whatsappPhone || "").replace(/[^0-9]/g, "");
@@ -912,7 +917,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
     }
   };
 
-  // Interceptar respuestas JSON de fetch sin consumir el stream (válido en localhost y en GitHub Pages / GAS)
   var _prevFetchDl = window.fetch;
   window.fetch = function() {
     return _prevFetchDl.apply(this, arguments).then(function(resp) {
@@ -930,7 +934,6 @@ body.master-mode #lab-toolbar { display: flex !important; }
     });
   };
 
-  // También enganchar cambio manual de tema en lab-toolbar
   var _prevSetTh = window.setTheme;
   window.setTheme = function(th) {
     if (typeof _prevSetTh === "function") _prevSetTh(th);
