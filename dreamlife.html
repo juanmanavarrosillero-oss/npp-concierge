@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alianza estratégica · DREAMLIFE by FOCUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dl-navy: #131E49;
+      --dl-blue: #4B96F2;
+      --dl-bg: #EFF2FF;
+      --dl-lime: #C1E871;
+      --fc-gold: #C5A059;
+      --ink-muted: #536087;
+      --card-border: #DCE3FF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF2FF 40%, #E8EEFF 100%);
+      color: var(--dl-navy);
+      line-height: 1.55;
+      padding-bottom: 70px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 13px 24px;
+    }
+    .topbar-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .cobrand { display: flex; align-items: center; gap: 13px; }
+    .cobrand img { height: 28px; width: auto; }
+    .cobrand-div { width: 1.5px; height: 22px; background: #CBD5E1; }
+    .focus-mark { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 13.5px; letter-spacing: 0.16em; color: var(--dl-navy); }
+    .focus-by { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-muted); text-transform: lowercase; }
+    .nav-links { display: flex; gap: 16px; font-size: 12px; font-weight: 700; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--dl-blue); }
+    .lang-switch { display: inline-flex; background: var(--dl-bg); padding: 3px; border-radius: 999px; border: 1px solid var(--card-border); gap: 3px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800; color: var(--ink-muted); cursor: pointer; }
+    .lang-btn.active { background: var(--dl-navy); color: var(--dl-lime); }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
+    .sec { margin-top: 44px; }
+    .kicker { display: inline-block; background: #E2ECFF; color: var(--dl-blue); font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: clamp(26px, 3.6vw, 42px); font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; margin-bottom: 14px; }
+    h2 { font-size: clamp(21px, 2.5vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 10px; }
+    .lead { font-size: 15px; color: var(--ink-muted); max-width: 780px; font-weight: 500; }
+
+    .bento-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 14px 34px -12px rgba(75, 150, 242, 0.16);
+    }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+    @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+    .kpi-box { background: #FFFFFF; border: 1px solid var(--card-border); border-radius: 20px; padding: 18px 20px; box-shadow: 0 10px 24px -12px rgba(19,30,73,0.12); }
+    .kpi-num { font-size: 27px; font-weight: 800; color: var(--dl-navy); line-height: 1.1; }
+    .kpi-num span { color: var(--dl-blue); }
+    .kpi-lbl { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; margin-top: 5px; }
+
+    /* SIMULADOR MÓVIL EN VIVO */
+    .demo-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: center; margin-top: 20px; }
+    @media (max-width: 940px) { .demo-grid { grid-template-columns: 1fr; } }
+    .phone-frame {
+      max-width: 390px; margin: 0 auto; width: 100%;
+      background: var(--dl-bg);
+      border-radius: 38px;
+      border: 9px solid var(--dl-navy);
+      box-shadow: 0 26px 60px rgba(19, 30, 73, 0.25), 0 0 0 2px var(--dl-blue);
+      overflow: hidden;
+    }
+    .ph-top { background: #FFFFFF; padding: 12px 14px; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+    .ph-aid-btn { background: var(--dl-lime); color: var(--dl-navy); border: 1.5px solid var(--dl-navy); border-radius: 999px; padding: 5px 11px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+    .ph-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .ph-banner {
+      position: relative; border-radius: 15px; overflow: hidden; background: var(--dl-navy); color: #FFF;
+      min-height: 92px; cursor: pointer; border: 1.5px solid var(--dl-blue); display: flex;
+    }
+    .ph-bn-l { width: 64%; padding: 10px 12px; z-index: 2; background: linear-gradient(90deg, #131E49 0%, #131E49 76%, transparent 100%); display: flex; flex-direction: column; justify-content: space-between; }
+    .ph-bn-r { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; background-size: cover; background-position: center; }
+    .ph-srv-item { background: #FFF; border: 1.5px solid var(--card-border); border-radius: 13px; padding: 9px 10px; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: 0.15s; }
+    .ph-srv-item.on { border-color: var(--dl-blue); background: #F4FCE3; }
+
+    /* GRÁFICO RUTA BIDIRECCIONAL */
+    .route-lane {
+      background: #FFFFFF; border: 1.5px solid var(--card-border); border-radius: 22px; padding: 22px; margin-top: 16px;
+      position: relative; overflow: hidden;
+    }
+    .route-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 880px) { .route-steps { grid-template-columns: 1fr; } }
+    .r-step { background: var(--dl-bg); border: 1px solid #CFD9FF; border-radius: 16px; padding: 14px; position: relative; }
+    .r-step-num { display: inline-flex; width: 24px; height: 24px; border-radius: 999px; background: var(--dl-navy); color: var(--dl-lime); font-size: 11px; font-weight: 800; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .r-step-tit { font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+    .r-step-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* CALCULADORA */
+    .calc-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: 18px; }
+    @media (max-width: 920px) { .calc-grid { grid-template-columns: 1fr; } }
+    .sl-group { margin-bottom: 15px; }
+    .sl-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .sl-val { color: var(--dl-blue); font-weight: 800; }
+    input[type="range"] { width: 100%; accent-color: var(--dl-blue); cursor: pointer; }
+    .res-panel { background: var(--dl-navy); color: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .bar-track { width: 100%; height: 14px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="cobrand">
+        <img src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife Spain">
+        <span class="cobrand-div"></span>
+        <span class="focus-mark"><span class="focus-by">by</span>F<svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#131E49" stroke-width="2.6"/><circle cx="12" cy="12" r="3.4" fill="#C5A059"/></svg>CUS</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#sec-beta" data-i18n="nav1">Fase Beta</a>
+        <a href="#sec-app" data-i18n="nav2">Dreamlife AID</a>
+        <a href="#sec-route" data-i18n="nav3">Ruta Bidireccional</a>
+        <a href="#sec-calc" data-i18n="nav4">Simulador de Beneficio</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" onclick="setPitchLang('es', this)">🇪🇸 ES</button>
+        <button type="button" class="lang-btn" onclick="setPitchLang('en', this)">🇬🇧 EN</button>
+        <button type="button" class="lang-btn" onclick="setPitchLang('ru', this)">🇷🇺 RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SECCIÓN 1: APERTURA & RESULTADOS FASE BETA -->
+    <section id="sec-beta" class="sec">
+      <span class="kicker" data-i18n="s1_kicker">Propuesta de Partner Fundador · Barcelona</span>
+      <h1 data-i18n="s1_h1">De herramienta de búsqueda a motor de ventas cruzadas y nuevos clientes para Dreamlife</h1>
+      <p class="lead" data-i18n="s1_lead">Durante la fase Beta operada junto a Yuliia, nuestro Sistema ha validado en producción cómo triplicar la capacidad de atención en vivienda y, a partir de hoy, convertir la App diaria de cada expatriado en un escaparate inteligente de todos los servicios de Dreamlife que aún no ha contratado.</p>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-num">9 <span>clientes</span></div>
+          <div class="kpi-lbl" data-i18n="k1">Expedientes reales de Dreamlife operados en fase Beta (Lisa y Maryia hoy en activo a coste 0 €)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">+26.700 <span>/día</span></div>
+          <div class="kpi-lbl" data-i18n="k2">Anuncios leídos y filtrados a diario eliminando repetidos, pisos ya alquilados y falsos temporales</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">~15 h <span>/sem</span></div>
+          <div class="kpi-lbl" data-i18n="k3">Ahorro estimado de rastreo manual por Personal Manager + Exposé editorial en 1 clic</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num">2 <span>nuevas vías</span></div>
+          <div class="kpi-lbl" data-i18n="k4">Venta cruzada automática en App (Dreamlife AID) + derivación de clientes desde Telegram BCN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: DEMO INTERACTIVA EN VIVO -->
+    <section id="sec-app" class="sec">
+      <div class="bento-card">
+        <div class="demo-grid">
+          <div>
+            <span class="kicker" data-i18n="s2_kicker">Ya activo hoy en Lisa, Maryia y futuros clientes</span>
+            <h2 data-i18n="s2_h2">Modo «DREAMLIFE by FOCUS» + Botón interactivo Dreamlife AID</h2>
+            <p class="lead" style="font-size:14px;margin-bottom:16px;" data-i18n="s2_p">Cuando un cliente de Dreamlife contrata su visado o búsqueda de piso, deja de entrar en la web corporativa, pero abre esta App varias veces al día durante semanas. Aprovechamos esa atención diaria sin resultar invasivos:</p>
+
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:13px;">
+              <div style="padding:12px 14px;border-radius:14px;background:var(--dl-bg);border:1px solid var(--card-border);">
+                <b data-i18n="f1_b">1. Filtro inteligente desde el alta (incluso fuera de España):</b>
+                <span data-i18n="f1_t"> Al crear la ficha se marcan las casillas de lo que el cliente ya pagó. Los 3 Banners superiores solo publicitan lo que le falta.</span>
+              </div>
+              <div style="padding:12px 14px;border-radius:14px;background:var(--dl-bg);border:1px solid var(--card-border);">
+                <b data-i18n="f2_b">2. Tres Banners con tus fotos oficiales y salto directo:</b>
+                <span data-i18n="f2_t"> Mensajes breves en el idioma nativo del cliente (EN / RU / ES) que al pulsar despliegan Dreamlife AID en esa categoría exacta.</span>
+              </div>
+              <div style="padding:12px 14px;border-radius:14px;background:var(--dl-bg);border:1px solid var(--card-border);">
+                <b data-i18n="f3_b">3. Calculadora en euros + Ticket directo a tu WhatsApp:</b>
+                <span data-i18n="f3_t"> El cliente suma servicios, envía el pedido pre-rellenado al WhatsApp oficial que nos indiques y queda trazado con código único #DLAID.</span>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:11.5px;font-weight:800;color:var(--ink-muted);" data-i18n="sim_try">Prueba en el móvil derecho:</span>
+              <button type="button" onclick="setSimBanner(0)" style="padding:6px 11px;border-radius:999px;border:1px solid var(--dl-blue);background:#FFF;color:var(--dl-navy);font-size:11px;font-weight:800;cursor:pointer;">Banner 1 · Fiscal</button>
+              <button type="button" onclick="setSimBanner(1)" style="padding:6px 11px;border-radius:999px;border:1px solid var(--dl-blue);background:#FFF;color:var(--dl-navy);font-size:11px;font-weight:800;cursor:pointer;">Banner 2 · TIE/Salud</button>
+              <button type="button" onclick="setSimBanner(2)" style="padding:6px 11px;border-radius:999px;border:1px solid var(--dl-blue);background:#FFF;color:var(--dl-navy);font-size:11px;font-weight:800;cursor:pointer;">Banner 3 · Familia/ВНЖ</button>
+            </div>
+          </div>
+
+          <!-- TELÉFONO INTERACTIVO -->
+          <div class="phone-frame">
+            <div class="ph-top">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <img src="https://static.tildacdn.net/tild3963-6630-4139-b931-623037343337/Union.svg" alt="Dreamlife" style="height:18px;">
+                <span style="width:1px;height:14px;background:#CBD5E1;"></span>
+                <span style="font-size:9px;font-weight:800;letter-spacing:0.12em;">by F⊙CUS</span>
+              </div>
+              <button type="button" class="ph-aid-btn" onclick="toggleSimAid()">✦ Dreamlife AID</button>
+            </div>
+
+            <div class="ph-body">
+              <div id="sim-banner-box" class="ph-banner" onclick="openSimAidFromBanner()"></div>
+
+              <div id="sim-aid-panel" style="background:#FFFFFF;border-radius:18px;border:1.5px solid var(--dl-blue);padding:11px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11px;font-weight:800;color:var(--dl-navy);">✦ Catálogo Dreamlife AID (Cliente: Lisa)</span>
+                  <span style="font-size:9.5px;background:#D1FAE5;color:#065F46;padding:2px 7px;border-radius:999px;font-weight:800;">Visado + Housing ✓</span>
+                </div>
+                <div id="sim-srv-list" style="display:flex;flex-direction:column;gap:6px;max-height:225px;overflow-y:auto;"></div>
+
+                <div id="sim-wa-preview" style="display:none;padding:9px;border-radius:11px;background:#ECFDF5;border:1px solid #10B981;font-size:10.5px;color:#065F46;line-height:1.35;"></div>
+
+                <div style="background:var(--dl-navy);border-radius:13px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
+                  <div>
+                    <div id="sim-cnt" style="font-size:9.5px;color:#93C5FD;font-weight:700;">2 servicios añadidos</div>
+                    <div id="sim-tot" style="font-size:17px;font-weight:800;color:var(--dl-lime);">540 €</div>
+                  </div>
+                  <button type="button" onclick="sendSimOrder()" style="background:var(--dl-lime);color:var(--dl-navy);border:none;border-radius:999px;padding:8px 13px;font-size:10.5px;font-weight:800;cursor:pointer;">📲 Enviar pedido</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: GRÁFICO VISUAL DEL PUENTE BIDIRECCIONAL -->
+    <section id="sec-route" class="sec">
+      <span class="kicker" data-i18n="s3_kicker">Sinergia Comercial Inmediata · Lanzamiento esta semana</span>
+      <h2 data-i18n="s3_h2">Ruta de venta bidireccional: más ticket en tus clientes y nuevos clientes desde Telegram Barcelona</h2>
+      <p class="lead" data-i18n="s3_lead">Esta misma semana iniciamos nuestra campaña de captación directa en las principales comunidades de expatriados en Telegram Barcelona. La alianza funciona en ambas direcciones:</p>
+
+      <!-- CARRIL A -->
+      <div class="route-lane" style="border-left: 6px solid var(--dl-blue);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:15px;font-weight:800;color:var(--dl-navy);" data-i18n="l1_t">CARRIL 1 · Clientes propios de Dreamlife ➔ Venta cruzada automática en App + Puente a Compra Prime</div>
+          <span style="background:#EEF4FF;color:var(--dl-blue);padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;" data-i18n="l1_b">Comisión FOCUS en AID: 10 % inicial (tramos hasta 20 %) · Compra Prime: 10 %–15 % para Dreamlife</span>
+        </div>
+        <div class="route-steps">
+          <div class="r-step">
+            <div class="r-step-num">1</div>
+            <div class="r-step-tit" data-i18n="l1_s1_t">Alta con casillas pre-marcadas</div>
+            <div class="r-step-sub" data-i18n="l1_s1_d">Yuliia activa al cliente (esté aún en el extranjero o ya en BCN) marcando qué servicios tiene ya pagados.</div>
+          </div>
+          <div class="r-step">
+            <div class="r-step-num">2</div>
+            <div class="r-step-tit" data-i18n="l1_s2_t">Exposición diaria natural</div>
+            <div class="r-step-sub" data-i18n="l1_s2_d">Mientras valora pisos cada día, ve los 3 Banners con fotos de Dreamlife sobre lo que aún necesita resolver.</div>
+          </div>
+          <div class="r-step">
+            <div class="r-step-num">3</div>
+            <div class="r-step-tit" data-i18n="l1_s3_t">Pedido en Dreamlife AID</div>
+            <div class="r-step-sub" data-i18n="l1_s3_d">Calcula su paquete (Fiscalidad, TIE, Seguro, Colegios, Renovación) y envía ticket #DLAID a vuestro WhatsApp.</div>
+          </div>
+          <div class="r-step">
+            <div class="r-step-num">4</div>
+            <div class="r-step-tit" data-i18n="l1_s4_t">Facturación + Salto a Compra</div>
+            <div class="r-step-sub" data-i18n="l1_s4_d">Dreamlife cobra el 100 % al cliente. Y si decide comprar vivienda Prime, Dreamlife recibe un 10 %–15 % limpio de nuestros honorarios.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARRIL B -->
+      <div class="route-lane" style="border-left: 6px solid var(--dl-lime); background: linear-gradient(180deg,#FFFFFF 0%,#F9FEEF 100%);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:15px;font-weight:800;color:var(--dl-navy);" data-i18n="l2_t">CARRIL 2 · Campañas FOCUS en Telegram Barcelona (100 % inversión nuestra) ➔ Nuevos clientes para Dreamlife</div>
+          <span style="background:var(--dl-navy);color:var(--dl-lime);padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;" data-i18n="l2_b">Coste publicitario 0 € para Dreamlife · Comisión de captación FOCUS: 25 % a éxito</span>
+        </div>
+        <div class="route-steps">
+          <div class="r-step" style="background:#FFFFFF;">
+            <div class="r-step-num">1</div>
+            <div class="r-step-tit" data-i18n="l2_s1_t">Inversión FOCUS en Telegram BCN</div>
+            <div class="r-step-sub" data-i18n="l2_s1_d">Atacamos con presupuesto propio los canales de expats (EN / RU / UK) ofreciendo acceso directo a nuestro Sistema de alquiler.</div>
+          </div>
+          <div class="r-step" style="background:#FFFFFF;">
+            <div class="r-step-num">2</div>
+            <div class="r-step-tit" data-i18n="l2_s2_t">Detección de necesidad legal</div>
+            <div class="r-step-sub" data-i18n="l2_s2_d">Entran perfiles solventes buscando piso que aún no tienen agencia para su Visado, NIE, Ley Beckham o Relocation familiar.</div>
+          </div>
+          <div class="r-step" style="background:#FFFFFF;">
+            <div class="r-step-num">3</div>
+            <div class="r-step-tit" data-i18n="l2_s3_t">Dreamlife como Partner Oficial</div>
+            <div class="r-step-sub" data-i18n="l2_s3_d">Dentro de nuestra App directa presentamos a Dreamlife Spain como socio preferente de Extranjería y Relocation.</div>
+          </div>
+          <div class="r-step" style="background:#FFFFFF;">
+            <div class="r-step-num">4</div>
+            <div class="r-step-tit" data-i18n="l2_s4_t">Cliente nuevo sin coste fijo</div>
+            <div class="r-step-sub" data-i18n="l2_s4_d">Recibes el cliente cualificado listo para cerrar paquete de 1.500 €–7.000 €, abonando comisión solo si factura.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: SEPARACIÓN OPERATIVA LIMPIA -->
+    <section class="sec">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;">
+        <div class="bento-card">
+          <div style="font-size:12px;font-weight:800;color:var(--dl-blue);text-transform:uppercase;margin-bottom:6px;" data-i18n="leg1_k"> Independencia operativa en alquiler</div>
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-i18n="leg1_h">Tecnología SaaS pura bajo tu propia marca</h3>
+          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="leg1_p">En los expedientes de alquiler y relocation, FOCUS actúa exclusivamente como proveedor tecnológico de software y datos públicos («DREAMLIFE by FOCUS»). Dreamlife mantiene el 100 % del control de la relación con su cliente, sus tarifas y su revisión documental sin interferencias externas.</p>
+        </div>
+        <div class="bento-card">
+          <div style="font-size:12px;font-weight:800;color:var(--fc-gold);text-transform:uppercase;margin-bottom:6px;" data-i18n="leg2_k">Canal Patrimonial Prime</div>
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-i18n="leg2_h">Compraventa Prime con comisión limpia y cero carga</h3>
+          <p style="font-size:13px;color:var(--ink-muted);" data-i18n="leg2_p">Cuando un cliente internacional de Dreamlife desea adquirir propiedad en Barcelona o costa, nuestra división inmobiliaria colegiada asume directamente el mandato de compra, la verificación registral, arras y notaría, liquidando a Dreamlife entre un 10 % y un 15 % de los honorarios netos como prescriptor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: CALCULADORA INTERACTIVA DE BENEFICIO PARA DREAMLIFE -->
+    <section id="sec-calc" class="sec">
+      <div class="bento-card">
+        <span class="kicker" data-i18n="s5_kicker">Simulador Económico Transparente · Escenario Orientativo</span>
+        <h2 data-i18n="s5_h2">Calcula cuánto beneficio adicional neto genera Dreamlife cada mes</h2>
+        <p class="lead" style="font-size:13.5px;" data-i18n="s5_lead">Mueve los deslizadores según tu volumen mensual. Lisa y Maryia quedan bonificadas a 0 € de activación por la fase Beta; además, podemos cruzar comisiones y licencias en una única liquidación neta a final de mes.</p>
+
+        <div class="calc-grid">
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+              <button id="btn-mod-var" type="button" onclick="setPricingModel('var')" style="flex:1;padding:10px 12px;border-radius:14px;border:2px solid var(--dl-navy);background:var(--dl-navy);color:var(--dl-lime);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">
+                Opción A · 100 € / cliente (0 € fijo)
+              </button>
+              <button id="btn-mod-hyb" type="button" onclick="setPricingModel('hyb')" style="flex:1;padding:10px 12px;border-radius:14px;border:2px solid var(--card-border);background:var(--dl-bg);color:var(--dl-navy);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">
+                Opción B · Plan Fundador (190 € con 2 incl. + 70 € extra)
+              </button>
+            </div>
+
+            <div class="sl-group">
+              <div class="sl-hdr">
+                <span data-i18n="c_sl1">Expedientes de búsqueda Dreamlife / mes</span>
+                <span class="sl-val"><span id="v-clients">4</span> clientes · <span id="v-tier-badge" style="background:#E2ECFF;padding:2px 7px;border-radius:999px;font-size:11px;">Tramo AID: 15 %</span></span>
+              </div>
+              <input id="in-clients" type="range" min="1" max="14" value="4" oninput="recalcDeal()">
+              <div style="font-size:10.5px;color:var(--ink-muted);">Escala comisión FOCUS en Dreamlife AID: 1–3 clientes = <b>10 %</b> · 4–7 clientes = <b>15 %</b> · 8+ clientes = <b>20 %</b></div>
+            </div>
+
+            <div class="sl-group">
+              <div class="sl-hdr">
+                <span data-i18n="c_sl2">Servicios extra contratados vía Dreamlife AID / mes (ticket medio ~450 €)</span>
+                <span class="sl-val"><span id="v-upsells">4</span> pedidos/mes</span>
+              </div>
+              <input id="in-upsells" type="range" min="0" max="15" value="4" oninput="recalcDeal()">
+            </div>
+
+            <div class="sl-group">
+              <div class="sl-hdr">
+                <span data-i18n="c_sl3">Nuevos clientes derivados desde Telegram BCN (ticket ~1.500 € · 25 % FOCUS)</span>
+                <span class="sl-val"><span id="v-tg">2</span> clientes nuevos/mes</span>
+              </div>
+              <input id="in-tg" type="range" min="0" max="10" value="2" oninput="recalcDeal()">
+            </div>
+
+            <div class="sl-group">
+              <div class="sl-hdr">
+                <span data-i18n="c_sl4">Clientes Dreamlife que compran vivienda Prime al año (15 % referral Dreamlife)</span>
+                <span class="sl-val"><span id="v-buy">1</span> compra/año</span>
+              </div>
+              <input id="in-buy" type="range" min="0" max="4" value="1" oninput="recalcDeal()">
+            </div>
+          </div>
+
+          <!-- PANEL RESULTADO -->
+          <div class="res-panel">
+            <div>
+              <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#93C5FD;font-weight:800;" data-i18n="r_top">Impacto mensual estimado para Dreamlife Spain</div>
+              <div id="out-extra-net" style="font-size:36px;font-weight:800;color:var(--dl-lime);line-height:1.15;margin-top:4px;">+3.680 € / mes</div>
+              <div id="out-extra-year" style="font-size:12.5px;color:#CBD5E1;font-weight:600;">Equivalente a +44.160 € / año de margen adicional neto + ~60 h/mes liberadas</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;"><span>Facturación Housing actual</span><strong id="out-base">6.000 €</strong></div>
+                <div class="bar-track"><div id="bar-base" class="bar-fill" style="width:60%;background:#64748B;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;"><span>Facturación Neta Total con Alianza</span><strong id="out-total" style="color:var(--dl-lime);">9.680 €</strong></div>
+                <div class="bar-track"><div id="bar-total" class="bar-fill" style="width:96%;background:var(--dl-lime);"></div></div>
+              </div>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.07);border-radius:14px;padding:12px 14px;font-size:11.5px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;justify-content:space-between;"><span>(+) Neto Dreamlife por ventas en Dreamlife AID:</span><strong id="out-aid-net" style="color:#A7F3D0;">+1.530 €</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>(+) Neto Dreamlife por clientes de Telegram BCN (CAC 0 €):</span><strong id="out-tg-net" style="color:#A7F3D0;">+2.250 €</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>(+) Prorrateo mensual Referral Compra Prime (15 %):</span><strong id="out-buy-net" style="color:#FDE68A;">+300 €</strong></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.14);padding-top:5px;"><span>(–) Licencia tecnológica DREAMLIFE by FOCUS:</span><strong id="out-saas-cost" style="color:#FCA5A5;">–400 €</strong></div>
+            </div>
+
+            <div style="font-size:11px;color:#93C5FD;text-align:center;">
+              ⚡ Paso único para arrancar hoy: facilitarnos el <b>número de WhatsApp oficial de Dreamlife</b> al que deben apuntar los pedidos <code>#DLAID</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var SIM_BANNERS = [
+      { cat: "tax", tag: "EXPAT TAX & BANKING", hook: "Protect your global income before day 183.", cta: "Plan now ➔", img: "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg", pick: "tax_beckham" },
+      { cat: "legal", tag: "FAST-TRACK LANDING", hook: "Your TIE, Padrón & insurance—zero queues.", cta: "Fast-Track ➔", img: "https://static.tildacdn.net/tild6138-6466-4463-b261-383732636139/Housing_in_Spain.jpg", pick: "tie_card" },
+      { cat: "family", tag: "RENEWAL & DREAMFAMILY", hook: "Secure visa renewal, schools or license early.", cta: "See options ➔", img: "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg", pick: "visa_ren" }
+    ];
+    var SIM_SRVS = [
+      { id: "consult", title: "1-on-1 Legal Consultation", price: 150, img: "https://static.tildacdn.net/tild6362-6136-4334-b339-343230653664/3d-casual-life-thoug.png" },
+      { id: "tax_beckham", title: "Expat Tax & Beckham Law", price: 250, img: "https://static.tildacdn.net/tild6464-6561-4136-b233-303663396466/Frame_41.png" },
+      { id: "bank_ins", title: "Bank Account + Health Insurance", price: 290, img: "https://static.tildacdn.net/tild6163-3339-4838-b133-343131333463/Dream_Catalog.jpg" },
+      { id: "tie_card", title: "Physical TIE & Fingerprints", price: 350, img: "https://static.tildacdn.net/tild3738-3865-4239-a231-636563316133/Cover_Housing_in_Spa.jpg" },
+      { id: "school", title: "DreamFamily Schools BCN", price: 950, img: "https://static.tildacdn.net/tild3531-6237-4935-b438-343133323130/Frame_43.png" },
+      { id: "visa_ren", title: "Residence Permit Renewal", price: 1200, img: "https://static.tildacdn.net/tild6164-6434-4239-b939-656531383137/Follow_your_dreams.jpg" }
+    ];
+    var simBnIdx = 0;
+    var simPicked = { "tax_beckham": true, "bank_ins": true };
+    var pricingMode = "var";
+
+    function setSimBanner(idx) {
+      simBnIdx = idx;
+      var b = SIM_BANNERS[idx];
+      document.getElementById("sim-banner-box").innerHTML =
+        '<div class="ph-bn-l">' +
+          '<span style="font-size:8px;font-weight:800;color:#C1E871;letter-spacing:0.08em;">' + b.tag + '</span>' +
+          '<div style="font-size:12px;font-weight:800;line-height:1.22;margin:4px 0 6px;">' + b.hook + '</div>' +
+          '<div><span style="background:#C1E871;color:#131E49;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;">' + b.cta + '</span></div>' +
+        '</div>' +
+        '<div class="ph-bn-r" style="background-image:url(\'' + b.img + '\');"></div>';
+    }
+
+    function openSimAidFromBanner() {
+      var b = SIM_BANNERS[simBnIdx];
+      simPicked[b.pick] = true;
+      document.getElementById("sim-aid-panel").style.display = "flex";
+      renderSimServices();
+    }
+
+    function toggleSimAid() {
+      var p = document.getElementById("sim-aid-panel");
+      p.style.display = p.style.display === "none" ? "flex" : "flex";
+      renderSimServices();
+    }
+
+    function toggleSimSrv(id) {
+      if (simPicked[id]) delete simPicked[id];
+      else simPicked[id] = true;
+      document.getElementById("sim-wa-preview").style.display = "none";
+      renderSimServices();
+    }
+
+    function renderSimServices() {
+      var root = document.getElementById("sim-srv-list");
+      var list = SIM_SRVS.filter(function(s) { return simPicked[s.id]; });
+      var sum = list.reduce(function(a, s) { return a + s.price; }, 0);
+      root.innerHTML = SIM_SRVS.map(function(s) {
+        var on = Boolean(simPicked[s.id]);
+        return '<div class="ph-srv-item ' + (on ? 'on' : '') + '" onclick="toggleSimSrv(\'' + s.id + '\')">' +
+          '<img src="' + s.img + '" style="width:36px;height:36px;border-radius:9px;object-fit:cover;">' +
+          '<div style="flex:1;min-width:0;"><div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + s.title + '</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#4B96F2;">' + s.price + ' €</div></div>' +
+          '<span style="font-size:9.5px;font-weight:800;padding:4px 8px;border-radius:999px;background:' + (on ? '#131E49' : '#C1E871') + ';color:' + (on ? '#C1E871' : '#131E49') + ';">' + (on ? '✓' : '+ Añadir') + '</span>' +
+        '</div>';
+      }).join("");
+      document.getElementById("sim-cnt").textContent = list.length + " servicio(s) seleccionado(s)";
+      document.getElementById("sim-tot").textContent = sum.toLocaleString("es-ES") + " €";
+    }
+
+    function sendSimOrder() {
+      var list = SIM_SRVS.filter(function(s) { return simPicked[s.id]; });
+      if (!list.length) return;
+      var sum = list.reduce(function(a, s) { return a + s.price; }, 0);
+      var box = document.getElementById("sim-wa-preview");
+      box.innerHTML = "<b>📲 WhatsApp que recibe Dreamlife + Registro #DLAID-204:</b><br>«Hola Dreamlife, soy <b>Lisa</b> (#DLAID-204). Quiero contratar: " +
+        list.map(function(s) { return s.title + " (" + s.price + "€)"; }).join(" + ") + " · <b>Total: " + sum + " €</b>»";
+      box.style.display = "block";
+    }
+
+    function setPricingModel(m) {
+      pricingMode = m;
+      var bV = document.getElementById("btn-mod-var");
+      var bH = document.getElementById("btn-mod-hyb");
+      if (m === "var") {
+        bV.style.background = "#131E49"; bV.style.color = "#C1E871"; bV.style.borderColor = "#131E49";
+        bH.style.background = "#EFF2FF"; bH.style.color = "#131E49"; bH.style.borderColor = "#DCE3FF";
+      } else {
+        bH.style.background = "#131E49"; bH.style.color = "#C1E871"; bH.style.borderColor = "#131E49";
+        bV.style.background = "#EFF2FF"; bV.style.color = "#131E49"; bV.style.borderColor = "#DCE3FF";
+      }
+      recalcDeal();
+    }
+
+    function recalcDeal() {
+      var nCli = Number(document.getElementById("in-clients").value || 4);
+      var nUps = Number(document.getElementById("in-upsells").value || 4);
+      var nTg  = Number(document.getElementById("in-tg").value || 2);
+      var nBuy = Number(document.getElementById("in-buy").value || 1);
+
+      var aidFeePct = nCli <= 3 ? 0.10 : (nCli <= 7 ? 0.15 : 0.20);
+      document.getElementById("v-clients").textContent = nCli;
+      document.getElementById("v-tier-badge").textContent = "Tramo AID: " + Math.round(aidFeePct * 100) + " %";
+      document.getElementById("v-upsells").textContent = nUps;
+      document.getElementById("v-tg").textContent = nTg;
+      document.getElementById("v-buy").textContent = nBuy;
+
+      var baseRev = nCli * 1500;
+      var aidGross = nUps * 450;
+      var aidNetForDl = Math.round(aidGross * (1 - aidFeePct));
+      var tgGross = nTg * 1500;
+      var tgNetForDl = Math.round(tgGross * 0.75); // 25% comisión FOCUS sobre clientes captados con marketing propio
+      var buyMonthlyForDl = Math.round((nBuy * 24000 * 0.15) / 12); // 15% referral sobre ~24k honorarios venta Prime
+      var saasCost = pricingMode === "var" ? (nCli * 100) : (190 + Math.max(0, nCli - 2) * 70);
+
+      var extraNet = aidNetForDl + tgNetForDl + buyMonthlyForDl - saasCost;
+      var totalWithDeal = baseRev + extraNet;
+      var hoursSaved = nCli * 15;
+
+      var fmt = function(n) { return n.toLocaleString("es-ES") + " €"; };
+      document.getElementById("out-extra-net").textContent = (extraNet >= 0 ? "+" : "") + fmt(extraNet) + " / mes";
+      document.getElementById("out-extra-year").textContent = "Equivalente a " + (extraNet >= 0 ? "+" : "") + fmt(extraNet * 12) + " / año de margen neto adicional + ~" + hoursSaved + " h/mes liberadas";
+      document.getElementById("out-base").textContent = fmt(baseRev);
+      document.getElementById("out-total").textContent = fmt(totalWithDeal);
+      document.getElementById("out-aid-net").textContent = "+" + fmt(aidNetForDl);
+      document.getElementById("out-tg-net").textContent = "+" + fmt(tgNetForDl);
+      document.getElementById("out-buy-net").textContent = "+" + fmt(buyMonthlyForDl);
+      document.getElementById("out-saas-cost").textContent = "–" + fmt(saasCost);
+
+      var maxRef = Math.max(baseRev, totalWithDeal, 1);
+      document.getElementById("bar-base").style.width = Math.max(12, Math.round((baseRev / maxRef) * 100)) + "%";
+      document.getElementById("bar-total").style.width = Math.max(12, Math.round((totalWithDeal / maxRef) * 100)) + "%";
+    }
+
+    var I18N_PITCH = {
+      en: {
+        nav1: "Beta Results", nav2: "Dreamlife AID", nav3: "Two-Way Funnel", nav4: "Profit Simulator",
+        s1_kicker: "Founding Partner Proposal · Barcelona",
+        s1_h1: "From housing tracker to automated cross-selling & new client engine for Dreamlife",
+        s1_lead: "Validated alongside Yuliia during our Beta phase, our System triples housing management capacity and turns every expat's daily App into a smart storefront for the Dreamlife services they haven't purchased yet.",
+        s2_kicker: "Live today on Lisa, Maryia & future clients",
+        s2_h2: "«DREAMLIFE by FOCUS» Mode + Interactive Dreamlife AID",
+        s3_kicker: "Immediate Go-To-Market · Launching this week",
+        s3_h2: "Two-way revenue route: higher ticket per Dreamlife client + new expat leads from Telegram BCN",
+        s5_kicker: "Transparent Profit Simulator · Illustrative Scenario",
+        s5_h2: "Calculate Dreamlife's additional net monthly profit"
+      },
+      ru: {
+        nav1: "Итоги Бета", nav2: "Dreamlife AID", nav3: "Двойная воронка", nav4: "Калькулятор прибыли",
+        s1_kicker: "Предложение для Founding Partner · Барселона",
+        s1_h1: "От подбора жилья к автоматическим допродажам и новым клиентам для Dreamlife",
+        s1_lead: "Проверенная вместе с Юлией в Бета-фазе система утраивает скорость работы с жильем и превращает ежедневное приложение клиента в витрину услуг Dreamlife, которые он еще не приобрел.",
+        s2_kicker: "Уже активно у Лизы, Марии и новых клиентов",
+        s2_h2: "Режим «DREAMLIFE by FOCUS» + кнопка Dreamlife AID",
+        s3_kicker: "Запуск на этой неделе · Двусторонний поток",
+        s3_h2: "Двусторонний маршрут продаж: рост чека ваших клиентов + новые лиды из Telegram Барселоны",
+        s5_kicker: "Прозрачный симулятор экономики",
+        s5_h2: "Рассчитайте чистую дополнительную прибыль Dreamlife в месяц"
+      }
+    };
+    var ORIG_ES = {};
+
+    function setPitchLang(lg, btnEl) {
+      document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll("[data-i18n]").forEach(function(el) {
+        var k = el.getAttribute("data-i18n");
+        if (!ORIG_ES[k]) ORIG_ES[k] = el.textContent;
+        if (lg === "es") el.textContent = ORIG_ES[k];
+        else if (I18N_PITCH[lg] && I18N_PITCH[lg][k]) el.textContent = I18N_PITCH[lg][k];
+      });
+    }
+
+    setSimBanner(0);
+    renderSimServices();
+    recalcDeal();
+  </script>
+</body>
+</html>
