@@ -1042,26 +1042,20 @@ body.master-mode #lab-toolbar { display: flex !important; }
 <!-- END_DREAMLIFE_AID_MODULE -->
 <!-- START_DL_CARD_POLISH -->
 <style>
-  /* 1. Ocultar la pastilla superior izquierda redundante (lima sobre lima) en las fotos */
+  /* Eliminar pastilla verde lima vacía arriba a la izquierda en las fotos */
   body.theme-dreamlife article .absolute.top-3.left-3,
   body.theme-dreamlife article .absolute.top-2\.5.left-2\.5,
-  body.theme-dreamlife article .bg-black\/75:empty {
+  body.theme-dreamlife article .bg-black\/75:first-child {
     display: none !important;
   }
-  /* Si alguna etiqueta oscura restante tiene texto interno, asegurar contraste azul marino */
   body.theme-dreamlife article .bg-black\/75,
-  body.theme-dreamlife article .bg-black\/75 * {
+  body.theme-dreamlife article .bg-black\/75 *,
+  body.theme-dreamlife article .text-\[\#D4AF37\] {
     color: #131E49 !important;
   }
-  /* 2. Evitar que el logo horizontal de Dreamlife quede recortado en caja 32x32 */
-  body.theme-dreamlife #npp-brand-logo {
-    width: auto !important;
-    max-width: 112px !important;
-    height: 20px !important;
-    object-fit: contain !important;
-  }
-  body.theme-dreamlife #npp-brand-logo:not([src^="data:"]) {
-    border-radius: 0 !important;
+  /* Evitar que el botón Visitas brille en verde lima cuando NO está activo */
+  body.theme-dreamlife #st-visit:not(.active-tab):not([data-active="1"]) {
+    box-shadow: none !important;
   }
 </style>
 <!-- END_DL_CARD_POLISH -->
